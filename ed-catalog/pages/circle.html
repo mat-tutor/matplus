@@ -1,0 +1,1306 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Окружность | Мат+</title>
+
+  <style>
+    :root {
+      --paper: #F7E5C1;
+      --gold: #B8A85D;
+      --dark: #1C393F;
+      --cream: #FFF9ED;
+      --sage: #78918A;
+      --border: #E1D3B2;
+      --blue: #2563eb;
+      --red: #e11d48;
+      --green: #059669;
+      --purple: #7c3aed;
+      --orange: #ea580c;
+      --pink: #db2777;
+      --font: "Segoe UI", Roboto, Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--cream);
+      color: var(--dark);
+      font-family: var(--font);
+      line-height: 1.7;
+    }
+
+    a { color: inherit; }
+    a:focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 3px;
+      border-radius: 6px;
+    }
+
+    .topbar {
+      background: var(--dark);
+      color: var(--cream);
+      padding: 14px 5%;
+    }
+
+    .topbar-inner {
+      max-width: 1050px;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand { font-weight: 800; font-size: 17px; }
+
+    .top-link {
+      text-decoration: none;
+      color: var(--cream);
+      border: 1px solid rgba(255,255,255,.35);
+      border-radius: 10px;
+      padding: 7px 13px;
+      font-size: 14px;
+    }
+
+    .top-link:hover { background: rgba(255,255,255,.12); }
+
+    .container {
+      width: min(1000px, 92%);
+      margin: 32px auto 70px;
+    }
+
+    .breadcrumbs {
+      color: var(--sage);
+      font-size: 14px;
+      margin-bottom: 14px;
+    }
+
+    .breadcrumbs a { text-decoration: none; }
+    .breadcrumbs a:hover { text-decoration: underline; }
+
+    h1 {
+      font-size: clamp(30px, 5vw, 42px);
+      line-height: 1.2;
+      margin: 0 0 12px;
+    }
+
+    h2 {
+      font-size: clamp(21px, 3vw, 26px);
+      line-height: 1.3;
+      margin: 0 0 18px;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    h2::before {
+      content: "";
+      flex: 0 0 5px;
+      height: 27px;
+      border-radius: 5px;
+      background: var(--gold);
+    }
+
+    h3 { font-size: 17px; margin: 5px 0 12px; }
+    p { margin: 10px 0; }
+
+    .subtitle {
+      color: #536a68;
+      font-size: 17px;
+      margin: 0 0 25px;
+    }
+
+    .card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: clamp(18px, 4vw, 30px);
+      margin-bottom: 22px;
+      box-shadow: 0 4px 16px rgba(28,57,63,.045);
+      min-width: 0;
+    }
+
+    .definition {
+      background: var(--cream);
+      border-left: 4px solid var(--gold);
+      padding: 15px 18px;
+      border-radius: 0 12px 12px 0;
+      font-size: 16px;
+    }
+
+    .blue { color: var(--blue); font-weight: 700; }
+    .red { color: var(--red); font-weight: 700; }
+    .green { color: var(--green); font-weight: 700; }
+    .purple { color: var(--purple); font-weight: 700; }
+    .orange { color: var(--orange); font-weight: 700; }
+    .pink { color: var(--pink); font-weight: 700; }
+
+    .diagram {
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 14px;
+      min-width: 0;
+      text-align: center;
+    }
+
+    .diagram svg {
+      display: block;
+      width: 100%;
+      max-width: 430px;
+      height: auto;
+      margin: auto;
+      overflow: visible;
+    }
+
+    .caption {
+      margin-top: 8px;
+      font-size: 14px;
+      color: #536a68;
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      margin-top: 18px;
+      padding: 14px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+    }
+
+    .swatch {
+      width: 23px;
+      height: 5px;
+      border-radius: 5px;
+      flex-shrink: 0;
+    }
+
+    .properties {
+      list-style: none;
+      padding: 0;
+      margin: 20px 0 0;
+      display: grid;
+      gap: 12px;
+    }
+
+    .properties li {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      padding: 13px 15px;
+      border-radius: 12px;
+      background: #fff;
+      border: 1px solid #eee5d2;
+    }
+
+    .number {
+      display: flex;
+      flex: 0 0 29px;
+      width: 29px;
+      height: 29px;
+      align-items: center;
+      justify-content: center;
+      border-radius: 9px;
+      background: var(--paper);
+      font-weight: 800;
+    }
+
+    .diagram-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 18px;
+    }
+
+    .diagram-grid .diagram:last-child:nth-child(odd) { grid-column: 1 / -1; }
+
+    .formula {
+      display: inline-block;
+      margin: 12px 0 4px;
+      padding: 10px 14px;
+      border: 2px solid var(--green);
+      background: #f0fdf4;
+      border-radius: 11px;
+      font-size: clamp(17px, 3vw, 22px);
+      font-weight: 800;
+      color: var(--dark);
+      max-width: 100%;
+      overflow-wrap: anywhere;
+    }
+
+    .blue-formula {
+      border-color: var(--blue);
+      background: #eff6ff;
+    }
+
+    .purple-formula {
+      border-color: var(--purple);
+      background: #f5f3ff;
+    }
+
+    .fraction {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 4px;
+      line-height: 1.15;
+    }
+    .fraction span:first-child { border-bottom: 2px solid currentColor; padding: 0 3px 2px; }
+    .fraction span:last-child { padding-top: 2px; }
+
+    .note {
+      background: #f5f3ff;
+      border-left: 4px solid var(--purple);
+      padding: 13px 16px;
+      border-radius: 0 11px 11px 0;
+      margin-top: 16px;
+    }
+
+    .task {
+      padding: 0 0 25px;
+      margin: 0 0 25px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .task:last-child {
+      padding-bottom: 0;
+      margin-bottom: 0;
+      border-bottom: none;
+    }
+
+    .task-title { font-weight: 800; color: var(--orange); }
+
+    .solution {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr);
+      align-items: center;
+      gap: 18px;
+      margin-top: 12px;
+    }
+
+    .solution-steps {
+      background: var(--cream);
+      border-radius: 12px;
+      padding: 16px;
+      min-width: 0;
+    }
+
+    .solution-steps p { margin: 5px 0; }
+
+    .answer {
+      display: inline-block;
+      background: #dcfce7;
+      color: #166534;
+      border: 1px solid #86d7a2;
+      border-radius: 9px;
+      padding: 5px 12px;
+      font-weight: 800;
+      margin-top: 10px;
+    }
+
+    .practice-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+      background: var(--dark);
+      color: var(--cream);
+      border-radius: 16px;
+      padding: 22px;
+      margin-top: 26px;
+    }
+
+    .practice-banner p {
+      margin: 5px 0 0;
+      color: #e0e8e4;
+      font-size: 14px;
+    }
+
+    .practice-button {
+      display: inline-block;
+      text-decoration: none;
+      background: var(--paper);
+      color: var(--dark);
+      border-radius: 11px;
+      padding: 11px 17px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .practice-button:hover { background: #f2dba8; }
+
+    .footer {
+      text-align: center;
+      color: var(--sage);
+      font-size: 13px;
+      margin-top: 28px;
+    }
+
+    @media (max-width: 680px) {
+      .container { margin-top: 22px; }
+      .diagram-grid,
+      .solution { grid-template-columns: 1fr; }
+      .solution .diagram { order: -1; }
+      .topbar-inner { align-items: flex-start; }
+    }
+
+    .sqrt { display: inline-block; border-top: 2px solid currentColor; padding: 0 4px; margin-left: 1px; }
+    .link-note a { font-weight: 700; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+
+    .table-wrap { overflow-x: auto; margin-top: 14px; }
+    table.formulas { width: 100%; border-collapse: collapse; min-width: 440px; background: #fff; }
+    .formulas th, .formulas td { border: 1px solid var(--border); padding: 12px 14px; text-align: center; font-weight: 700; }
+    .formulas th { background: var(--paper); }
+    .formulas td.rowhead { background: var(--cream); }
+
+    .prop-box { border: 2px solid var(--gold); background: #FFFDF2; border-radius: 12px; padding: 10px 14px; margin: 0 0 12px; font-weight: 700; font-size: 15px; line-height: 1.5; }
+    .prop-box .prop-label { display: block; font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: #8F7F2F; margin-bottom: 2px; }
+    .fipi { font-size: 13px; font-weight: 600; color: #536a68; margin-left: 8px; }
+    h3.grp { margin: 30px 0 6px; padding-top: 18px; border-top: 2px solid var(--border); font-size: 19px; }
+    h3.grp:first-of-type { border-top: none; padding-top: 0; margin-top: 18px; }
+
+  </style>
+</head>
+
+<body data-access-type="topic" data-access-key="circle">
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">Мат+ · ОГЭ</div>
+    <a class="top-link" href="geometry.html">← К геометрии</a>
+  </div>
+</header>
+
+<main class="container">
+  <div class="breadcrumbs">
+    <a href="../index.html">Главная</a> /
+    <a href="geometry.html">Геометрия</a> /
+    Окружность
+  </div>
+
+  <h1>Окружность</h1>
+  <p class="subtitle">Окружность и круг, касательная, центральные и вписанные углы, вписанные и описанные фигуры, правильные многоугольники</p>
+
+  <!-- ОКРУЖНОСТЬ И КРУГ -->
+  <section class="card">
+    <h2>Окружность и круг</h2>
+    <div class="definition">
+      <span class="blue">Окружность</span> — геометрическая фигура, которая состоит из всех точек плоскости, равноудалённых от данной точки — центра O.
+    </div>
+    <div class="definition" style="margin-top:12px;">
+      <span class="green">Круг</span> — часть плоскости, ограниченная окружностью. Он состоит из всех точек плоскости, расстояние от которых до центра не больше радиуса.
+    </div>
+
+    <div class="diagram-grid">
+      <div class="diagram"><h3>Радиус</h3><svg viewBox="0 0 300 200" role="img" aria-label="Радиусы OA и OB">
+<circle cx="150" cy="100" r="80" fill="none" stroke="#1C393F" stroke-width="2.5"/><line x1="150" y1="100" x2="215.5" y2="54.1" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round"/><line x1="150" y1="100" x2="77.5" y2="133.8" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round"/><line x1="186.2" y1="82" x2="179.3" y2="72.1" stroke="#e11d48" stroke-width="2.5" stroke-linecap="round"/><line x1="111.2" y1="111.5" x2="116.3" y2="122.3" stroke="#e11d48" stroke-width="2.5" stroke-linecap="round"/><circle cx="150" cy="100" r="3.5" fill="#1C393F"/><text x="147" y="115" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">O</text><text x="227.8" y="45.5" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">A</text><text x="63.9" y="140.1" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">B</text><text x="184.8" y="65.1" fill="#2563eb" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">r</text><text x="111.7" y="128.9" fill="#2563eb" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">r</text>
+</svg><div class="caption">AO = OB = r — отрезок от центра до любой точки окружности.</div></div>
+      <div class="diagram"><h3>Хорда и диаметр</h3><svg viewBox="0 0 300 200" role="img" aria-label="Хорды KM, DC и диаметр EF">
+<circle cx="150" cy="100" r="80" fill="none" stroke="#1C393F" stroke-width="2.5"/><line x1="88.7" y1="48.6" x2="211.3" y2="48.6" stroke="#2563eb" stroke-width="2.8" stroke-linecap="round"/><line x1="88.7" y1="151.4" x2="211.3" y2="151.4" stroke="#2563eb" stroke-width="2.8" stroke-linecap="round"/><line x1="72.7" y1="120.7" x2="227.3" y2="79.3" stroke="#e11d48" stroke-width="3" stroke-linecap="round"/><circle cx="150" cy="100" r="3.5" fill="#1C393F"/><circle cx="88.7" cy="48.6" r="3.5" fill="#1C393F"/><circle cx="211.3" cy="48.6" r="3.5" fill="#1C393F"/><circle cx="88.7" cy="151.4" r="3.5" fill="#1C393F"/><circle cx="211.3" cy="151.4" r="3.5" fill="#1C393F"/><circle cx="72.7" cy="120.7" r="3.5" fill="#1C393F"/><circle cx="227.3" cy="79.3" r="3.5" fill="#1C393F"/><text x="77.2" y="38.9" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">K</text><text x="222.8" y="38.9" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">M</text><text x="77.2" y="161.1" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">D</text><text x="222.8" y="161.1" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">C</text><text x="58.2" y="124.6" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">E</text><text x="241.8" y="75.4" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">F</text><text x="154" y="114" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">O</text>
+</svg><div class="caption">KM и DC — хорды, EF — диаметр: D = 2r.</div></div>
+      <div class="diagram"><h3>Дуги</h3><svg viewBox="0 0 300 200" role="img" aria-label="Дуги ALB и AMB">
+<circle cx="150" cy="100" r="80" fill="none" stroke="#1C393F" stroke-width="1.6"/><path d="M190 169.3 A80 80 0 0 0 190 30.7" fill="none" stroke="#ea580c" stroke-width="5" stroke-linecap="round"/><path d="M190 30.7 A80 80 0 1 0 190 169.3" fill="none" stroke="#7c3aed" stroke-width="5" stroke-linecap="round"/><circle cx="150" cy="100" r="3.5" fill="#1C393F"/><circle cx="190" cy="30.7" r="3.5" fill="#1C393F"/><circle cx="190" cy="169.3" r="3.5" fill="#1C393F"/><text x="197.5" y="17.7" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">A</text><text x="197.5" y="182.3" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">B</text><text x="245" y="100" fill="#ea580c" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">L</text><text x="55" y="100" fill="#7c3aed" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">M</text><text x="154" y="114" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">O</text>
+</svg><div class="caption">Две точки делят окружность на две дуги: ALB и AMB.</div></div>
+      <div class="diagram"><h3>Круг</h3><svg viewBox="0 0 300 200" role="img" aria-label="Круг">
+<circle cx="150" cy="100" r="80" fill="#FDF1C8" stroke="#1C393F" stroke-width="2.5"/><circle cx="150" cy="100" r="3.5" fill="#1C393F"/><line x1="150" y1="100" x2="219.3" y2="60" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round"/><text x="147" y="115" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">O</text><text x="184.6" y="68" fill="#2563eb" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">r</text>
+</svg><div class="caption">Окружность вместе со всем, что внутри неё.</div></div>
+    </div>
+
+    <ul class="properties">
+      <li><span class="number">1</span><div><strong>Радиус</strong> — отрезок, соединяющий центр окружности с любой точкой окружности.</div></li>
+      <li><span class="number">2</span><div><strong>Хорда</strong> — отрезок, соединяющий две точки окружности. <strong>Диаметр</strong> — хорда, проходящая через центр: <span class="red">D = 2r</span>.</div></li>
+      <li><span class="number">3</span><div><strong>Дуга</strong> — каждая из двух частей, на которые окружность делят две её точки.</div></li>
+    </ul>
+
+    <p style="margin-top:20px;"><strong>Длина окружности и площадь круга:</strong></p>
+    <div class="formula">C = 2πr</div>
+    <div class="formula blue-formula">S = πr²</div>
+  </section>
+
+  <!-- СВОЙСТВО ХОРДЫ -->
+  <section class="card">
+    <h2>Диаметр и хорда</h2>
+    <div class="definition">
+      <strong>Теорема.</strong> Диаметр, перпендикулярный хорде, проходит через её середину.
+    </div>
+    <div class="diagram" style="margin-top:18px;">
+      <svg viewBox="0 0 300 200" role="img" aria-label="Диаметр, перпендикулярный хорде, делит её пополам">
+<circle cx="150" cy="100" r="80" fill="none" stroke="#1C393F" stroke-width="2.5"/><line x1="150" y1="20" x2="150" y2="180" stroke="#e11d48" stroke-width="2.6" stroke-linecap="round"/><line x1="78.1" y1="135" x2="221.9" y2="135" stroke="#2563eb" stroke-width="2.6" stroke-linecap="round"/><path d="M150 125 L160 125 L160 135" fill="none" stroke="#e11d48" stroke-width="2" stroke-linejoin="round"/><line x1="114" y1="141" x2="114" y2="129" stroke="#059669" stroke-width="2.5" stroke-linecap="round"/><line x1="186" y1="141" x2="186" y2="129" stroke="#059669" stroke-width="2.5" stroke-linecap="round"/><circle cx="150" cy="100" r="3.5" fill="#1C393F"/><circle cx="150" cy="135" r="3" fill="#1C393F"/><text x="162" y="96" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">O</text><text x="150" y="6" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">C</text><text x="150" y="193" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">D</text><text x="66.1" y="139" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">A</text><text x="233.9" y="139" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">B</text><text x="162" y="148" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">M</text>
+</svg>
+      <div class="caption">CD ⟂ AB, поэтому AM = MB.</div>
+    </div>
+    <div class="note">
+      Это верно и для радиуса: перпендикуляр из центра на хорду делит её пополам. Так находят длину хорды: AH = √(r² − d²), где d — расстояние от центра до хорды (задача 3).
+    </div>
+  </section>
+
+  <!-- КАСАТЕЛЬНАЯ -->
+  <section class="card">
+    <h2>Касательная и окружность</h2>
+    <p>Прямая и окружность могут расположиться тремя способами:</p>
+    <div class="diagram-grid">
+      <div class="diagram"><h3>Нет общих точек</h3><svg viewBox="0 0 300 190" role="img" aria-label="Прямая и окружность не пересекаются">
+<circle cx="150" cy="75" r="55" fill="none" stroke="#1C393F" stroke-width="2.5"/><line x1="30" y1="150" x2="270" y2="150" stroke="#7c3aed" stroke-width="2.6" stroke-linecap="round"/><circle cx="150" cy="75" r="3" fill="#1C393F"/>
+</svg><div class="caption">Прямая не пересекает окружность.</div></div>
+      <div class="diagram"><h3>Секущая</h3><svg viewBox="0 0 300 190" role="img" aria-label="Секущая">
+<circle cx="150" cy="75" r="55" fill="none" stroke="#1C393F" stroke-width="2.5"/><line x1="30" y1="105" x2="270" y2="105" stroke="#7c3aed" stroke-width="2.6" stroke-linecap="round"/><circle cx="103.9" cy="105" r="4.5" fill="#e11d48"/><circle cx="196.1" cy="105" r="4.5" fill="#e11d48"/><circle cx="150" cy="75" r="3" fill="#1C393F"/>
+</svg><div class="caption">Две общие точки.</div></div>
+      <div class="diagram"><h3>Касательная</h3><svg viewBox="0 0 300 190" role="img" aria-label="Касательная">
+<circle cx="150" cy="75" r="55" fill="none" stroke="#1C393F" stroke-width="2.5"/><line x1="30" y1="130" x2="270" y2="130" stroke="#7c3aed" stroke-width="2.6" stroke-linecap="round"/><circle cx="150" cy="130" r="4.5" fill="#e11d48"/><circle cx="150" cy="75" r="3" fill="#1C393F"/>
+</svg><div class="caption">Одна общая точка — точка касания.</div></div>
+    </div>
+
+    <div class="definition" style="margin-top:22px;">
+      <strong>Теорема.</strong> Касательная к окружности перпендикулярна радиусу, проведённому в точку касания.
+    </div>
+
+    <div class="diagram-grid">
+      <div class="diagram"><h3>Касательная и радиус</h3><svg viewBox="0 0 300 200" role="img" aria-label="Касательная перпендикулярна радиусу, проведённому в точку касания">
+<circle cx="150" cy="80" r="60" fill="none" stroke="#1C393F" stroke-width="2.5"/><line x1="40" y1="140" x2="260" y2="140" stroke="#7c3aed" stroke-width="2.6" stroke-linecap="round"/><line x1="150" y1="80" x2="150" y2="140" stroke="#e11d48" stroke-width="2.6" stroke-linecap="round"/><path d="M150 129 L161 129 L161 140" fill="none" stroke="#e11d48" stroke-width="2" stroke-linejoin="round"/><circle cx="150" cy="80" r="3.5" fill="#1C393F"/><circle cx="150" cy="140" r="4.5" fill="#1C393F"/><text x="138" y="78" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">O</text><text x="150" y="155" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">A</text><text x="40" y="155" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">C</text><text x="260" y="155" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">D</text>
+</svg><div class="caption">CD — касательная, OA ⟂ CD.</div></div>
+      <div class="diagram"><h3>Две касательные из точки</h3><svg viewBox="0 0 300 200" role="img" aria-label="Отрезки касательных, проведённых из одной точки, равны">
+<circle cx="110" cy="100" r="60" fill="none" stroke="#1C393F" stroke-width="2.5"/><line x1="260" y1="100" x2="134" y2="45" stroke="#2563eb" stroke-width="2.6" stroke-linecap="round"/><line x1="260" y1="100" x2="134" y2="155" stroke="#2563eb" stroke-width="2.6" stroke-linecap="round"/><line x1="110" y1="100" x2="134" y2="45" stroke="#e11d48" stroke-width="2" stroke-linecap="round"/><line x1="110" y1="100" x2="134" y2="155" stroke="#e11d48" stroke-width="2" stroke-linecap="round"/><line x1="110" y1="100" x2="260" y2="100" stroke="#1C393F" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="4 3"/><line x1="201.2" y1="67.8" x2="196.4" y2="78.8" stroke="#059669" stroke-width="2.5" stroke-linecap="round"/><line x1="197.6" y1="66.2" x2="192.8" y2="77.2" stroke="#059669" stroke-width="2.5" stroke-linecap="round"/><line x1="196.4" y1="121.2" x2="201.2" y2="132.2" stroke="#059669" stroke-width="2.5" stroke-linecap="round"/><line x1="192.8" y1="122.8" x2="197.6" y2="133.8" stroke="#059669" stroke-width="2.5" stroke-linecap="round"/><path d="M130.4 53.3 L138.6 56.9 L142.2 48.6" fill="none" stroke="#e11d48" stroke-width="2" stroke-linejoin="round"/><path d="M130.4 146.7 L138.6 143.1 L142.2 151.4" fill="none" stroke="#e11d48" stroke-width="2" stroke-linejoin="round"/><circle cx="110" cy="100" r="3.5" fill="#1C393F"/><text x="98" y="100" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">O</text><text x="272" y="100" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">P</text><text x="138" y="32" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">A</text><text x="138" y="168" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">B</text>
+</svg><div class="caption">PA = PB, OA ⟂ PA, OB ⟂ PB.</div></div>
+      <div class="diagram"><h3>Касательная и секущая</h3><svg viewBox="0 0 320 215" role="img" aria-label="Касательная AK и секущая ABC">
+<circle cx="116.8" cy="108.5" r="66.5" fill="none" stroke="#1C393F" stroke-width="2.4"/><line x1="32" y1="175" x2="176.8" y2="175" stroke="#7c3aed" stroke-width="2.6" stroke-linecap="round"/><line x1="36" y1="181.9" x2="132.2" y2="15.4" stroke="#2563eb" stroke-width="2.6" stroke-linecap="round"/><line x1="116.8" y1="108.5" x2="116.8" y2="175" stroke="#e11d48" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="4 3"/><path d="M116.8 166 L125.8 166 L125.8 175" fill="none" stroke="#e11d48" stroke-width="2" stroke-linejoin="round"/><circle cx="59.2" cy="141.7" r="3.5" fill="#1C393F"/><circle cx="116.8" cy="42" r="3.5" fill="#1C393F"/><circle cx="116.8" cy="175" r="3.5" fill="#1C393F"/><text x="27" y="183" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">A</text><text x="120.8" y="191" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">K</text><text x="45.2" y="139.7" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">B</text><text x="128.8" y="36" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">C</text>
+</svg><div class="caption">AK — касательная, ABC — секущая: AK² = AB · AC.</div></div>
+    </div>
+
+    <div class="note">Отрезки касательных, проведённых из одной точки к окружности, равны. Это свойство нужно для описанных многоугольников.</div>
+
+    <p style="margin-top:18px;"><strong>Касательная и секущая.</strong> Если из точки A вне окружности проведены касательная AK и секущая, пересекающая окружность в точках B и C, то квадрат касательной равен произведению всей секущей на её внешнюю часть:</p>
+    <div class="formula blue-formula">AK² = AB · AC</div>
+  </section>
+
+  <!-- ЦЕНТРАЛЬНЫЕ И ВПИСАННЫЕ УГЛЫ -->
+  <section class="card">
+    <h2>Центральные и вписанные углы</h2>
+    <p><strong>Градусная мера окружности — 360°.</strong> Дуга измеряется в градусах так же, как угол.</p>
+
+    <div class="diagram-grid">
+      <div class="diagram"><h3>Центральный угол</h3><svg viewBox="0 0 300 225" role="img" aria-label="Центральный угол AOB опирается на дугу AB">
+<circle cx="150" cy="110" r="85" fill="none" stroke="#1C393F" stroke-width="2.2"/><path d="M120.9 189.9 A85 85 0 0 0 229.9 80.9" fill="none" stroke="#ea580c" stroke-width="5" stroke-linecap="round"/><line x1="150" y1="110" x2="120.9" y2="189.9" stroke="#1C393F" stroke-width="2.2" stroke-linecap="round"/><line x1="150" y1="110" x2="229.9" y2="80.9" stroke="#1C393F" stroke-width="2.2" stroke-linecap="round"/><path d="M141.8 132.6 A24 24 0 0 0 172.6 101.8" fill="none" stroke="#e11d48" stroke-width="2.5" stroke-linecap="round"/><circle cx="150" cy="110" r="3.5" fill="#1C393F"/><text x="136" y="106" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">O</text><text x="115.8" y="204" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">A</text><text x="244" y="75.8" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">B</text>
+</svg><div class="caption">Вершина в центре O. ∠AOB опирается на дугу AB.</div></div>
+      <div class="diagram"><h3>Вписанный угол</h3><svg viewBox="0 0 300 225" role="img" aria-label="Вписанный угол ACB опирается на дугу AB">
+<circle cx="150" cy="110" r="85" fill="none" stroke="#1C393F" stroke-width="2.2"/><path d="M120.9 189.9 A85 85 0 0 0 229.9 80.9" fill="none" stroke="#ea580c" stroke-width="5" stroke-linecap="round"/><line x1="95.4" y1="44.9" x2="120.9" y2="189.9" stroke="#1C393F" stroke-width="2.2" stroke-linecap="round"/><line x1="95.4" y1="44.9" x2="229.9" y2="80.9" stroke="#1C393F" stroke-width="2.2" stroke-linecap="round"/><path d="M99.9 70.5 A26 26 0 0 0 120.5 51.6" fill="none" stroke="#7c3aed" stroke-width="2.5" stroke-linecap="round"/><circle cx="150" cy="110" r="3.5" fill="#1C393F"/><text x="136" y="106" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">O</text><text x="85.7" y="33.4" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">C</text><text x="115.8" y="204" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">A</text><text x="244" y="75.8" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">B</text>
+</svg><div class="caption">Вершина лежит на окружности. ∠ACB опирается на дугу AB (или хорду AB).</div></div>
+      <div class="diagram"><h3>Соответственные углы</h3><svg viewBox="0 0 300 225" role="img" aria-label="Соответственные вписанный и центральный углы">
+<circle cx="150" cy="110" r="85" fill="none" stroke="#1C393F" stroke-width="2.2"/><path d="M84.9 164.6 A85 85 0 0 0 223.6 152.5" fill="none" stroke="#ea580c" stroke-width="5" stroke-linecap="round"/><line x1="135.2" y1="26.3" x2="84.9" y2="164.6" stroke="#1C393F" stroke-width="2.2" stroke-linecap="round"/><line x1="135.2" y1="26.3" x2="223.6" y2="152.5" stroke="#1C393F" stroke-width="2.2" stroke-linecap="round"/><line x1="150" y1="110" x2="84.9" y2="164.6" stroke="#e11d48" stroke-width="2.2" stroke-linecap="round"/><line x1="150" y1="110" x2="223.6" y2="152.5" stroke="#e11d48" stroke-width="2.2" stroke-linecap="round"/><path d="M126.3 50.7 A26 26 0 0 0 150.2 47.6" fill="none" stroke="#7c3aed" stroke-width="2.5" stroke-linecap="round"/><path d="M131.6 125.4 A24 24 0 0 0 170.8 122" fill="none" stroke="#e11d48" stroke-width="2.5" stroke-linecap="round"/><path d="M127.8 128.6 A29 29 0 0 0 175.1 124.5" fill="none" stroke="#e11d48" stroke-width="2.5" stroke-linecap="round"/><circle cx="150" cy="110" r="3.5" fill="#1C393F"/><text x="153" y="96" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">O</text><text x="132.6" y="11.5" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">B</text><text x="73.4" y="174.3" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">A</text><text x="236.6" y="160" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">C</text>
+</svg><div class="caption">∠ABC вписанный, ∠AOC центральный. Они опираются на одну и ту же дугу AC.</div></div>
+      <div class="diagram"><h3>Не соответственные</h3><svg viewBox="0 0 300 225" role="img" aria-label="Несоответственные углы: опираются на разные дуги">
+<circle cx="150" cy="110" r="85" fill="none" stroke="#1C393F" stroke-width="2.2"/><path d="M84.9 164.6 A85 85 0 0 0 223.6 152.5" fill="none" stroke="#ea580c" stroke-width="5" stroke-linecap="round"/><path d="M229.9 80.9 A85 85 0 0 0 157.4 25.3" fill="none" stroke="#059669" stroke-width="5" stroke-linecap="round"/><line x1="135.2" y1="26.3" x2="84.9" y2="164.6" stroke="#1C393F" stroke-width="2.2" stroke-linecap="round"/><line x1="135.2" y1="26.3" x2="223.6" y2="152.5" stroke="#1C393F" stroke-width="2.2" stroke-linecap="round"/><line x1="150" y1="110" x2="229.9" y2="80.9" stroke="#e11d48" stroke-width="2.2" stroke-linecap="round"/><line x1="150" y1="110" x2="157.4" y2="25.3" stroke="#e11d48" stroke-width="2.2" stroke-linecap="round"/><path d="M126.3 50.7 A26 26 0 0 0 150.2 47.6" fill="none" stroke="#7c3aed" stroke-width="2.5" stroke-linecap="round"/><path d="M174.4 101.1 A26 26 0 0 0 152.3 84.1" fill="none" stroke="#e11d48" stroke-width="2.5" stroke-linecap="round"/><circle cx="150" cy="110" r="3.5" fill="#1C393F"/><text x="136" y="110" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">O</text><text x="132.6" y="11.5" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">B</text><text x="73.4" y="174.3" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">A</text><text x="236.6" y="160" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">C</text><text x="244" y="75.8" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">D</text><text x="158.7" y="10.4" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">E</text>
+</svg><div class="caption">Вписанный и центральный углы опираются на разные дуги.</div></div>
+    </div>
+
+    <h3 style="margin-top:26px;">Теоремы</h3>
+    <ul class="properties" style="margin-top:0;">
+      <li><span class="number">1</span><div><strong>Величина центрального угла равна дуге, на которую он опирается:</strong> ∠AOB = 40° ⇒ ∪AB = 40°.</div></li>
+      <li><span class="number">2</span><div><strong>Градусная мера вписанного угла равна половине дуги, на которую он опирается:</strong> ∠ABC = 40° ⇒ ∪AC = 80°.</div></li>
+      <li><span class="number">3</span><div><strong>Вписанные углы, опирающиеся на одну дугу, равны:</strong> ∠ABD = ∠ACD.</div></li>
+      <li><span class="number">4</span><div><strong>Если два вписанных угла опираются на одну хорду и лежат по разные стороны от неё, то их сумма равна 180°:</strong> ∠ABC + ∠ADC = 180°.</div></li>
+      <li><span class="number">5</span><div><strong>Вписанный угол, опирающийся на диаметр, — прямой:</strong> ∠ABC = 90°, если AC — диаметр.</div></li>
+    </ul>
+
+    <div class="diagram-grid">
+      <div class="diagram"><h3>Теорема 1</h3><svg viewBox="0 0 300 225" role="img" aria-label="Центральный угол равен дуге">
+<circle cx="150" cy="110" r="85" fill="none" stroke="#1C393F" stroke-width="2.2"/><path d="M120.9 189.9 A85 85 0 0 0 179.1 189.9" fill="none" stroke="#ea580c" stroke-width="5" stroke-linecap="round"/><line x1="150" y1="110" x2="120.9" y2="189.9" stroke="#1C393F" stroke-width="2.2" stroke-linecap="round"/><line x1="150" y1="110" x2="179.1" y2="189.9" stroke="#1C393F" stroke-width="2.2" stroke-linecap="round"/><path d="M139.7 138.2 A30 30 0 0 0 160.3 138.2" fill="none" stroke="#e11d48" stroke-width="2.5" stroke-linecap="round"/><text x="150" y="162" fill="#e11d48" font-size="13" font-weight="700" text-anchor="middle" dominant-baseline="central">40°</text><circle cx="150" cy="110" r="3.5" fill="#1C393F"/><text x="136" y="106" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">O</text><text x="116.1" y="203" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">A</text><text x="183.9" y="203" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">B</text><text x="150" y="212" fill="#ea580c" font-size="13" font-weight="700" text-anchor="middle" dominant-baseline="central">∪AB = 40°</text>
+</svg><div class="caption">∠AOB = ∪AB = 40°.</div></div>
+      <div class="diagram"><h3>Теорема 2</h3><svg viewBox="0 0 300 225" role="img" aria-label="Вписанный угол равен половине дуги">
+<circle cx="150" cy="110" r="85" fill="none" stroke="#1C393F" stroke-width="2.2"/><path d="M80.4 158.8 A85 85 0 0 0 185.9 187" fill="none" stroke="#ea580c" stroke-width="5" stroke-linecap="round"/><line x1="135.2" y1="26.3" x2="80.4" y2="158.8" stroke="#1C393F" stroke-width="2.2" stroke-linecap="round"/><line x1="135.2" y1="26.3" x2="185.9" y2="187" stroke="#1C393F" stroke-width="2.2" stroke-linecap="round"/><path d="M124.5 52.2 A28 28 0 0 0 143.7 53" fill="none" stroke="#7c3aed" stroke-width="2.5" stroke-linecap="round"/><text x="133.1" y="76.2" fill="#7c3aed" font-size="13" font-weight="700" text-anchor="middle" dominant-baseline="central">40°</text><circle cx="150" cy="110" r="3.5" fill="#1C393F"/><text x="136" y="104" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">O</text><text x="132.6" y="11.5" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">B</text><text x="68.1" y="167.4" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">A</text><text x="192.3" y="200.6" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">C</text><text x="150" y="212" fill="#ea580c" font-size="13" font-weight="700" text-anchor="middle" dominant-baseline="central">∪AC = 80°</text>
+</svg><div class="caption">∠ABC = ½ · ∪AC.</div></div>
+      <div class="diagram"><h3>Теорема 3</h3><svg viewBox="0 0 300 225" role="img" aria-label="Вписанные углы, опирающиеся на одну дугу, равны">
+<circle cx="150" cy="110" r="85" fill="none" stroke="#1C393F" stroke-width="2.2"/><path d="M73 145.9 A85 85 0 0 0 227 145.9" fill="none" stroke="#db2777" stroke-width="5" stroke-linecap="round"/><line x1="114.1" y1="33" x2="73" y2="145.9" stroke="#1C393F" stroke-width="2.2" stroke-linecap="round"/><line x1="114.1" y1="33" x2="227" y2="145.9" stroke="#1C393F" stroke-width="2.2" stroke-linecap="round"/><line x1="179.1" y1="30.1" x2="73" y2="145.9" stroke="#1C393F" stroke-width="2.2" stroke-linecap="round"/><line x1="179.1" y1="30.1" x2="227" y2="145.9" stroke="#1C393F" stroke-width="2.2" stroke-linecap="round"/><path d="M105.9 55.5 A24 24 0 0 0 131 49.9" fill="none" stroke="#ea580c" stroke-width="2.5" stroke-linecap="round"/><path d="M162.9 47.8 A24 24 0 0 0 188.3 52.3" fill="none" stroke="#ea580c" stroke-width="2.5" stroke-linecap="round"/><text x="107.7" y="19.4" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">B</text><text x="184.2" y="16" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">C</text><text x="59.4" y="152.3" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">A</text><text x="240.6" y="152.3" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">D</text>
+</svg><div class="caption">Равные углы опираются на дугу AD.</div></div>
+      <div class="diagram"><h3>Теорема 4</h3><svg viewBox="0 0 300 225" role="img" aria-label="Вписанные углы по разные стороны от хорды AC">
+<circle cx="150" cy="110" r="85" fill="none" stroke="#1C393F" stroke-width="2.2"/><polygon points="73,145.9 135.2,26.3 227,145.9 150,195" fill="none" stroke="#1C393F" stroke-width="2.2" stroke-linejoin="round"/><line x1="73" y1="145.9" x2="227" y2="145.9" stroke="#e11d48" stroke-width="3.5" stroke-linecap="round"/><path d="M124.2 47.6 A24 24 0 0 0 149.9 45.3" fill="none" stroke="#7c3aed" stroke-width="2.5" stroke-linecap="round"/><path d="M129.8 182.1 A24 24 0 0 1 170.2 182.1" fill="none" stroke="#ea580c" stroke-width="2.5" stroke-linecap="round"/><text x="139.1" y="70.1" fill="#7c3aed" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">β</text><text x="150" y="151" fill="#ea580c" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">δ</text><text x="132.6" y="11.5" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">B</text><text x="59.4" y="152.3" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">A</text><text x="240.6" y="152.3" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">C</text><text x="150" y="210" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">D</text>
+</svg><div class="caption">AC — хорда, β + δ = 180°.</div></div>
+      <div class="diagram"><h3>Теорема 5</h3><svg viewBox="0 0 300 225" role="img" aria-label="Вписанный угол, опирающийся на диаметр, прямой">
+<circle cx="150" cy="110" r="85" fill="none" stroke="#1C393F" stroke-width="2.2"/><line x1="65" y1="110" x2="235" y2="110" stroke="#e11d48" stroke-width="3.5" stroke-linecap="round"/><line x1="135.2" y1="26.3" x2="65" y2="110" stroke="#1C393F" stroke-width="2.2" stroke-linecap="round"/><line x1="135.2" y1="26.3" x2="235" y2="110" stroke="#1C393F" stroke-width="2.2" stroke-linecap="round"/><path d="M127.5 35.5 L136.7 43.2 L144.4 34" fill="none" stroke="#7c3aed" stroke-width="2" stroke-linejoin="round"/><circle cx="150" cy="110" r="3.5" fill="#1C393F"/><text x="153" y="124" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">O</text><text x="132.6" y="11.5" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">B</text><text x="50" y="110" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">A</text><text x="250" y="110" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">C</text>
+</svg><div class="caption">AC — диаметр, ∠ABC = 90°.</div></div>
+    </div>
+  </section>
+
+  <!-- ЧЕТЫРЁХУГОЛЬНИКИ -->
+  <section class="card">
+    <h2>Вписанная и описанная окружность четырёхугольника</h2>
+
+    <div class="diagram-grid">
+      <div class="diagram">
+        <h3>Описанная окружность</h3>
+        <svg viewBox="0 0 320 235" role="img" aria-label="Четырёхугольник, вписанный в окружность">
+<circle cx="160" cy="115" r="85" fill="none" stroke="#1C393F" stroke-width="2"/><polygon points="80.1,144.1 145.2,31.3 242.1,93 189.1,194.9" fill="none" stroke="#1C393F" stroke-width="2.5" stroke-linejoin="round"/><path d="M91.1 125 A22 22 0 0 1 100.1 153.4" fill="none" stroke="#ea580c" stroke-width="2.5" stroke-linecap="round"/><path d="M223.5 81.2 A22 22 0 0 0 231.9 112.5" fill="none" stroke="#ea580c" stroke-width="2.5" stroke-linecap="round"/><path d="M134.2 50.3 A22 22 0 0 0 163.8 43.1" fill="none" stroke="#059669" stroke-width="2.5" stroke-linecap="round"/><path d="M169.1 185.6 A22 22 0 0 1 199.2 175.4" fill="none" stroke="#059669" stroke-width="2.5" stroke-linecap="round"/><text x="66" y="149.2" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">A</text><text x="142.6" y="16.5" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">B</text><text x="256.6" y="89.1" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">C</text><text x="194.2" y="209" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">D</text><circle cx="160" cy="115" r="3" fill="#1C393F"/><text x="170" y="119" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">O</text>
+</svg>
+        <div class="caption">Окружность проходит через все вершины. ABCD — вписанный четырёхугольник.</div>
+      </div>
+      <div class="diagram">
+        <h3>Вписанная окружность</h3>
+        <svg viewBox="0 0 320 235" role="img" aria-label="Четырёхугольник, описанный около окружности">
+<circle cx="160" cy="108" r="55" fill="none" stroke="#1C393F" stroke-width="2"/><polygon points="91.3,117 139.9,32.9 227.5,83.4 182.2,207.9" fill="none" stroke="#1C393F" stroke-width="2.5" stroke-linejoin="round"/><circle cx="121.1" cy="146.9" r="4" fill="#e11d48"/><circle cx="112.4" cy="80.5" r="4" fill="#e11d48"/><circle cx="187.5" cy="60.4" r="4" fill="#e11d48"/><circle cx="211.7" cy="126.8" r="4" fill="#e11d48"/><circle cx="160" cy="108" r="3" fill="#1C393F"/><text x="109.8" y="158.2" fill="#e11d48" font-size="14" font-weight="700" text-anchor="middle" dominant-baseline="central">K</text><text x="98.5" y="72.5" fill="#e11d48" font-size="14" font-weight="700" text-anchor="middle" dominant-baseline="central">M</text><text x="194.5" y="48.2" fill="#e11d48" font-size="14" font-weight="700" text-anchor="middle" dominant-baseline="central">N</text><text x="226.7" y="132.3" fill="#e11d48" font-size="14" font-weight="700" text-anchor="middle" dominant-baseline="central">P</text><text x="75.3" y="118.6" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">A</text>
+<text x="135.8" y="17.4" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">B</text>
+<text x="242.3" y="77.5" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">C</text>
+<text x="185.7" y="223.5" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">D</text><text x="170" y="112" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">O</text>
+</svg>
+        <div class="caption">Окружность касается всех сторон: M ∈ AB, N ∈ BC, P ∈ CD, K ∈ AD. ABCD — описанный.</div>
+      </div>
+    </div>
+
+    <ul class="properties">
+      <li><span class="number">1</span><div><strong>Четырёхугольник вписан в окружность</strong> (окружность описана около него). <strong>Теорема:</strong> <span class="orange">∠A + ∠C</span> = <span class="green">∠B + ∠D</span> = 180°.</div></li>
+      <li><span class="number">2</span><div><strong>Четырёхугольник описан около окружности</strong> (окружность в него вписана). <strong>Теорема:</strong> <span class="blue">AB + CD = BC + AD</span>.</div></li>
+      <li><span class="number">3</span><div><strong>Вписанные в окружность трапеция и прямоугольник.</strong> Трапеция, вписанная в окружность, равнобедренная. У вписанного прямоугольника диагональ — диаметр.</div></li>
+      <li><span class="number">4</span><div><strong>Площадь многоугольника, описанного около окружности:</strong> <span class="green">S = r · p</span>, где p — полупериметр. Это верно и для треугольника.</div></li>
+      <li><span class="number">5</span><div><strong>Трапеция, описанная около окружности:</strong> её высота равна диаметру окружности, <span class="purple">h = 2r</span>.</div></li>
+    </ul>
+  </section>
+
+  <!-- ПРАВИЛЬНЫЕ МНОГОУГОЛЬНИКИ -->
+  <section class="card">
+    <h2>Правильные многоугольники</h2>
+    <div class="definition">
+      <span class="blue">Правильный многоугольник</span> — многоугольник, у которого все стороны и все углы равны.
+    </div>
+
+    <ul class="properties">
+      <li><span class="number">1</span><div><strong>Правильный многоугольник всегда выпуклый.</strong><br>
+        Сумма углов n-угольника: <span class="blue">Σ = 180° · (n − 2)</span>.<br>
+        Один угол: <span class="green">α = <span class="fraction"><span>Σ</span><span>n</span></span> = <span class="fraction"><span>180° · (n − 2)</span><span>n</span></span></span>.</div></li>
+      <li><span class="number">2</span><div><strong>Любой правильный многоугольник одновременно вписан в окружность и описан около неё,</strong> причём центры этих окружностей совпадают.</div></li>
+    </ul>
+
+    <div class="diagram-grid">
+      <div class="diagram">
+        <h3>Квадрат</h3>
+        <svg viewBox="0 0 320 245" role="img" aria-label="Квадрат ABCD, описанный около окружности, и квадрат A₁B₁C₁D₁, вписанный в неё">
+<polygon points="80,202 80,42 240,42 240,202" fill="none" stroke="#1C393F" stroke-width="2.5" stroke-linejoin="round"/><circle cx="160" cy="122" r="80" fill="none" stroke="#1C393F" stroke-width="2.2"/><polygon points="80,122 160,42 240,122 160,202" fill="none" stroke="#7c3aed" stroke-width="2.6" stroke-linejoin="round"/><line x1="160" y1="122" x2="80" y2="122" stroke="#e11d48" stroke-width="2" stroke-linecap="round"/><line x1="160" y1="122" x2="160" y2="202" stroke="#e11d48" stroke-width="2" stroke-linecap="round"/><path d="M136 122 A24 24 0 0 0 160 146" fill="none" stroke="#e11d48" stroke-width="2.5" stroke-linecap="round"/><text x="128.9" y="153.1" fill="#e11d48" font-size="13" font-weight="700" text-anchor="middle" dominant-baseline="central">90°</text><circle cx="160" cy="122" r="3.5" fill="#1C393F"/><text x="172" y="116" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">O</text><text x="68" y="214" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">A</text><text x="68" y="30" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">B</text><text x="252" y="30" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">C</text><text x="252" y="214" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">D</text><text x="68" y="122" fill="#7c3aed" font-size="13" font-weight="700" text-anchor="middle" dominant-baseline="central">A₁</text><text x="160" y="29" fill="#7c3aed" font-size="13" font-weight="700" text-anchor="middle" dominant-baseline="central">B₁</text><text x="254" y="122" fill="#7c3aed" font-size="13" font-weight="700" text-anchor="middle" dominant-baseline="central">C₁</text><text x="160" y="216" fill="#7c3aed" font-size="13" font-weight="700" text-anchor="middle" dominant-baseline="central">D₁</text>
+</svg>
+        <div class="caption">ABCD описан около окружности, A₁B₁C₁D₁ вписан в окружность. ∠A₁OD₁ — центральный угол правильного n-угольника, он равен 360° ÷ n.</div>
+      </div>
+      <div class="diagram">
+        <h3>Шестиугольник</h3>
+        <svg viewBox="0 0 300 225" role="img" aria-label="Правильный шестиугольник: R = a">
+<circle cx="150" cy="112" r="80" fill="none" stroke="#1C393F" stroke-width="1.8" stroke-dasharray="5 4"/><polygon points="230,112 190,42.7 110,42.7 70,112 110,181.3 190,181.3" fill="#FDF1C8" stroke="#1C393F" stroke-width="2.5" stroke-linejoin="round"/><line x1="150" y1="112" x2="230" y2="112" stroke="#2563eb" stroke-width="1.6" stroke-linecap="round"/><line x1="150" y1="112" x2="190" y2="42.7" stroke="#2563eb" stroke-width="1.6" stroke-linecap="round"/><line x1="150" y1="112" x2="110" y2="42.7" stroke="#2563eb" stroke-width="1.6" stroke-linecap="round"/><line x1="150" y1="112" x2="70" y2="112" stroke="#2563eb" stroke-width="1.6" stroke-linecap="round"/><line x1="150" y1="112" x2="110" y2="181.3" stroke="#2563eb" stroke-width="1.6" stroke-linecap="round"/><line x1="150" y1="112" x2="190" y2="181.3" stroke="#2563eb" stroke-width="1.6" stroke-linecap="round"/><circle cx="150" cy="112" r="3.5" fill="#1C393F"/><text x="150" y="28.7" fill="#e11d48" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">a</text><text x="190" y="124" fill="#2563eb" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">R</text><text x="138" y="112" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">O</text>
+</svg>
+        <div class="caption">Шесть равносторонних треугольников: R = a.</div>
+      </div>
+    </div>
+
+    <p style="margin-top:20px;"><strong>Радиусы окружностей</strong> правильного n-угольника со стороной aₙ: описанной (R) и вписанной (r):</p>
+    <div class="formula">R = <span class="fraction"><span>aₙ</span><span>2 · sin(180° / n)</span></span></div>
+    <div class="formula blue-formula">r = <span class="fraction"><span>aₙ</span><span>2 · tg(180° / n)</span></span></div>
+
+    <h3 style="margin-top:24px;">Формулы для R и r правильных треугольника, квадрата и шестиугольника</h3>
+    <div class="table-wrap">
+      <table class="formulas">
+        <tr><th></th><th>n = 3</th><th>n = 4</th><th>n = 6</th></tr>
+        <tr><td class="rowhead">R (описанная)</td><td>R = <span class="fraction"><span>a₃√3</span><span>3</span></span></td><td>R = <span class="fraction"><span>a₄√2</span><span>2</span></span></td><td>R = a₆</td></tr>
+        <tr><td class="rowhead">r (вписанная)</td><td>r = <span class="fraction"><span>a₃√3</span><span>6</span></span></td><td>r = <span class="fraction"><span>a₄</span><span>2</span></span></td><td>r = <span class="fraction"><span>a₆√3</span><span>2</span></span></td></tr>
+      </table>
+    </div>
+
+    <div class="note">
+      В равностороннем треугольнике центры вписанной и описанной окружностей совпадают и лежат в точке пересечения медиан, поэтому они делят высоту в отношении 2 : 1:
+      R = 2r и h = 3r.
+    </div>
+  </section>
+
+  <!-- ЗАДАЧИ -->
+  <section class="card">
+    <h2>Примеры решения задач</h2>
+<h3 class="grp">Хорда, касательная и секущая</h3>
+    <div class="task">
+      <p class="task-title">Задача 1.<span class="fipi">№ 340587</span></p>
+      <p>Найдите длину хорды окружности радиусом 13 см, если расстояние от центра окружности до хорды равно 5 см.</p>
+      <div class="solution">
+        <div class="solution-steps">
+          <div class="prop-box"><span class="prop-label">Свойство</span>Перпендикуляр, опущенный из центра окружности на хорду, делит эту хорду пополам.</div>
+          <p>Расстояние от центра до хорды — перпендикуляр OH. Он делит хорду пополам: AH = HB.</p>
+          <p>В △AOH угол H прямой: AH = √(OA² − OH²) = √(13² − 5²) = √(169 − 25) = √144 = 12.</p>
+          <p>AB = 2 · AH = 2 · 12 = 24.</p>
+          <div class="answer">Ответ: 24 см</div>
+        </div>
+        <div class="diagram">
+          <svg viewBox="0 0 320 210" role="img" aria-label="Хорда AB на расстоянии 5 от центра окружности радиуса 13">
+<circle cx="160" cy="100" r="91" fill="none" stroke="#1C393F" stroke-width="2.5"/><line x1="76" y1="135" x2="244" y2="135" stroke="#2563eb" stroke-width="2.6" stroke-linecap="round"/><line x1="160" y1="100" x2="160" y2="135" stroke="#e11d48" stroke-width="2.4" stroke-linecap="round"/><line x1="160" y1="100" x2="76" y2="135" stroke="#1C393F" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="4 3"/><path d="M160 125 L170 125 L170 135" fill="none" stroke="#e11d48" stroke-width="2" stroke-linejoin="round"/><circle cx="160" cy="100" r="3.5" fill="#1C393F"/><text x="148" y="96" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">O</text><text x="63" y="139" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">A</text><text x="257" y="139" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">B</text><text x="172" y="148" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">H</text><text x="170" y="117.5" fill="#e11d48" font-size="14" font-weight="700" text-anchor="middle" dominant-baseline="central">5</text><text x="112" y="107.5" fill="#2563eb" font-size="14" font-weight="700" text-anchor="middle" dominant-baseline="central">13</text><text x="160" y="165" fill="#059669" font-size="16" font-weight="700" text-anchor="middle" dominant-baseline="central">?</text>
+</svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="task">
+      <p class="task-title">Задача 2.<span class="fipi">№ 340174</span></p>
+      <p>На отрезке AB выбрана точка C так, что AC = 75 и BC = 10. Построена окружность с центром A, проходящая через C. Найдите длину отрезка касательной, проведённой из точки B к этой окружности.</p>
+      <div class="solution">
+        <div class="solution-steps">
+          <div class="prop-box"><span class="prop-label">Свойство</span>Касательная к окружности перпендикулярна радиусу, проведённому в точку касания.</div>
+          <p>Пусть F — точка касания. AC = AF = 75 — радиус окружности.</p>
+          <p>AB = AC + CB = 75 + 10 = 85.</p>
+          <p>Касательная перпендикулярна радиусу, проведённому в точку касания, поэтому △AFB прямоугольный, ∠AFB = 90°.</p>
+          <p>FB = √(AB² − AF²) = √(85² − 75²) = √((85 − 75)(85 + 75)) = √(10 · 160) = √1600 = 40.</p>
+          <div class="answer">Ответ: 40</div>
+        </div>
+        <div class="diagram">
+          <svg viewBox="0 0 320 215" role="img" aria-label="Касательная BF к окружности с центром A">
+<circle cx="110" cy="110" r="75" fill="none" stroke="#1C393F" stroke-width="2.5"/><line x1="35" y1="110" x2="207" y2="110" stroke="#1C393F" stroke-width="2.2" stroke-linecap="round"/><line x1="201.6" y1="97.6" x2="161.1" y2="173.5" stroke="#7c3aed" stroke-width="2.6" stroke-linecap="round"/><line x1="110" y1="110" x2="176.2" y2="145.3" stroke="#e11d48" stroke-width="2.4" stroke-linecap="round"/><path d="M167.4 140.6 L172.1 131.8 L180.9 136.5" fill="none" stroke="#e11d48" stroke-width="2" stroke-linejoin="round"/><circle cx="110" cy="110" r="3.5" fill="#1C393F"/><circle cx="185" cy="110" r="3.5" fill="#1C393F"/><text x="107" y="97" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">A</text><text x="183" y="97" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">C</text><text x="203" y="97" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">B</text><text x="162.2" y="157.3" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">F</text><text x="139.5" y="126" fill="#2563eb" font-size="14" font-weight="700" text-anchor="middle" dominant-baseline="central">75</text><text x="195" y="126" fill="#2563eb" font-size="14" font-weight="700" text-anchor="middle" dominant-baseline="central">10</text><text x="199.6" y="133.6" fill="#059669" font-size="16" font-weight="700" text-anchor="middle" dominant-baseline="central">?</text>
+</svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="task">
+      <p class="task-title">Задача 3.<span class="fipi">№ 340337</span></p>
+      <p>Касательные в точках A и B к окружности с центром O пересекаются под углом 72°. Найдите угол ABO. Ответ дайте в градусах.</p>
+      <div class="solution">
+        <div class="solution-steps">
+          <div class="prop-box"><span class="prop-label">Свойство</span>Касательная перпендикулярна радиусу, проведённому в точку касания. Радиусы равны, поэтому △AOB равнобедренный.</div>
+          <p>Пусть касательные пересекаются в точке P, ∠APB = 72°.</p>
+          <p>Радиус, проведённый в точку касания, перпендикулярен касательной: ∠OAP = ∠OBP = 90°.</p>
+          <p>Сумма углов четырёхугольника OAPB равна 360°: ∠AOB = 360° − 90° − 90° − 72° = 108°.</p>
+          <p>OA = OB — радиусы, поэтому △AOB равнобедренный: ∠ABO = (180° − 108°) ÷ 2 = 36°.</p>
+          <p>Проверка: PA = PB, ∠PBA = (180° − 72°) ÷ 2 = 54°, ∠ABO = 90° − 54° = 36°.</p>
+          <div class="answer">Ответ: 36</div>
+        </div>
+        <div class="diagram">
+          <svg viewBox="0 0 320 210" role="img" aria-label="Касательные в точках A и B пересекаются под углом 72°">
+<circle cx="110" cy="105" r="70" fill="none" stroke="#1C393F" stroke-width="2.5"/><line x1="229.1" y1="105" x2="151.1" y2="48.4" stroke="#7c3aed" stroke-width="2.6" stroke-linecap="round"/><line x1="229.1" y1="105" x2="151.1" y2="161.6" stroke="#7c3aed" stroke-width="2.6" stroke-linecap="round"/><line x1="110" y1="105" x2="151.1" y2="48.4" stroke="#e11d48" stroke-width="2" stroke-linecap="round"/><line x1="110" y1="105" x2="151.1" y2="161.6" stroke="#e11d48" stroke-width="2" stroke-linecap="round"/><line x1="151.1" y1="48.4" x2="151.1" y2="161.6" stroke="#1C393F" stroke-width="2" stroke-linecap="round"/><path d="M145.9 55.6 L153.1 60.9 L158.4 53.7" fill="none" stroke="#e11d48" stroke-width="2" stroke-linejoin="round"/><path d="M145.9 154.4 L153.1 149.1 L158.4 156.3" fill="none" stroke="#e11d48" stroke-width="2" stroke-linejoin="round"/><path d="M196.7 81.5 A40 40 0 0 0 196.7 128.5" fill="none" stroke="#ea580c" stroke-width="2.5" stroke-linecap="round"/><text x="167.1" y="105" fill="#ea580c" font-size="13" font-weight="700" text-anchor="middle" dominant-baseline="central">72°</text><path d="M151.1 135.6 A26 26 0 0 0 135.9 140.6" fill="none" stroke="#059669" stroke-width="2.5" stroke-linecap="round"/><text x="136.9" y="117.9" fill="#059669" font-size="16" font-weight="700" text-anchor="middle" dominant-baseline="central">?</text><circle cx="110" cy="105" r="3.5" fill="#1C393F"/><text x="98" y="105" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">O</text><text x="151.1" y="34.4" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">A</text><text x="151.1" y="175.6" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">B</text><text x="242.1" y="105" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">P</text>
+</svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="task">
+      <p class="task-title">Задача 4.<span class="fipi">№ 369504</span></p>
+      <p>На окружности отмечены точки A и B так, что меньшая дуга AB равна 72°. Прямая BC касается окружности в точке B так, что угол ABC острый. Найдите угол ABC. Ответ дайте в градусах.</p>
+      <div class="solution">
+        <div class="solution-steps">
+          <div class="prop-box"><span class="prop-label">Свойство</span>Центральный угол равен дуге, на которую опирается. Касательная перпендикулярна радиусу, проведённому в точку касания.</div>
+          <p>Центральный угол равен дуге, на которую опирается: ∠BOA = 72°.</p>
+          <p>OA = OB — радиусы, △OBA равнобедренный: ∠OBA = (180° − 72°) ÷ 2 = 54°.</p>
+          <p>Касательная перпендикулярна радиусу: ∠OBC = 90°.</p>
+          <p>∠ABC = 90° − 54° = 36°.</p>
+          <div class="answer">Ответ: 36</div>
+        </div>
+        <div class="diagram">
+          <svg viewBox="0 0 320 210" role="img" aria-label="Дуга AB равна 72°, BC — касательная">
+<circle cx="120" cy="100" r="70" fill="none" stroke="#1C393F" stroke-width="2.5"/><line x1="50" y1="170" x2="250" y2="170" stroke="#7c3aed" stroke-width="2.6" stroke-linecap="round"/><line x1="120" y1="100" x2="186.6" y2="121.6" stroke="#e11d48" stroke-width="2" stroke-linecap="round"/><line x1="120" y1="100" x2="120" y2="170" stroke="#e11d48" stroke-width="2" stroke-linecap="round"/><line x1="186.6" y1="121.6" x2="120" y2="170" stroke="#1C393F" stroke-width="2.2" stroke-linecap="round"/><path d="M120 160 L130 160 L130 170" fill="none" stroke="#e11d48" stroke-width="2" stroke-linejoin="round"/><path d="M144.7 108 A26 26 0 0 1 120 126" fill="none" stroke="#ea580c" stroke-width="2.5" stroke-linecap="round"/><text x="146.5" y="136.4" fill="#ea580c" font-size="12" font-weight="700" text-anchor="middle" dominant-baseline="central">72°</text><path d="M144.3 152.4 A30 30 0 0 1 150 170" fill="none" stroke="#059669" stroke-width="2.5" stroke-linecap="round"/><text x="169.5" y="153.9" fill="#059669" font-size="16" font-weight="700" text-anchor="middle" dominant-baseline="central">?</text><circle cx="120" cy="100" r="3.5" fill="#1C393F"/><text x="107" y="100" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">O</text><text x="199.6" y="113.6" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">A</text><text x="116" y="185" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">B</text><text x="254" y="185" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">C</text>
+</svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="task">
+      <p class="task-title">Задача 5.<span class="fipi">№ 356543</span></p>
+      <p>Через точку A, лежащую вне окружности, проведены две прямые. Одна прямая касается окружности в точке K. Другая прямая пересекает окружность в точках B и C, причём AB = 2, AC = 8. Найдите AK.</p>
+      <div class="solution">
+        <div class="solution-steps">
+          <div class="prop-box"><span class="prop-label">Свойство</span>Квадрат отрезка касательной равен произведению секущей на её внешнюю часть: AK² = AB · AC.</div>
+          <p>AK — касательная, ABC — секущая, AB — её внешняя часть.</p>
+          <p>AK² = AB · AC = 2 · 8 = 16.</p>
+          <p>AK = √16 = 4.</p>
+          <div class="answer">Ответ: 4</div>
+        </div>
+        <div class="diagram">
+          <svg viewBox="0 0 320 215" role="img" aria-label="Касательная AK и секущая ABC">
+<circle cx="116.8" cy="108.5" r="66.5" fill="none" stroke="#1C393F" stroke-width="2.4"/><line x1="32" y1="175" x2="176.8" y2="175" stroke="#7c3aed" stroke-width="2.6" stroke-linecap="round"/><line x1="36" y1="181.9" x2="132.2" y2="15.4" stroke="#2563eb" stroke-width="2.6" stroke-linecap="round"/><line x1="116.8" y1="108.5" x2="116.8" y2="175" stroke="#e11d48" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="4 3"/><path d="M116.8 166 L125.8 166 L125.8 175" fill="none" stroke="#e11d48" stroke-width="2" stroke-linejoin="round"/><circle cx="59.2" cy="141.7" r="3.5" fill="#1C393F"/><circle cx="116.8" cy="42" r="3.5" fill="#1C393F"/><circle cx="116.8" cy="175" r="3.5" fill="#1C393F"/><text x="27" y="183" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">A</text><text x="120.8" y="191" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">K</text><text x="45.2" y="139.7" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">B</text><text x="128.8" y="36" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">C</text><text x="25.2" y="157.7" fill="#2563eb" font-size="13" font-weight="700" text-anchor="middle" dominant-baseline="central">AB = 2</text><text x="162.8" y="56" fill="#2563eb" font-size="13" font-weight="700" text-anchor="middle" dominant-baseline="central">AC = 8</text><text x="78.4" y="192" fill="#059669" font-size="16" font-weight="700" text-anchor="middle" dominant-baseline="central">?</text>
+</svg>
+        </div>
+      </div>
+    </div>
+<h3 class="grp">Центральные и вписанные углы</h3>
+    <div class="task">
+      <p class="task-title">Задача 6.<span class="fipi">№ 311956</span></p>
+      <p>Треугольник ABC вписан в окружность с центром в точке O. Найдите градусную меру угла C треугольника ABC, если угол AOB равен 48°.</p>
+      <div class="solution">
+        <div class="solution-steps">
+          <div class="prop-box"><span class="prop-label">Свойство</span>Вписанный угол равен половине центрального угла, опирающегося на ту же дугу.</div>
+          <p>∠AOB — центральный, ∠ACB — вписанный, оба опираются на дугу AB.</p>
+          <p>∠C = ∠AOB ÷ 2 = 48° ÷ 2 = 24°.</p>
+          <div class="answer">Ответ: 24°</div>
+        </div>
+        <div class="diagram">
+          <svg viewBox="0 0 320 215" role="img" aria-label="Треугольник ABC, вписанный в окружность, ∠AOB = 48°">
+<circle cx="160" cy="105" r="78" fill="none" stroke="#1C393F" stroke-width="2.4"/><polygon points="128.3,176.3 191.7,176.3 160,27" fill="none" stroke="#1C393F" stroke-width="2.4" stroke-linejoin="round"/><line x1="160" y1="105" x2="128.3" y2="176.3" stroke="#e11d48" stroke-width="2.2" stroke-linecap="round"/><line x1="160" y1="105" x2="191.7" y2="176.3" stroke="#e11d48" stroke-width="2.2" stroke-linecap="round"/><path d="M149.4 128.8 A26 26 0 0 0 170.6 128.8" fill="none" stroke="#ea580c" stroke-width="2.5" stroke-linecap="round"/><text x="160" y="151" fill="#ea580c" font-size="12" font-weight="700" text-anchor="middle" dominant-baseline="central">48°</text><path d="M154.6 52.4 A26 26 0 0 0 165.4 52.4" fill="none" stroke="#059669" stroke-width="2.5" stroke-linecap="round"/><text x="160" y="73" fill="#059669" font-size="16" font-weight="700" text-anchor="middle" dominant-baseline="central">?</text><circle cx="160" cy="105" r="3.5" fill="#1C393F"/><text x="172" y="101" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">O</text><text x="122.6" y="189" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">A</text><text x="197.4" y="189" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">B</text><text x="160" y="13" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">C</text>
+</svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="task">
+      <p class="task-title">Задача 7.<span class="fipi">№ 314811</span></p>
+      <p>Точка O — центр окружности, ∠AOB = 84° (см. рис.). Найдите величину угла ACB (в градусах).</p>
+      <div class="solution">
+        <div class="solution-steps">
+          <div class="prop-box"><span class="prop-label">Свойство</span>Вписанный угол равен половине центрального угла, опирающегося на ту же дугу.</div>
+          <p>∠ACB — вписанный, ∠AOB — центральный, оба опираются на дугу AB.</p>
+          <p>∠ACB = ∠AOB ÷ 2 = 84° ÷ 2 = 42°.</p>
+          <div class="answer">Ответ: 42</div>
+        </div>
+        <div class="diagram">
+          <svg viewBox="0 0 320 215" role="img" aria-label="Угол AOB равен 84°, найти угол ACB">
+<circle cx="160" cy="105" r="78" fill="none" stroke="#1C393F" stroke-width="2.4"/><line x1="100.2" y1="54.9" x2="116.4" y2="169.7" stroke="#1C393F" stroke-width="2.2" stroke-linecap="round"/><line x1="100.2" y1="54.9" x2="219.8" y2="155.1" stroke="#1C393F" stroke-width="2.2" stroke-linecap="round"/><line x1="116.4" y1="169.7" x2="219.8" y2="155.1" stroke="#1C393F" stroke-width="2.2" stroke-linecap="round"/><line x1="160" y1="105" x2="116.4" y2="169.7" stroke="#e11d48" stroke-width="2.2" stroke-linecap="round"/><line x1="160" y1="105" x2="219.8" y2="155.1" stroke="#e11d48" stroke-width="2.2" stroke-linecap="round"/><path d="M146.6 124.9 A24 24 0 0 0 178.4 120.4" fill="none" stroke="#ea580c" stroke-width="2.5" stroke-linecap="round"/><text x="165.8" y="146.6" fill="#ea580c" font-size="12" font-weight="700" text-anchor="middle" dominant-baseline="central">84°</text><path d="M103.9 80.6 A26 26 0 0 0 120.2 71.6" fill="none" stroke="#059669" stroke-width="2.5" stroke-linecap="round"/><text x="122.5" y="95.1" fill="#059669" font-size="16" font-weight="700" text-anchor="middle" dominant-baseline="central">?</text><circle cx="160" cy="105" r="3.5" fill="#1C393F"/><text x="162" y="91" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">O</text><text x="108.6" y="181.3" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">A</text><text x="230.5" y="164.1" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">B</text><text x="89.5" y="45.9" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">C</text>
+</svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="task">
+      <p class="task-title">Задача 8.<span class="fipi">№ 311517</span></p>
+      <p>В окружности с центром O отрезки AC и BD — диаметры. Величина центрального угла AOD равна 110°. Найдите величину вписанного угла ACB. Ответ дайте в градусах.</p>
+      <div class="solution">
+        <div class="solution-steps">
+          <div class="prop-box"><span class="prop-label">Свойство</span>Вписанный угол равен половине центрального, опирающегося на ту же дугу. Смежные углы в сумме дают 180°.</div>
+          <p>BD — диаметр, поэтому ∠AOB и ∠AOD смежные: ∠AOB = 180° − 110° = 70°.</p>
+          <p>Вписанный ∠ACB опирается на ту же дугу AB, что и центральный ∠AOB.</p>
+          <p>∠ACB = 70° ÷ 2 = 35°.</p>
+          <div class="answer">Ответ: 35</div>
+        </div>
+        <div class="diagram">
+          <svg viewBox="0 0 320 215" role="img" aria-label="Диаметры AC и BD, угол AOD равен 110°">
+<circle cx="160" cy="105" r="78" fill="none" stroke="#1C393F" stroke-width="2.4"/><line x1="115.3" y1="168.9" x2="204.7" y2="41.1" stroke="#2563eb" stroke-width="2.4" stroke-linecap="round"/><line x1="204.7" y1="168.9" x2="115.3" y2="41.1" stroke="#2563eb" stroke-width="2.4" stroke-linecap="round"/><line x1="204.7" y1="41.1" x2="204.7" y2="168.9" stroke="#1C393F" stroke-width="2.2" stroke-linecap="round"/><path d="M146.2 124.7 A24 24 0 0 1 146.2 85.3" fill="none" stroke="#ea580c" stroke-width="2.5" stroke-linecap="round"/><text x="116" y="105" fill="#ea580c" font-size="12" font-weight="700" text-anchor="middle" dominant-baseline="central">110°</text><path d="M189.8 62.4 A26 26 0 0 0 204.7 67.1" fill="none" stroke="#059669" stroke-width="2.5" stroke-linecap="round"/><text x="190.9" y="85" fill="#059669" font-size="16" font-weight="700" text-anchor="middle" dominant-baseline="central">?</text><circle cx="160" cy="105" r="3.5" fill="#1C393F"/><text x="160" y="121" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">O</text><text x="107.2" y="29.6" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">D</text><text x="107.2" y="180.4" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">A</text><text x="212.8" y="29.6" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">C</text><text x="212.8" y="180.4" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">B</text>
+</svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="task">
+      <p class="task-title">Задача 9.<span class="fipi">№ 349314</span></p>
+      <p>В окружности с центром O отрезки AC и BD — диаметры. Угол ACB равен 36°. Найдите угол AOD. Ответ дайте в градусах.</p>
+      <div class="solution">
+        <div class="solution-steps">
+          <div class="prop-box"><span class="prop-label">Свойство</span>Центральный угол вдвое больше вписанного, опирающегося на ту же дугу. Смежные углы в сумме дают 180°.</div>
+          <p>Вписанный ∠ACB опирается на дугу AB, значит, центральный ∠AOB = 2 · 36° = 72°.</p>
+          <p>BD — диаметр, поэтому ∠AOD и ∠AOB смежные: ∠AOD = 180° − 72° = 108°.</p>
+          <div class="answer">Ответ: 108</div>
+        </div>
+        <div class="diagram">
+          <svg viewBox="0 0 320 215" role="img" aria-label="Диаметры AC и BD, угол ACB равен 36°">
+<circle cx="160" cy="105" r="78" fill="none" stroke="#1C393F" stroke-width="2.4"/><line x1="104.8" y1="160.2" x2="215.2" y2="49.8" stroke="#2563eb" stroke-width="2.4" stroke-linecap="round"/><line x1="90.5" y1="69.6" x2="229.5" y2="140.4" stroke="#2563eb" stroke-width="2.4" stroke-linecap="round"/><line x1="215.2" y1="49.8" x2="90.5" y2="69.6" stroke="#1C393F" stroke-width="2.2" stroke-linecap="round"/><path d="M195.4 69.6 A28 28 0 0 1 187.5 54.2" fill="none" stroke="#ea580c" stroke-width="2.5" stroke-linecap="round"/><text x="170.6" y="72.5" fill="#ea580c" font-size="12" font-weight="700" text-anchor="middle" dominant-baseline="central">36°</text><path d="M144.4 120.6 A22 22 0 0 0 179.6 115" fill="none" stroke="#059669" stroke-width="2.5" stroke-linecap="round"/><text x="166.3" y="144.5" fill="#059669" font-size="16" font-weight="700" text-anchor="middle" dominant-baseline="central">?</text><circle cx="160" cy="105" r="3.5" fill="#1C393F"/><text x="168" y="95" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">O</text><text x="78" y="63.2" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">B</text><text x="94.9" y="170.1" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">A</text><text x="225.1" y="39.9" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">C</text><text x="242" y="146.8" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">D</text>
+</svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="task">
+      <p class="task-title">Задача 10.<span class="fipi">№ 142</span></p>
+      <p>В окружности с центром в точке O проведены диаметры AD и BC, угол OCD равен 30°. Найдите величину угла OAB.</p>
+      <div class="solution">
+        <div class="solution-steps">
+          <div class="prop-box"><span class="prop-label">Свойство</span>Диаметры равны и точкой пересечения делятся пополам. Вертикальные углы равны. В равнобедренном треугольнике углы при основании равны.</div>
+          <p>OC = OD (радиусы), △COD равнобедренный: ∠ODC = ∠OCD = 30°.</p>
+          <p>OA = OD, OB = OC (радиусы), ∠AOB = ∠DOC (вертикальные), поэтому △AOB = △DOC.</p>
+          <p>Значит, ∠OAB = ∠ODC = 30°.</p>
+          <div class="answer">Ответ: 30</div>
+        </div>
+        <div class="diagram">
+          <svg viewBox="0 0 320 215" role="img" aria-label="Диаметры AD и BC, угол OCD равен 30°">
+<circle cx="160" cy="105" r="78" fill="none" stroke="#1C393F" stroke-width="2.4"/><line x1="121" y1="37.5" x2="199" y2="172.5" stroke="#2563eb" stroke-width="2.4" stroke-linecap="round"/><line x1="238" y1="105" x2="82" y2="105" stroke="#2563eb" stroke-width="2.4" stroke-linecap="round"/><line x1="121" y1="37.5" x2="238" y2="105" stroke="#1C393F" stroke-width="2.2" stroke-linecap="round"/><line x1="82" y1="105" x2="199" y2="172.5" stroke="#1C393F" stroke-width="2.2" stroke-linecap="round"/><path d="M112 105 A30 30 0 0 1 108 120" fill="none" stroke="#ea580c" stroke-width="2.5" stroke-linecap="round"/><text x="134.2" y="119" fill="#ea580c" font-size="12" font-weight="700" text-anchor="middle" dominant-baseline="central">30°</text><path d="M136 63.4 A30 30 0 0 0 147 52.5" fill="none" stroke="#059669" stroke-width="2.5" stroke-linecap="round"/><text x="159.2" y="75.6" fill="#059669" font-size="16" font-weight="700" text-anchor="middle" dominant-baseline="central">?</text><circle cx="160" cy="105" r="3.5" fill="#1C393F"/><text x="162" y="92" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">O</text><text x="114" y="25.3" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">A</text><text x="252" y="105" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">B</text><text x="68" y="105" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">C</text><text x="206" y="184.7" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">D</text>
+</svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="task">
+      <p class="task-title">Задача 11.<span class="fipi">№ 314850</span></p>
+      <p>В окружности с центром в точке O проведены диаметры AD и BC, угол OAB равен 70°. Найдите величину угла OCD.</p>
+      <div class="solution">
+        <div class="solution-steps">
+          <div class="prop-box"><span class="prop-label">Свойство</span>Диаметры равны и точкой пересечения делятся пополам. Вертикальные углы равны. В равнобедренном треугольнике углы при основании равны.</div>
+          <p>OA = OB (радиусы), △AOB равнобедренный: ∠OBA = ∠OAB = 70°, ∠AOB = 180° − 2 · 70° = 40°.</p>
+          <p>∠COD = ∠AOB = 40° (вертикальные).</p>
+          <p>OC = OD, △COD равнобедренный: ∠OCD = (180° − 40°) ÷ 2 = 70°.</p>
+          <div class="answer">Ответ: 70</div>
+        </div>
+        <div class="diagram">
+          <svg viewBox="0 0 320 215" role="img" aria-label="Диаметры AD и BC, угол OAB равен 70°">
+<circle cx="160" cy="105" r="78" fill="none" stroke="#1C393F" stroke-width="2.4"/><line x1="92.5" y1="66" x2="227.5" y2="144" stroke="#2563eb" stroke-width="2.4" stroke-linecap="round"/><line x1="133.3" y1="31.7" x2="186.7" y2="178.3" stroke="#2563eb" stroke-width="2.4" stroke-linecap="round"/><line x1="92.5" y1="66" x2="133.3" y2="31.7" stroke="#1C393F" stroke-width="2.2" stroke-linecap="round"/><line x1="186.7" y1="178.3" x2="227.5" y2="144" stroke="#1C393F" stroke-width="2.2" stroke-linecap="round"/><path d="M118.4 81 A30 30 0 0 0 115.4 46.7" fill="none" stroke="#ea580c" stroke-width="2.5" stroke-linecap="round"/><text x="144.3" y="61.5" fill="#ea580c" font-size="12" font-weight="700" text-anchor="middle" dominant-baseline="central">70°</text><path d="M176.4 150.1 A30 30 0 0 1 209.7 159" fill="none" stroke="#059669" stroke-width="2.5" stroke-linecap="round"/><text x="200.1" y="128.1" fill="#059669" font-size="16" font-weight="700" text-anchor="middle" dominant-baseline="central">?</text><circle cx="160" cy="105" r="3.5" fill="#1C393F"/><text x="172" y="105" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">O</text><text x="80.3" y="59" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">A</text><text x="128.5" y="18.5" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">B</text><text x="191.5" y="191.5" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">C</text><text x="239.7" y="151" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">D</text>
+</svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="task">
+      <p class="task-title">Задача 12.<span class="fipi">№ 339419</span></p>
+      <p>На окружности по разные стороны от диаметра AB взяты точки M и N. Известно, что ∠NBA = 38°. Найдите угол NMB. Ответ дайте в градусах.</p>
+      <div class="solution">
+        <div class="solution-steps">
+          <div class="prop-box"><span class="prop-label">Свойство</span>Вписанный угол равен половине дуги, на которую опирается. Диаметр делит окружность на две дуги по 180°.</div>
+          <p>∠NBA — вписанный и опирается на дугу AN: ∪AN = 2 · 38° = 76°.</p>
+          <p>AB — диаметр, поэтому полуокружность ANB равна 180°: ∪NB = 180° − 76° = 104°.</p>
+          <p>∠NMB — вписанный и опирается на дугу NB (точка M лежит на другой полуокружности): ∠NMB = 104° ÷ 2 = 52°.</p>
+          <p>Проверка: ∠ANB = 90° (опирается на диаметр), ∠NAB = 90° − 38° = 52°, а ∠NAB и ∠NMB опираются на одну дугу NB.</p>
+          <div class="answer">Ответ: 52</div>
+        </div>
+        <div class="diagram">
+          <svg viewBox="0 0 320 215" role="img" aria-label="AB — диаметр, ∠NBA = 38°">
+<circle cx="160" cy="105" r="78" fill="none" stroke="#1C393F" stroke-width="2.4"/><line x1="82" y1="105" x2="238" y2="105" stroke="#2563eb" stroke-width="2.4" stroke-linecap="round"/><line x1="141.1" y1="29.3" x2="238" y2="105" stroke="#1C393F" stroke-width="2.2" stroke-linecap="round"/><line x1="139.8" y1="180.3" x2="238" y2="105" stroke="#1C393F" stroke-width="2.2" stroke-linecap="round"/><line x1="141.1" y1="29.3" x2="139.8" y2="180.3" stroke="#1C393F" stroke-width="2.2" stroke-linecap="round"/><line x1="141.1" y1="29.3" x2="82" y2="105" stroke="#1C393F" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="4 3"/><path d="M206 105 A32 32 0 0 1 212.8 85.3" fill="none" stroke="#ea580c" stroke-width="2.5" stroke-linecap="round"/><text x="185.1" y="86.8" fill="#ea580c" font-size="12" font-weight="700" text-anchor="middle" dominant-baseline="central">38°</text><path d="M140 156.3 A24 24 0 0 1 158.9 165.7" fill="none" stroke="#059669" stroke-width="2.5" stroke-linecap="round"/><text x="158.6" y="142.8" fill="#059669" font-size="16" font-weight="700" text-anchor="middle" dominant-baseline="central">?</text><circle cx="160" cy="105" r="3" fill="#1C393F"/><text x="68" y="105" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">A</text><text x="252" y="105" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">B</text><text x="137.7" y="15.7" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">N</text><text x="136.2" y="193.9" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">M</text>
+</svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="task">
+      <p class="task-title">Задача 13.<span class="fipi">№ 341673</span></p>
+      <p>Сторона AC треугольника ABC содержит центр описанной около него окружности. Найдите ∠C, если ∠A = 75°. Ответ дайте в градусах.</p>
+      <div class="solution">
+        <div class="solution-steps">
+          <div class="prop-box"><span class="prop-label">Свойство</span>Если центр описанной окружности лежит на стороне треугольника, то эта сторона — диаметр, а противолежащий угол — прямой.</div>
+          <p>AC содержит центр, значит, AC — диаметр, и вписанный ∠B = 90°.</p>
+          <p>∠C = 180° − 90° − 75° = 15°.</p>
+          <div class="answer">Ответ: 15</div>
+        </div>
+        <div class="diagram">
+          <svg viewBox="0 0 320 215" role="img" aria-label="Сторона AC — диаметр описанной окружности">
+<circle cx="160" cy="105" r="78" fill="none" stroke="#1C393F" stroke-width="2.4"/><polygon points="82,105 238,105 92.5,66" fill="none" stroke="#1C393F" stroke-width="2.4" stroke-linejoin="round"/><line x1="82" y1="105" x2="238" y2="105" stroke="#2563eb" stroke-width="2.4" stroke-linecap="round"/><path d="M112 105 A30 30 0 0 0 89.8 76" fill="none" stroke="#ea580c" stroke-width="2.5" stroke-linecap="round"/><text x="124.8" y="72.1" fill="#ea580c" font-size="12" font-weight="700" text-anchor="middle" dominant-baseline="central">75°</text><path d="M204 105 A34 34 0 0 1 205.2 96.2" fill="none" stroke="#059669" stroke-width="2.5" stroke-linecap="round"/><text x="180.5" y="97.4" fill="#059669" font-size="16" font-weight="700" text-anchor="middle" dominant-baseline="central">?</text><circle cx="160" cy="105" r="3.5" fill="#1C393F"/><text x="160" y="121" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">O</text><text x="68" y="105" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">A</text><text x="252" y="105" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">C</text><text x="80.3" y="59" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">B</text>
+</svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="task">
+      <p class="task-title">Задача 14.<span class="fipi">№ 348961</span></p>
+      <p>Центр окружности, описанной около треугольника ABC, лежит на стороне AB. Радиус окружности равен 6,5. Найдите AC, если BC = 12.</p>
+      <div class="solution">
+        <div class="solution-steps">
+          <div class="prop-box"><span class="prop-label">Свойство</span>Если центр описанной окружности лежит на стороне треугольника, то эта сторона — диаметр, а противолежащий угол — прямой.</div>
+          <p>AB — диаметр: AB = 2 · 6,5 = 13, ∠C = 90°.</p>
+          <p>По теореме Пифагора AC = √(AB² − BC²) = √(13² − 12²) = √25 = 5.</p>
+          <div class="answer">Ответ: 5</div>
+        </div>
+        <div class="diagram">
+          <svg viewBox="0 0 320 215" role="img" aria-label="Центр описанной окружности лежит на AB">
+<circle cx="160" cy="105" r="78" fill="none" stroke="#1C393F" stroke-width="2.4"/><polygon points="82,105 238,105 105.1,49.6" fill="none" stroke="#1C393F" stroke-width="2.4" stroke-linejoin="round"/><line x1="82" y1="105" x2="238" y2="105" stroke="#2563eb" stroke-width="2.4" stroke-linecap="round"/><path d="M101.2 58.8 L110.5 62.7 L114.3 53.5" fill="none" stroke="#e11d48" stroke-width="2" stroke-linejoin="round"/><circle cx="160" cy="105" r="3.5" fill="#1C393F"/><text x="160" y="121" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">O</text><text x="199" y="93" fill="#2563eb" font-size="13" font-weight="700" text-anchor="middle" dominant-baseline="central">6,5</text><text x="176.9" y="64.4" fill="#2563eb" font-size="14" font-weight="700" text-anchor="middle" dominant-baseline="central">12</text><text x="80.6" y="71.9" fill="#059669" font-size="16" font-weight="700" text-anchor="middle" dominant-baseline="central">?</text><text x="69" y="109" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">A</text><text x="251" y="109" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">B</text><text x="101.1" y="36.6" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">C</text>
+</svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="task">
+      <p class="task-title">Задача 15.<span class="fipi">№ 450514</span></p>
+      <p>В треугольнике ABC угол C равен 45°, AB = 6√2. Найдите радиус окружности, описанной около этого треугольника.</p>
+      <div class="solution">
+        <div class="solution-steps">
+          <div class="prop-box"><span class="prop-label">Свойство</span>Центральный угол вдвое больше вписанного, опирающегося на ту же дугу.</div>
+          <p>Центральный ∠AOB = 2 · ∠C = 90°.</p>
+          <p>OA = OB = R, △AOB прямоугольный равнобедренный: AB² = R² + R² = 2R².</p>
+          <p>R = AB ÷ √2 = 6√2 ÷ √2 = 6.</p>
+          <p>Проверка по теореме синусов: 2R = AB ÷ sin C = 6√2 ÷ (√2/2) = 12, R = 6.</p>
+          <div class="answer">Ответ: 6</div>
+        </div>
+        <div class="diagram">
+          <svg viewBox="0 0 320 215" role="img" aria-label="Треугольник ABC, ∠C = 45°, AB = 6√2">
+<circle cx="160" cy="105" r="78" fill="none" stroke="#1C393F" stroke-width="2.4"/><polygon points="104.8,160.2 215.2,160.2 146.5,28.2" fill="none" stroke="#1C393F" stroke-width="2.4" stroke-linejoin="round"/><line x1="160" y1="105" x2="104.8" y2="160.2" stroke="#e11d48" stroke-width="2.2" stroke-linecap="round"/><line x1="160" y1="105" x2="215.2" y2="160.2" stroke="#e11d48" stroke-width="2.2" stroke-linecap="round"/><path d="M139.2 51.1 A24 24 0 0 0 157.5 49.5" fill="none" stroke="#ea580c" stroke-width="2.5" stroke-linecap="round"/><text x="150.3" y="72" fill="#ea580c" font-size="12" font-weight="700" text-anchor="middle" dominant-baseline="central">45°</text><path d="M152.9 112.1 L160 119.1 L167.1 112.1" fill="none" stroke="#e11d48" stroke-width="1.6" stroke-linejoin="round"/><circle cx="160" cy="105" r="3.5" fill="#1C393F"/><text x="160" y="91" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">O</text><text x="160" y="178.2" fill="#2563eb" font-size="14" font-weight="700" text-anchor="middle" dominant-baseline="central">6√2</text><text x="114.4" y="138.6" fill="#059669" font-size="13" font-weight="700" text-anchor="middle" dominant-baseline="central">R = ?</text><text x="94.9" y="170.1" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">A</text><text x="225.1" y="170.1" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">B</text><text x="144" y="14.4" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">C</text>
+</svg>
+        </div>
+      </div>
+    </div>
+<h3 class="grp">Вписанные четырёхугольники и прямоугольник</h3>
+    <div class="task">
+      <p class="task-title">Задача 16.<span class="fipi">№ 356438</span></p>
+      <p>Угол A четырёхугольника ABCD, вписанного в окружность, равен 82°. Найдите угол C этого четырёхугольника. Ответ дайте в градусах.</p>
+      <div class="solution">
+        <div class="solution-steps">
+          <div class="prop-box"><span class="prop-label">Свойство</span>Сумма противоположных углов четырёхугольника, вписанного в окружность, равна 180°.</div>
+          <p>ABCD вписан в окружность: ∠A + ∠C = 180°.</p>
+          <p>∠C = 180° − 82° = 98°.</p>
+          <div class="answer">Ответ: 98</div>
+        </div>
+        <div class="diagram">
+          <svg viewBox="0 0 320 215" role="img" aria-label="Четырёхугольник ABCD, вписанный в окружность, ∠A = 82°">
+<circle cx="160" cy="105" r="78" fill="none" stroke="#1C393F" stroke-width="2.4"/><polygon points="96.1,149.7 127,34.3 233.3,78.3 211.2,163.9" fill="none" stroke="#1C393F" stroke-width="2.4" stroke-linejoin="round"/><path d="M102.3 126.6 A24 24 0 0 1 119.9 152.7" fill="none" stroke="#ea580c" stroke-width="2.5" stroke-linecap="round"/><text x="132.6" y="125.1" fill="#ea580c" font-size="12" font-weight="700" text-anchor="middle" dominant-baseline="central">82°</text><path d="M213 69.9 A22 22 0 0 0 227.8 99.6" fill="none" stroke="#059669" stroke-width="2.5" stroke-linecap="round"/><text x="197.5" y="96.2" fill="#059669" font-size="16" font-weight="700" text-anchor="middle" dominant-baseline="central">?</text><circle cx="160" cy="105" r="3" fill="#1C393F"/><text x="84.6" y="157.8" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">A</text><text x="121.1" y="21.6" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">B</text><text x="246.5" y="73.5" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">C</text><text x="220.4" y="174.4" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">D</text>
+</svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="task">
+      <p class="task-title">Задача 17.<span class="fipi">№ 356448</span></p>
+      <p>Угол A трапеции ABCD с основаниями AD и BC, вписанной в окружность, равен 81°. Найдите угол C этой трапеции. Ответ дайте в градусах.</p>
+      <div class="solution">
+        <div class="solution-steps">
+          <div class="prop-box"><span class="prop-label">Свойство</span>Сумма противоположных углов четырёхугольника, вписанного в окружность, равна 180°.</div>
+          <p>Трапеция вписана в окружность, значит, ∠A + ∠C = 180°.</p>
+          <p>∠C = 180° − 81° = 99°.</p>
+          <div class="answer">Ответ: 99</div>
+        </div>
+        <div class="diagram">
+          <svg viewBox="0 0 320 215" role="img" aria-label="Трапеция ABCD, вписанная в окружность, ∠A = 81°">
+<circle cx="160" cy="105" r="78" fill="none" stroke="#1C393F" stroke-width="2.4"/><polygon points="84.7,125.2 94.6,62.5 225.4,62.5 235.3,125.2" fill="none" stroke="#1C393F" stroke-width="2.4" stroke-linejoin="round"/><path d="M88.4 101.5 A24 24 0 0 1 108.7 125.2" fill="none" stroke="#ea580c" stroke-width="2.5" stroke-linecap="round"/><text x="116.6" y="97.9" fill="#ea580c" font-size="12" font-weight="700" text-anchor="middle" dominant-baseline="central">81°</text><path d="M203.4 62.5 A22 22 0 0 0 228.9 84.2" fill="none" stroke="#059669" stroke-width="2.5" stroke-linecap="round"/><text x="199.4" y="92.9" fill="#059669" font-size="16" font-weight="700" text-anchor="middle" dominant-baseline="central">?</text><circle cx="160" cy="105" r="3" fill="#1C393F"/><text x="71.1" y="128.8" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">A</text><text x="82.8" y="54.9" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">B</text><text x="237.2" y="54.9" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">C</text><text x="248.9" y="128.8" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">D</text>
+</svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="task">
+      <p class="task-title">Задача 18.<span class="fipi">№ 472378</span></p>
+      <p>Синус угла между стороной и диагональю прямоугольника равен 0,6. Диаметр описанной около него окружности равен 10. Найдите площадь прямоугольника.</p>
+      <div class="solution">
+        <div class="solution-steps">
+          <div class="prop-box"><span class="prop-label">Свойство</span>Прямоугольник, вписанный в окружность: его диагональ — диаметр (угол 90° опирается на диаметр).</div>
+          <p>Диагональ — диаметр: d = 10.</p>
+          <p>Меньшая сторона лежит против угла α: a = d · sin α = 10 · 0,6 = 6.</p>
+          <p>Другая сторона b = √(10² − 6²) = √64 = 8.</p>
+          <p>S = a · b = 6 · 8 = 48.</p>
+          <div class="answer">Ответ: 48</div>
+        </div>
+        <div class="diagram">
+          <svg viewBox="0 0 320 215" role="img" aria-label="Прямоугольник, вписанный в окружность диаметра 10">
+<circle cx="160" cy="105" r="60" fill="none" stroke="#1C393F" stroke-width="2.4"/><polygon points="112,141 208,141 208,69 112,69" fill="none" stroke="#1C393F" stroke-width="2.4" stroke-linejoin="round"/><line x1="112" y1="141" x2="208" y2="69" stroke="#e11d48" stroke-width="2.4" stroke-linecap="round"/><path d="M146 141 A34 34 0 0 0 139.2 120.6" fill="none" stroke="#ea580c" stroke-width="2.5" stroke-linecap="round"/><text x="178" y="132" fill="#ea580c" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">α</text><circle cx="160" cy="105" r="3" fill="#1C393F"/><text x="186" y="126" fill="#2563eb" font-size="14" font-weight="700" text-anchor="middle" dominant-baseline="central">10</text><text x="160" y="96" fill="#059669" font-size="14" font-weight="700" text-anchor="middle" dominant-baseline="central">S = ?</text><text x="60" y="60" fill="#ea580c" font-size="13" font-weight="700" text-anchor="middle" dominant-baseline="central">sin α = 0,6</text><text x="99" y="147" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">A</text><text x="221" y="147" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">B</text><text x="221" y="65" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">C</text><text x="99" y="65" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">D</text>
+</svg>
+        </div>
+      </div>
+    </div>
+<h3 class="grp">Квадрат и окружность</h3>
+    <div class="task">
+      <p class="task-title">Задача 19.<span class="fipi">№ 356399</span></p>
+      <p>Сторона квадрата равна 6. Найдите радиус окружности, вписанной в этот квадрат.</p>
+      <div class="solution">
+        <div class="solution-steps">
+          <div class="prop-box"><span class="prop-label">Свойство</span>Диаметр вписанной в квадрат окружности равен стороне квадрата: r = a ÷ 2.</div>
+          <p>Окружность касается всех сторон, поэтому её диаметр равен стороне квадрата.</p>
+          <p>r = 6 ÷ 2 = 3.</p>
+          <div class="answer">Ответ: 3</div>
+        </div>
+        <div class="diagram">
+          <svg viewBox="0 0 320 215" role="img" aria-label="Квадрат со стороной 6 и вписанная окружность">
+<polygon points="90,38 230,38 230,178 90,178" fill="none" stroke="#1C393F" stroke-width="2.4" stroke-linejoin="round"/><circle cx="160" cy="108" r="70" fill="none" stroke="#1C393F" stroke-width="2.4"/><line x1="160" y1="108" x2="230" y2="108" stroke="#e11d48" stroke-width="2.4" stroke-linecap="round"/><circle cx="160" cy="108" r="3.5" fill="#1C393F"/><text x="194" y="98" fill="#059669" font-size="14" font-weight="700" text-anchor="middle" dominant-baseline="central">r = ?</text><text x="160" y="195" fill="#2563eb" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">6</text>
+</svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="task">
+      <p class="task-title">Задача 20.<span class="fipi">№ 341707</span></p>
+      <p>Найдите площадь квадрата, описанного вокруг окружности радиуса 7.</p>
+      <div class="solution">
+        <div class="solution-steps">
+          <div class="prop-box"><span class="prop-label">Свойство</span>Сторона квадрата, описанного около окружности, равна диаметру этой окружности.</div>
+          <p>Сторона квадрата равна диаметру: a = 2r = 2 · 7 = 14.</p>
+          <p>S = a² = 14² = 196.</p>
+          <div class="answer">Ответ: 196</div>
+        </div>
+        <div class="diagram">
+          <svg viewBox="0 0 320 215" role="img" aria-label="Квадрат, описанный около окружности радиуса 7">
+<polygon points="90,38 230,38 230,178 90,178" fill="none" stroke="#1C393F" stroke-width="2.4" stroke-linejoin="round"/><circle cx="160" cy="108" r="70" fill="none" stroke="#1C393F" stroke-width="2.4"/><line x1="160" y1="108" x2="230" y2="108" stroke="#e11d48" stroke-width="2.4" stroke-linecap="round"/><circle cx="160" cy="108" r="3.5" fill="#1C393F"/><text x="194" y="98" fill="#2563eb" font-size="14" font-weight="700" text-anchor="middle" dominant-baseline="central">r = 7</text><text x="160" y="164" fill="#059669" font-size="14" font-weight="700" text-anchor="middle" dominant-baseline="central">S = ?</text>
+</svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="task">
+      <p class="task-title">Задача 21.<span class="fipi">№ 356369</span></p>
+      <p>Радиус вписанной в квадрат окружности равен 2√2. Найдите диагональ этого квадрата.</p>
+      <div class="solution">
+        <div class="solution-steps">
+          <div class="prop-box"><span class="prop-label">Свойство</span>Сторона квадрата, описанного около окружности, равна её диаметру. Диагональ квадрата равна a√2.</div>
+          <p>Сторона квадрата равна диаметру: a = 2r = 2 · 2√2 = 4√2.</p>
+          <p>Диагональ d = a√2 = 4√2 · √2 = 8.</p>
+          <div class="answer">Ответ: 8</div>
+        </div>
+        <div class="diagram">
+          <svg viewBox="0 0 320 215" role="img" aria-label="Окружность радиуса 2√2, вписанная в квадрат">
+<polygon points="90,38 230,38 230,178 90,178" fill="none" stroke="#1C393F" stroke-width="2.4" stroke-linejoin="round"/><circle cx="160" cy="108" r="70" fill="none" stroke="#1C393F" stroke-width="2.4"/><line x1="90" y1="38" x2="230" y2="178" stroke="#e11d48" stroke-width="2.4" stroke-linecap="round"/><line x1="160" y1="108" x2="230" y2="108" stroke="#2563eb" stroke-width="2" stroke-linecap="round"/><circle cx="160" cy="108" r="3.5" fill="#1C393F"/><text x="196" y="99" fill="#2563eb" font-size="13" font-weight="700" text-anchor="middle" dominant-baseline="central">2√2</text><text x="126" y="130" fill="#059669" font-size="14" font-weight="700" text-anchor="middle" dominant-baseline="central">d = ?</text>
+</svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="task">
+      <p class="task-title">Задача 22.<span class="fipi">№ 369738</span></p>
+      <p>Радиус окружности, описанной около квадрата, равен 16√2. Найдите длину стороны этого квадрата.</p>
+      <div class="solution">
+        <div class="solution-steps">
+          <div class="prop-box"><span class="prop-label">Свойство</span>Для квадрата R = a√2 ÷ 2 (диагональ квадрата — диаметр описанной окружности).</div>
+          <p>R = a√2 ÷ 2, откуда a = 2R ÷ √2 = R√2.</p>
+          <p>a = 16√2 · √2 = 16 · 2 = 32.</p>
+          <div class="answer">Ответ: 32</div>
+        </div>
+        <div class="diagram">
+          <svg viewBox="0 0 320 215" role="img" aria-label="Квадрат, вписанный в окружность радиуса 16√2">
+<circle cx="160" cy="105" r="78" fill="none" stroke="#1C393F" stroke-width="2.4"/><polygon points="104.8,49.8 215.2,49.8 215.2,160.2 104.8,160.2" fill="none" stroke="#1C393F" stroke-width="2.4" stroke-linejoin="round"/><line x1="160" y1="105" x2="215.2" y2="49.8" stroke="#e11d48" stroke-width="2.4" stroke-linecap="round"/><circle cx="160" cy="105" r="3.5" fill="#1C393F"/><text x="148" y="111" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">O</text><text x="191.6" y="65.4" fill="#2563eb" font-size="13" font-weight="700" text-anchor="middle" dominant-baseline="central">R = 16√2</text><text x="160" y="177.2" fill="#059669" font-size="16" font-weight="700" text-anchor="middle" dominant-baseline="central">?</text>
+</svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="task">
+      <p class="task-title">Задача 23.<span class="fipi">№ 462105</span></p>
+      <p>Точка O является серединой стороны CD квадрата ABCD. Радиус окружности с центром в точке O, проходящей через вершину A, равен 5. Найдите площадь квадрата ABCD.</p>
+      <div class="solution">
+        <div class="solution-steps">
+          <div class="prop-box"><span class="prop-label">Свойство</span>Все точки окружности равноудалены от её центра: OA = r. Теорема Пифагора.</div>
+          <p>Пусть сторона квадрата равна a, тогда OD = a ÷ 2 и OA = 5.</p>
+          <p>В △AOD угол D прямой: OA² = AD² + OD², то есть 25 = a² + a²/4 = 5a²/4.</p>
+          <p>Отсюда a² = 20, и площадь квадрата S = a² = 20.</p>
+          <div class="answer">Ответ: 20</div>
+        </div>
+        <div class="diagram">
+          <svg viewBox="0 0 320 215" role="img" aria-label="Точка O — середина стороны CD квадрата ABCD">
+<circle cx="160" cy="135" r="62.6" fill="none" stroke="#1C393F" stroke-width="2.4"/><polygon points="132,79 188,79 188,135 132,135" fill="#FDF1C8" stroke="#1C393F" stroke-width="2.4" stroke-linejoin="round"/><line x1="160" y1="135" x2="132" y2="79" stroke="#e11d48" stroke-width="2.4" stroke-linecap="round"/><path d="M132 126 L141 126 L141 135" fill="none" stroke="#e11d48" stroke-width="2" stroke-linejoin="round"/><circle cx="160" cy="135" r="3.5" fill="#1C393F"/><text x="160" y="151" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">O</text><text x="132" y="107" fill="#2563eb" font-size="14" font-weight="700" text-anchor="middle" dominant-baseline="central">5</text><text x="160" y="104" fill="#059669" font-size="14" font-weight="700" text-anchor="middle" dominant-baseline="central">S = ?</text><text x="119" y="73" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">A</text><text x="201" y="73" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">B</text><text x="201" y="131" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">C</text><text x="119" y="131" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">D</text>
+</svg>
+        </div>
+      </div>
+    </div>
+<h3 class="grp">Равносторонний треугольник и окружность</h3>
+    <div class="task">
+      <p class="task-title">Задача 24.<span class="fipi">№ 356488</span></p>
+      <p>Сторона равностороннего треугольника равна 2√3. Найдите радиус окружности, вписанной в этот треугольник.</p>
+      <div class="solution">
+        <div class="solution-steps">
+          <div class="prop-box"><span class="prop-label">Свойство</span>Для равностороннего треугольника r = a√3 ÷ 6.</div>
+          <p>r = a√3 ÷ 6 = 2√3 · √3 ÷ 6 = 6 ÷ 6 = 1.</p>
+          <div class="answer">Ответ: 1</div>
+        </div>
+        <div class="diagram">
+          <svg viewBox="0 0 320 200" role="img" aria-label="Равносторонний треугольник с вписанной окружностью">
+<polygon points="80,168 240,168 160,29.4" fill="none" stroke="#1C393F" stroke-width="2.4" stroke-linejoin="round"/><circle cx="160" cy="121.8" r="46.2" fill="none" stroke="#1C393F" stroke-width="2.4"/><line x1="160" y1="121.8" x2="160" y2="168" stroke="#e11d48" stroke-width="2.4" stroke-linecap="round"/><path d="M160 160 L168 160 L168 168" fill="none" stroke="#e11d48" stroke-width="2" stroke-linejoin="round"/><circle cx="160" cy="121.8" r="3.5" fill="#1C393F"/><text x="148" y="115.8" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">O</text><text x="174" y="145.8" fill="#059669" font-size="13" font-weight="700" text-anchor="middle" dominant-baseline="central">r = ?</text><text x="160" y="185" fill="#2563eb" font-size="14" font-weight="700" text-anchor="middle" dominant-baseline="central">2√3</text><text x="68" y="173" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">A</text><text x="252" y="173" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">B</text><text x="160" y="17.4" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">C</text>
+</svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="task">
+      <p class="task-title">Задача 25.<span class="fipi">№ 356518</span></p>
+      <p>Радиус окружности, вписанной в равносторонний треугольник, равен 2√3. Найдите длину стороны этого треугольника.</p>
+      <div class="solution">
+        <div class="solution-steps">
+          <div class="prop-box"><span class="prop-label">Свойство</span>Для равностороннего треугольника r = a√3 ÷ 6, откуда a = 6r ÷ √3.</div>
+          <p>a = 6r ÷ √3 = 6 · 2√3 ÷ √3 = 12.</p>
+          <div class="answer">Ответ: 12</div>
+        </div>
+        <div class="diagram">
+          <svg viewBox="0 0 320 200" role="img" aria-label="Равносторонний треугольник с вписанной окружностью">
+<polygon points="80,168 240,168 160,29.4" fill="none" stroke="#1C393F" stroke-width="2.4" stroke-linejoin="round"/><circle cx="160" cy="121.8" r="46.2" fill="none" stroke="#1C393F" stroke-width="2.4"/><line x1="160" y1="121.8" x2="160" y2="168" stroke="#e11d48" stroke-width="2.4" stroke-linecap="round"/><path d="M160 160 L168 160 L168 168" fill="none" stroke="#e11d48" stroke-width="2" stroke-linejoin="round"/><circle cx="160" cy="121.8" r="3.5" fill="#1C393F"/><text x="148" y="115.8" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">O</text><text x="176" y="145.8" fill="#2563eb" font-size="13" font-weight="700" text-anchor="middle" dominant-baseline="central">r = 2√3</text><text x="160" y="185" fill="#059669" font-size="16" font-weight="700" text-anchor="middle" dominant-baseline="central">?</text><text x="68" y="173" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">A</text><text x="252" y="173" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">B</text><text x="160" y="17.4" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">C</text>
+</svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="task">
+      <p class="task-title">Задача 26.<span class="fipi">№ 356498</span></p>
+      <p>Радиус окружности, вписанной в равносторонний треугольник, равен 5. Найдите высоту этого треугольника.</p>
+      <div class="solution">
+        <div class="solution-steps">
+          <div class="prop-box"><span class="prop-label">Свойство</span>В равностороннем треугольнике центр вписанной окружности делит высоту в отношении 2 : 1, считая от вершины: h = 3r.</div>
+          <p>Центр O — точка пересечения медиан (они же высоты): OC = 2 · OH, где OH = r = 5.</p>
+          <p>OC = 10, значит, h = OC + OH = 10 + 5 = 15.</p>
+          <div class="answer">Ответ: 15</div>
+        </div>
+        <div class="diagram">
+          <svg viewBox="0 0 320 200" role="img" aria-label="Равносторонний треугольник с вписанной окружностью">
+<polygon points="80,168 240,168 160,29.4" fill="none" stroke="#1C393F" stroke-width="2.4" stroke-linejoin="round"/><circle cx="160" cy="121.8" r="46.2" fill="none" stroke="#1C393F" stroke-width="2.4"/><line x1="160" y1="121.8" x2="160" y2="168" stroke="#e11d48" stroke-width="2.4" stroke-linecap="round"/><path d="M160 160 L168 160 L168 168" fill="none" stroke="#e11d48" stroke-width="2" stroke-linejoin="round"/><circle cx="160" cy="121.8" r="3.5" fill="#1C393F"/><text x="148" y="115.8" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">O</text><line x1="160" y1="29.4" x2="160" y2="121.8" stroke="#7c3aed" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="5 4"/><text x="173" y="145.8" fill="#2563eb" font-size="13" font-weight="700" text-anchor="middle" dominant-baseline="central">r = 5</text><text x="194" y="65.4" fill="#059669" font-size="14" font-weight="700" text-anchor="middle" dominant-baseline="central">h = ?</text><text x="68" y="173" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">A</text><text x="252" y="173" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">B</text><text x="160" y="17.4" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">C</text>
+</svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="task">
+      <p class="task-title">Задача 27.<span class="fipi">№ 356533</span></p>
+      <p>Радиус окружности, описанной около равностороннего треугольника, равен 2√3. Найдите длину стороны этого треугольника.</p>
+      <div class="solution">
+        <div class="solution-steps">
+          <div class="prop-box"><span class="prop-label">Свойство</span>Для равностороннего треугольника R = a√3 ÷ 3, откуда a = R√3.</div>
+          <p>R = a√3 ÷ 3, поэтому a = 3R ÷ √3 = R√3.</p>
+          <p>a = 2√3 · √3 = 6.</p>
+          <div class="answer">Ответ: 6</div>
+        </div>
+        <div class="diagram">
+          <svg viewBox="0 0 320 215" role="img" aria-label="Равносторонний треугольник, вписанный в окружность радиуса 2√3">
+<circle cx="160" cy="105" r="78" fill="none" stroke="#1C393F" stroke-width="2.4"/><polygon points="92.5,144 227.5,144 160,27" fill="none" stroke="#1C393F" stroke-width="2.4" stroke-linejoin="round"/><line x1="160" y1="105" x2="92.5" y2="144" stroke="#e11d48" stroke-width="2.4" stroke-linecap="round"/><line x1="160" y1="150" x2="160" y2="138" stroke="#059669" stroke-width="2.5" stroke-linecap="round"/><line x1="199" y1="82.5" x2="188.6" y2="88.5" stroke="#059669" stroke-width="2.5" stroke-linecap="round"/><line x1="131.4" y1="88.5" x2="121" y2="82.5" stroke="#059669" stroke-width="2.5" stroke-linecap="round"/><circle cx="160" cy="105" r="3.5" fill="#1C393F"/><text x="170" y="97" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">O</text><text x="122.2" y="112.5" fill="#2563eb" font-size="13" font-weight="700" text-anchor="middle" dominant-baseline="central">R = 2√3</text><text x="160" y="161" fill="#059669" font-size="16" font-weight="700" text-anchor="middle" dominant-baseline="central">?</text><text x="80.3" y="151" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">A</text><text x="239.7" y="151" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">B</text><text x="160" y="13" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">C</text>
+</svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="task">
+      <p class="task-title">Задача 28.<span class="fipi">№ 472375</span></p>
+      <p>В окружность с центром в точке O вписан равносторонний треугольник. Расстояние от точки O до сторон треугольника равно √3/2. Найдите сторону треугольника.</p>
+      <div class="solution">
+        <div class="solution-steps">
+          <div class="prop-box"><span class="prop-label">Свойство</span>Центр равностороннего треугольника — общий центр вписанной и описанной окружностей. Расстояние от центра до стороны — радиус вписанной окружности: r = a√3 ÷ 6.</div>
+          <p>Расстояние от O до стороны равно радиусу вписанной окружности: r = √3/2.</p>
+          <p>a = 6r ÷ √3 = 6 · (√3/2) ÷ √3 = 3.</p>
+          <div class="answer">Ответ: 3</div>
+        </div>
+        <div class="diagram">
+          <svg viewBox="0 0 320 215" role="img" aria-label="Равносторонний треугольник в окружности, расстояние от центра до стороны √3/2">
+<circle cx="160" cy="108" r="69.3" fill="none" stroke="#1C393F" stroke-width="2.4"/><polygon points="100,142.6 220,142.6 160,38.7" fill="none" stroke="#1C393F" stroke-width="2.4" stroke-linejoin="round"/><line x1="160" y1="108" x2="160" y2="142.6" stroke="#e11d48" stroke-width="2.4" stroke-linecap="round"/><path d="M160 133.6 L169 133.6 L169 142.6" fill="none" stroke="#e11d48" stroke-width="2" stroke-linejoin="round"/><circle cx="160" cy="108" r="3.5" fill="#1C393F"/><text x="149" y="102" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">O</text><text x="190" y="129.3" fill="#2563eb" font-size="12" font-weight="700" text-anchor="middle" dominant-baseline="central">√3/2</text><text x="160" y="159.6" fill="#059669" font-size="16" font-weight="700" text-anchor="middle" dominant-baseline="central">?</text><text x="87" y="146.6" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">A</text><text x="233" y="146.6" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">B</text><text x="160" y="26.7" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">C</text>
+</svg>
+        </div>
+      </div>
+    </div>
+<h3 class="grp">Описанные многоугольники</h3>
+    <div class="task">
+      <p class="task-title">Задача 29.<span class="fipi">№ 356329</span></p>
+      <p>Периметр треугольника равен 50, одна из сторон равна 20, а радиус вписанной в него окружности равен 4. Найдите площадь этого треугольника.</p>
+      <div class="solution">
+        <div class="solution-steps">
+          <div class="prop-box"><span class="prop-label">Свойство</span>Площадь многоугольника, описанного около окружности: S = r · p, где p — полупериметр.</div>
+          <p>Полупериметр p = 50 ÷ 2 = 25.</p>
+          <p>S = r · p = 4 · 25 = 100.</p>
+          <p>Сторона 20 для решения не нужна.</p>
+          <div class="answer">Ответ: 100</div>
+        </div>
+        <div class="diagram">
+          <svg viewBox="0 0 320 200" role="img" aria-label="Треугольник с вписанной окружностью, периметр 50">
+<polygon points="50,170 210,170 183.7,90" fill="none" stroke="#1C393F" stroke-width="2.4" stroke-linejoin="round"/><circle cx="165.8" cy="138" r="32" fill="none" stroke="#1C393F" stroke-width="2.4"/><circle cx="165.8" cy="138" r="3.5" fill="#1C393F"/><line x1="165.8" y1="138" x2="165.8" y2="170" stroke="#e11d48" stroke-width="2.2" stroke-linecap="round"/><text x="181.8" y="152" fill="#2563eb" font-size="13" font-weight="700" text-anchor="middle" dominant-baseline="central">r = 4</text><text x="130" y="187" fill="#2563eb" font-size="14" font-weight="700" text-anchor="middle" dominant-baseline="central">20</text><text x="200" y="60" fill="#1C393F" font-size="13" font-weight="700" text-anchor="middle" dominant-baseline="central">P = 50</text><text x="153.8" y="120" fill="#059669" font-size="14" font-weight="700" text-anchor="middle" dominant-baseline="central">S = ?</text><text x="38" y="175" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">A</text><text x="222" y="175" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">B</text><text x="183.7" y="78" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">C</text>
+</svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="task">
+      <p class="task-title">Задача 30.<span class="fipi">№ 472385</span></p>
+      <p>Диагональ AC ромба ABCD равна 48, а tg∠BCA = 7/24. Найдите радиус окружности, вписанной в ромб.</p>
+      <div class="solution">
+        <div class="solution-steps">
+          <div class="prop-box"><span class="prop-label">Свойство</span>Площадь многоугольника, описанного около окружности: S = r · p. Диагонали ромба перпендикулярны и точкой пересечения делятся пополам.</div>
+          <p>OC = 48 ÷ 2 = 24. В прямоугольном △BOC: tg∠BCA = BO ÷ OC = 7/24, поэтому BO = 7 и BD = 14.</p>
+          <p>BC = √(24² + 7²) = √625 = 25.</p>
+          <p>S = AC · BD ÷ 2 = 48 · 14 ÷ 2 = 336. Полупериметр p = 25 · 4 ÷ 2 = 50.</p>
+          <p>S = r · p, значит, r = 336 ÷ 50 = 6,72.</p>
+          <div class="answer">Ответ: 6,72</div>
+        </div>
+        <div class="diagram">
+          <svg viewBox="0 0 320 205" role="img" aria-label="Ромб ABCD с вписанной окружностью, AC = 48">
+<polygon points="52,105 160,73.5 268,105 160,136.5" fill="none" stroke="#1C393F" stroke-width="2.4" stroke-linejoin="round"/><circle cx="160" cy="105" r="30.2" fill="none" stroke="#1C393F" stroke-width="2.4"/><line x1="52" y1="105" x2="268" y2="105" stroke="#2563eb" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="5 4"/><line x1="160" y1="73.5" x2="160" y2="136.5" stroke="#2563eb" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="5 4"/><path d="M169 105 L169 96 L160 96" fill="none" stroke="#e11d48" stroke-width="2" stroke-linejoin="round"/><line x1="160" y1="105" x2="168.5" y2="76" stroke="#e11d48" stroke-width="2.2" stroke-linecap="round"/><circle cx="160" cy="105" r="3.5" fill="#1C393F"/><circle cx="168.5" cy="76" r="3" fill="#1C393F"/><path d="M234 105 A34 34 0 0 1 235.4 95.5" fill="none" stroke="#ea580c" stroke-width="2.5" stroke-linecap="round"/><text x="206" y="99" fill="#ea580c" font-size="12" font-weight="700" text-anchor="middle" dominant-baseline="central">tg = 7/24</text><text x="150" y="119" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">O</text><text x="162" y="147" fill="#059669" font-size="13" font-weight="700" text-anchor="middle" dominant-baseline="central">r = ?</text><text x="160" y="158.5" fill="#2563eb" font-size="14" font-weight="700" text-anchor="middle" dominant-baseline="central">AC = 48</text><text x="38" y="105" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">A</text>
+<text x="160" y="59.5" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">B</text>
+<text x="282" y="105" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">C</text>
+<text x="160" y="150.5" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">D</text>
+</svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="task">
+      <p class="task-title">Задача 31.</p>
+      <p>В ромб ABCD вписана окружность. Диагональ AC равна 40, tg∠BCA = 3/4. Найдите радиус вписанной окружности.</p>
+      <div class="solution">
+        <div class="solution-steps">
+          <div class="prop-box"><span class="prop-label">Свойство</span>Площадь многоугольника, описанного около окружности: S = r · p, где p — полупериметр. Диагонали ромба перпендикулярны.</div>
+          <p>Диагонали ромба точкой пересечения делятся пополам: OC = 40 ÷ 2 = 20.</p>
+          <p>Диагонали ромба перпендикулярны, △BOC прямоугольный: tg∠BCA = BO ÷ OC = 3/4, откуда BO = 20 · 3 ÷ 4 = 15 и BD = 2 · 15 = 30.</p>
+          <p>BC = √(20² + 15²) = √625 = 25.</p>
+          <p>S = AC · BD ÷ 2 = 40 · 30 ÷ 2 = 600; полупериметр p = 25 · 4 ÷ 2 = 50.</p>
+          <p>S = r · p, значит, r = 600 ÷ 50 = 12.</p>
+          <div class="answer">Ответ: 12</div>
+        </div>
+        <div class="diagram">
+          <svg viewBox="0 0 320 220" role="img" aria-label="Ромб ABCD с вписанной окружностью">
+<polygon points="60,110 160,35 260,110 160,185" fill="none" stroke="#1C393F" stroke-width="2.5" stroke-linejoin="round"/><circle cx="160" cy="110" r="60" fill="none" stroke="#1C393F" stroke-width="2.2"/><line x1="60" y1="110" x2="260" y2="110" stroke="#2563eb" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="5 4"/><line x1="160" y1="35" x2="160" y2="185" stroke="#2563eb" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="5 4"/><path d="M170 110 L170 100 L160 100" fill="none" stroke="#e11d48" stroke-width="2" stroke-linejoin="round"/><line x1="160" y1="110" x2="196" y2="62" stroke="#e11d48" stroke-width="2.4" stroke-linecap="round"/><circle cx="160" cy="110" r="3.5" fill="#1C393F"/><path d="M226 110 A34 34 0 0 1 232.8 89.6" fill="none" stroke="#ea580c" stroke-width="2.5" stroke-linecap="round"/><text x="198" y="109" fill="#ea580c" font-size="12" font-weight="700" text-anchor="middle" dominant-baseline="central">3/4</text><text x="148" y="122" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">O</text><text x="170" y="78" fill="#e11d48" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">r</text><text x="160" y="203" fill="#2563eb" font-size="14" font-weight="700" text-anchor="middle" dominant-baseline="central">AC = 40</text><text x="44" y="110" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">A</text>
+<text x="160" y="19" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">B</text>
+<text x="276" y="110" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">C</text>
+<text x="160" y="201" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">D</text>
+</svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="task">
+      <p class="task-title">Задача 32.<span class="fipi">№ 355413</span></p>
+      <p>Радиус окружности, вписанной в трапецию, равен 16. Найдите высоту этой трапеции.</p>
+      <div class="solution">
+        <div class="solution-steps">
+          <div class="prop-box"><span class="prop-label">Свойство</span>Высота трапеции, в которую вписана окружность, равна диаметру этой окружности: h = 2r.</div>
+          <p>Основания трапеции касаются окружности и параллельны, расстояние между ними равно диаметру.</p>
+          <p>h = 2r = 2 · 16 = 32.</p>
+          <div class="answer">Ответ: 32</div>
+        </div>
+        <div class="diagram">
+          <svg viewBox="0 0 320 215" role="img" aria-label="Равнобедренная трапеция с вписанной окружностью">
+<polygon points="70,170 250,170 200,50 120,50" fill="none" stroke="#1C393F" stroke-width="2.4" stroke-linejoin="round"/><circle cx="160" cy="110" r="60" fill="none" stroke="#1C393F" stroke-width="2.4"/><line x1="160" y1="50" x2="160" y2="170" stroke="#7c3aed" stroke-width="2" stroke-linecap="round" stroke-dasharray="5 4"/><line x1="160" y1="110" x2="160" y2="50" stroke="#e11d48" stroke-width="2.6" stroke-linecap="round"/><circle cx="160" cy="110" r="3.5" fill="#1C393F"/><text x="182" y="86" fill="#2563eb" font-size="13" font-weight="700" text-anchor="middle" dominant-baseline="central">r = 16</text><text x="182" y="140" fill="#059669" font-size="14" font-weight="700" text-anchor="middle" dominant-baseline="central">h = ?</text><text x="58" y="176" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">A</text><text x="262" y="176" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">D</text><text x="212" y="44" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">C</text><text x="108" y="44" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">B</text>
+</svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="task">
+      <p class="task-title">Задача 33.<span class="fipi">№ 448769</span></p>
+      <p>Радиус окружности, вписанной в равнобедренную трапецию, равен 12. Найдите высоту этой трапеции.</p>
+      <div class="solution">
+        <div class="solution-steps">
+          <div class="prop-box"><span class="prop-label">Свойство</span>Высота трапеции, в которую вписана окружность, равна диаметру этой окружности: h = 2r.</div>
+          <p>h = 2r = 2 · 12 = 24.</p>
+          <div class="answer">Ответ: 24</div>
+        </div>
+        <div class="diagram">
+          <svg viewBox="0 0 320 215" role="img" aria-label="Равнобедренная трапеция с вписанной окружностью">
+<polygon points="70,170 250,170 200,50 120,50" fill="none" stroke="#1C393F" stroke-width="2.4" stroke-linejoin="round"/><circle cx="160" cy="110" r="60" fill="none" stroke="#1C393F" stroke-width="2.4"/><line x1="160" y1="50" x2="160" y2="170" stroke="#7c3aed" stroke-width="2" stroke-linecap="round" stroke-dasharray="5 4"/><line x1="160" y1="110" x2="160" y2="50" stroke="#e11d48" stroke-width="2.6" stroke-linecap="round"/><circle cx="160" cy="110" r="3.5" fill="#1C393F"/><text x="182" y="86" fill="#2563eb" font-size="13" font-weight="700" text-anchor="middle" dominant-baseline="central">r = 12</text><text x="182" y="140" fill="#059669" font-size="14" font-weight="700" text-anchor="middle" dominant-baseline="central">h = ?</text><text x="58" y="176" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">A</text><text x="262" y="176" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">D</text><text x="212" y="44" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">C</text><text x="108" y="44" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">B</text>
+</svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="task">
+      <p class="task-title">Задача 34.<span class="fipi">№ 356579</span></p>
+      <p>Четырёхугольник ABCD описан около окружности, AB = 7, BC = 10, CD = 14. Найдите AD.</p>
+      <div class="solution">
+        <div class="solution-steps">
+          <div class="prop-box"><span class="prop-label">Свойство</span>В четырёхугольнике, описанном около окружности, суммы противоположных сторон равны: AB + CD = BC + AD.</div>
+          <p>AB + CD = BC + AD.</p>
+          <p>AD = AB + CD − BC = 7 + 14 − 10 = 11.</p>
+          <div class="answer">Ответ: 11</div>
+        </div>
+        <div class="diagram">
+          <svg viewBox="0 0 320 220" role="img" aria-label="Четырёхугольник ABCD, описанный около окружности">
+<polygon points="138,58.8 215,58.8 207.1,168.5 54.7,146.6" fill="none" stroke="#1C393F" stroke-width="2.4" stroke-linejoin="round"/><circle cx="160" cy="110" r="51.2" fill="none" stroke="#1C393F" stroke-width="2.4"/><circle cx="160" cy="58.8" r="3.5" fill="#e11d48"/><circle cx="211.1" cy="113.7" r="3.5" fill="#e11d48"/><circle cx="152.7" cy="160.7" r="3.5" fill="#e11d48"/><circle cx="122.9" cy="74.8" r="3.5" fill="#e11d48"/><circle cx="160" cy="110" r="3" fill="#1C393F"/><text x="176.5" y="44.8" fill="#2563eb" font-size="14" font-weight="700" text-anchor="middle" dominant-baseline="central">7</text><text x="225" y="114.7" fill="#2563eb" font-size="14" font-weight="700" text-anchor="middle" dominant-baseline="central">10</text><text x="128.9" y="171.4" fill="#2563eb" font-size="14" font-weight="700" text-anchor="middle" dominant-baseline="central">14</text><text x="86.2" y="93" fill="#059669" font-size="16" font-weight="700" text-anchor="middle" dominant-baseline="central">?</text><text x="134.4" y="47.4" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">A</text>
+<text x="224.3" y="51.3" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">B</text>
+<text x="215.1" y="177.5" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">C</text>
+<text x="43.5" y="150.9" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">D</text>
+</svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="task">
+      <p class="task-title">Задача 35.<span class="fipi">№ 438296</span></p>
+      <p>Трапеция ABCD с основаниями AD и BC описана около окружности, AB = 11, BC = 6, CD = 9. Найдите AD.</p>
+      <div class="solution">
+        <div class="solution-steps">
+          <div class="prop-box"><span class="prop-label">Свойство</span>В четырёхугольнике, описанном около окружности, суммы противоположных сторон равны: AB + CD = BC + AD.</div>
+          <p>Трапеция — описанный четырёхугольник: AB + CD = BC + AD.</p>
+          <p>AD = AB + CD − BC = 11 + 9 − 6 = 14.</p>
+          <div class="answer">Ответ: 14</div>
+        </div>
+        <div class="diagram">
+          <svg viewBox="0 0 320 200" role="img" aria-label="Трапеция ABCD, описанная около окружности">
+<polygon points="70,170 210,170 195,81.3 135,81.3" fill="none" stroke="#1C393F" stroke-width="2.4" stroke-linejoin="round"/><circle cx="157.5" cy="125.6" r="44.4" fill="none" stroke="#1C393F" stroke-width="2.4"/><circle cx="157.5" cy="125.6" r="3.5" fill="#1C393F"/><text x="91.2" y="117.4" fill="#2563eb" font-size="14" font-weight="700" text-anchor="middle" dominant-baseline="central">11</text><text x="216.3" y="123.3" fill="#2563eb" font-size="14" font-weight="700" text-anchor="middle" dominant-baseline="central">9</text><text x="165" y="69.3" fill="#2563eb" font-size="14" font-weight="700" text-anchor="middle" dominant-baseline="central">6</text><text x="140" y="187" fill="#059669" font-size="16" font-weight="700" text-anchor="middle" dominant-baseline="central">?</text><text x="58" y="176" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">A</text><text x="222" y="176" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">D</text><text x="207" y="75.3" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">C</text><text x="123" y="75.3" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">B</text>
+</svg>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ПЕРЕХОД К ПРАКТИКЕ -->
+  <section class="practice-banner">
+    <div>
+      <strong>Пора проверить себя?</strong>
+      <p>Перейди к самостоятельной работе по окружности.</p>
+    </div>
+    <a class="practice-button" href="circle-practice.html">К практике →</a>
+  </section>
+
+  <div class="footer">Мат+ · Подготовка к ОГЭ</div>
+</main>
+
+  <script src="supabase-config.js"></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <script src="auth.js" defer></script>
+</body>
+</html>

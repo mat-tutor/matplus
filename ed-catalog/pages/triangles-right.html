@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Прямоугольный треугольник — Теория</title>
+
+  <style>
+
+        /* Стили для таблички-перехода */
+    .practice-banner { 
+      display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap; 
+      background: var(--dark); color: var(--cream); border-radius: 16px; padding: 22px; margin-top: 26px; 
+    }
+    .practice-banner p { margin: 5px 0 0; color: #e0e8e4; font-size: 14px; }
+    .practice-button { 
+      display: inline-block; text-decoration: none; background: var(--paper); color: var(--dark); 
+      border-radius: 11px; padding: 11px 17px; font-weight: 800; white-space: nowrap; transition: 0.2s; 
+    }
+    .practice-button:hover { background: #f2dba8; transform: translateY(-2px); }
+    
+    /* Твой базовый дизайн */
+    :root {
+      --paper: #F7E5C1; --gold: #B8A85D; --dark: #1C393F; --cream: #FFF9ED;
+      --sage: #78918A; --border: #E1D3B2; --blue: #2563eb; --red: #e11d48;
+      --green: #059669; --purple: #7c3aed; --orange: #ea580c; --pink: #db2777;
+      --font: "Segoe UI", Roboto, Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--cream); color: var(--dark); font-family: var(--font); line-height: 1.7; }
+    a { color: inherit; }
+
+    .topbar { background: var(--dark); color: var(--cream); padding: 14px 5%; }
+    .topbar-inner { max-width: 1050px; margin: auto; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    .brand { font-weight: 800; font-size: 17px; }
+    .top-link { text-decoration: none; color: var(--cream); border: 1px solid rgba(255,255,255,.35); border-radius: 10px; padding: 7px 13px; font-size: 14px; }
+    .top-link:hover { background: rgba(255,255,255,.12); }
+
+    .container { width: min(1000px, 92%); margin: 32px auto 70px; }
+    .breadcrumbs { color: var(--sage); font-size: 14px; margin-bottom: 14px; }
+    .breadcrumbs a { text-decoration: none; }
+    .breadcrumbs a:hover { text-decoration: underline; }
+
+    h1 { font-size: clamp(30px, 5vw, 42px); line-height: 1.2; margin: 0 0 12px; }
+    h2 { font-size: clamp(21px, 3vw, 26px); line-height: 1.3; margin: 0 0 18px; display: flex; align-items: center; gap: 11px; }
+    h2::before { content: ""; flex: 0 0 5px; height: 27px; border-radius: 5px; background: var(--gold); }
+    h3 { font-size: 17px; margin: 5px 0 12px; }
+    p { margin: 10px 0; }
+
+    .subtitle { color: #536a68; font-size: 17px; margin: 0 0 25px; }
+    .card { background: #fff; border: 1px solid var(--border); border-radius: 18px; padding: clamp(18px, 4vw, 30px); margin-bottom: 22px; box-shadow: 0 4px 16px rgba(28,57,63,.045); min-width: 0; }
+    
+    .definition { background: var(--cream); border-left: 4px solid var(--gold); padding: 15px 18px; border-radius: 0 12px 12px 0; font-size: 16px; }
+    .blue { color: var(--blue); font-weight: 700; } .red { color: var(--red); font-weight: 700; }
+    .green { color: var(--green); font-weight: 700; } .purple { color: var(--purple); font-weight: 700; }
+    .orange { color: var(--orange); font-weight: 700; } .pink { color: var(--pink); font-weight: 700; }
+
+    /* Сетки для расположения текста и картинок рядом */
+    .flex-row { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; }
+    .flex-text { flex: 1; min-width: 250px; }
+    .flex-img { flex: 1; min-width: 200px; max-width: 300px; }
+
+    .diagram { background: var(--cream); border: 1px solid var(--border); border-radius: 15px; padding: 14px; text-align: center; }
+    .diagram svg { display: block; width: 100%; height: auto; margin: auto; overflow: visible; }
+    .caption { margin-top: 8px; font-size: 14px; color: #536a68; text-align: center; }
+
+    /* Настоящие дроби */
+    .fraction { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin: 0 4px; line-height: 1.1; }
+    .fraction span:first-child { border-bottom: 2px solid currentColor; padding-bottom: 2px; }
+    .fraction span:last-child { padding-top: 2px; }
+
+    .properties { list-style: none; padding: 0; margin: 20px 0 0; display: grid; gap: 16px; }
+    .properties li { padding: 16px; border-radius: 12px; background: #fff; border: 1px solid #eee5d2; }
+    
+    .formula { display: inline-block; margin: 12px 0 4px; padding: 10px 14px; border: 2px solid var(--green); background: #f0fdf4; border-radius: 11px; font-size: clamp(17px, 3vw, 22px); font-weight: 800; color: var(--dark); max-width: 100%; overflow-wrap: anywhere; }
+    .blue-formula { border-color: var(--blue); background: #eff6ff; }
+    .purple-formula { border-color: var(--purple); background: #f5f3ff; }
+
+    .note { background: #f5f3ff; border-left: 4px solid var(--purple); padding: 13px 16px; border-radius: 0 11px 11px 0; margin-top: 16px; }
+    .theorem { background: #fffdf7; border: 1px dashed var(--gold); border-radius: 14px; padding: 18px; text-align: center; margin-top: 16px; }
+
+    .task { padding: 0 0 25px; margin: 0 0 25px; border-bottom: 1px solid var(--border); }
+    .task:last-child { padding-bottom: 0; margin-bottom: 0; border-bottom: none; }
+    .task-title { font-weight: 800; color: var(--orange); }
+    
+    /* Задачи теперь оформлены аккуратным блоком */
+    .solution-box { display: flex; gap: 20px; background: var(--cream); border-radius: 12px; padding: 16px; margin-top: 12px; flex-wrap: wrap; align-items: center; }
+    .solution-text { flex: 1.5; min-width: 250px; }
+    .solution-text p { margin: 8px 0; }
+    .solution-img { flex: 1; min-width: 200px; max-width: 250px; }
+    
+    .answer { display: inline-block; background: #dcfce7; color: #166534; border: 1px solid #86d7a2; border-radius: 9px; padding: 5px 12px; font-weight: 800; margin-top: 10px; }
+
+    .footer { text-align: center; color: var(--sage); font-size: 13px; margin-top: 28px; }
+  </style>
+</head>
+<body data-access-type="topic" data-access-key="triangles-right">
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">Математика · ОГЭ</div>
+    <a class="top-link" href="geometry.html">← К геометрии</a>
+  </div>
+</header>
+
+<main class="container">
+  <div class="breadcrumbs">
+    <a href="../index.html">Главная</a> / <a href="geometry.html">Геометрия</a> / Прямоугольный треугольник
+  </div>
+
+  <h1>Прямоугольный треугольник</h1>
+  <p class="subtitle">Свойства, теоремы, тригонометрия и разобранные задачи</p>
+
+  <!-- ОПРЕДЕЛЕНИЕ И ЭЛЕМЕНТЫ -->
+  <section class="card">
+    <h2>Определение и элементы</h2>
+    <div class="flex-row">
+      <div class="flex-text">
+        <div class="definition">
+          <span class="blue">Прямоугольный треугольник</span> — это треугольник, в котором один угол прямой (равен 90°). 
+        </div>
+        <ul style="margin-top: 15px; padding-left: 20px;">
+          <li><strong>Катеты</strong> — две стороны, образующие прямой угол.</li>
+          <li><strong>Гипотенуза</strong> — сторона, лежащая напротив прямого угла (самая длинная).</li>
+        </ul>
+      </div>
+      <div class="flex-img diagram">
+        <svg viewBox="0 0 300 180">
+          <polygon points="60,140 240,140 60,40" fill="#FFF9ED" stroke="#1C393F" stroke-width="2.5"/>
+          <path d="M60 120 L80 120 L80 140" fill="none" stroke="#e11d48" stroke-width="2"/>
+          <text x="40" y="150" fill="#1C393F" font-size="16" font-weight="700">C</text>
+          <text x="245" y="150" fill="#1C393F" font-size="16" font-weight="700">B</text>
+          <text x="40" y="40" fill="#1C393F" font-size="16" font-weight="700">A</text>
+          <text x="150" y="160" fill="#2563eb" font-size="14" font-weight="700" text-anchor="middle">катет (a)</text>
+          <text x="45" y="90" fill="#2563eb" font-size="14" font-weight="700" text-anchor="middle" transform="rotate(-90 45 90)">катет (b)</text>
+          <text x="156" y="80" fill="#7c3aed" font-size="14" font-weight="700" text-anchor="middle" transform="rotate(29 156 80)">гипотенуза (c)</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- СВОЙСТВА -->
+  <section class="card">
+    <h2>Основные свойства</h2>
+    
+    <ul class="properties">
+      <li>
+        <div class="flex-row">
+          <div class="flex-text">
+            <strong>1. Сумма острых углов равна 90°.</strong><br>
+            Так как сумма всех углов треугольника 180°, а прямой угол равен 90°, то на два оставшихся приходится 90°: <br>
+            <span class="blue">∠A + ∠B = 90°</span>.
+          </div>
+          <div class="flex-img diagram">
+             <svg viewBox="0 0 200 150">
+                <polygon points="50,120 150,120 50,40" fill="#FFF9ED" stroke="#1C393F" stroke-width="2"/>
+                <path d="M50 105 L65 105 L65 120" fill="none" stroke="#e11d48" stroke-width="1.5"/>
+                <text x="60" y="55" fill="#2563eb" font-size="12" font-weight="700">∠A</text>
+                <text x="130" y="110" fill="#2563eb" font-size="12" font-weight="700">∠B</text>
+             </svg>
+          </div>
+        </div>
+      </li>
+
+      <li>
+        <div class="flex-row">
+          <div class="flex-text">
+            <strong>2. Свойство угла в 30°.</strong><br>
+            Катет, лежащий против угла в 30°, равен половине гипотенузы.
+            <div class="formula blue-formula">CB = <span class="fraction"><span>1</span><span>2</span></span> AB</div>
+          </div>
+          <div class="flex-img diagram">
+             <svg viewBox="0 0 200 150">
+                <polygon points="90,125 145,125 90,30" fill="#FFF9ED" stroke="#1C393F" stroke-width="2"/>
+                <path d="M90 110 L105 110 L105 125" fill="none" stroke="#e11d48" stroke-width="1.5"/>
+                <path d="M90 50 A20 20 0 0 0 100 47.3" fill="none" stroke="#7c3aed" stroke-width="2"/>
+                <text x="112" y="56" fill="#7c3aed" font-size="12" font-weight="700">30°</text>
+                <g fill="#1C393F" font-size="13" font-weight="700">
+                  <text x="74" y="34">A</text>
+                  <text x="74" y="138">C</text>
+                  <text x="149" y="138">B</text>
+                </g>
+             </svg>
+          </div>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <!-- ТЕОРЕМА ПИФАГОРА -->
+  <section class="card">
+    <h2>Теорема Пифагора</h2>
+    <div class="flex-row">
+      <div class="flex-text">
+        <p>Квадрат гипотенузы равен сумме квадратов катетов.</p>
+        <div class="formula purple-formula">c² = a² + b²</div>
+        <p class="caption">Позволяет найти любую сторону, если известны две другие.</p>
+      </div>
+      <div class="flex-img diagram">
+        <svg viewBox="0 0 200 150">
+            <polygon points="50,120 150,120 50,40" fill="#FFF9ED" stroke="#1C393F" stroke-width="2"/>
+            <path d="M50 105 L65 105 L65 120" fill="none" stroke="#e11d48" stroke-width="1.5"/>
+            <text x="100" y="140" fill="#2563eb" font-size="14" font-weight="700">a</text>
+            <text x="25" y="85" fill="#2563eb" font-size="14" font-weight="700">b</text>
+            <text x="115" y="70" fill="#7c3aed" font-size="14" font-weight="700">c</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- ТРИГОНОМЕТРИЯ -->
+  <section class="card">
+    <h2>Синус, косинус, тангенс</h2>
+    <div class="flex-row">
+      <div class="flex-text">
+        <p>Отношения сторон в прямоугольном треугольнике:</p>
+        <ul>
+          <li><span class="blue">Синус (sin α)</span> = <span class="fraction"><span>противолежащий катет</span><span>гипотенуза</span></span></li>
+          <li><span class="green">Косинус (cos α)</span> = <span class="fraction"><span>прилежащий катет</span><span>гипотенуза</span></span></li>
+          <li><span class="orange">Тангенс (tg α)</span> = <span class="fraction"><span>противолежащий катет</span><span>прилежащий катет</span></span></li>
+        </ul>
+        <div class="note" style="margin-top: 15px;">
+          <strong>Основное тождество:</strong><br>
+          <div class="formula blue-formula" style="margin-top: 5px;">sin²α + cos²α = 1</div>
+        </div>
+      </div>
+      <div class="flex-img diagram">
+        <svg viewBox="0 0 200 150">
+            <polygon points="50,120 150,120 50,40" fill="#FFF9ED" stroke="#1C393F" stroke-width="2"/>
+            <path d="M50 105 L65 105 L65 120" fill="none" stroke="#e11d48" stroke-width="1.5"/>
+            <text x="118" y="114" fill="#2563eb" font-size="14" font-weight="700">α</text>
+            <text x="100" y="138" fill="#2563eb" font-size="12" font-weight="700" text-anchor="middle">прилеж.</text>
+            <text x="40" y="80" fill="#2563eb" font-size="12" font-weight="700" text-anchor="middle" transform="rotate(-90 40 80)">противолеж.</text>
+            <text x="106" y="72" fill="#7c3aed" font-size="12" font-weight="700" text-anchor="middle" transform="rotate(38.7 106 72)">гипотенуза</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- ПЛОЩАДЬ -->
+  <section class="card">
+    <h2>Площадь</h2>
+    <div class="flex-row">
+      <div class="flex-text">
+        <p>Площадь прямоугольного треугольника равна половине произведения его катетов.</p>
+        <div class="formula">S = <span class="fraction"><span>a · b</span><span>2</span></span></div>
+      </div>
+      <div class="flex-img diagram">
+        <svg viewBox="0 0 200 150">
+            <polygon points="50,120 150,120 50,40" fill="#FFF9ED" stroke="#1C393F" stroke-width="2"/>
+            <path d="M50 105 L65 105 L65 120" fill="none" stroke="#e11d48" stroke-width="1.5"/>
+            <text x="100" y="140" fill="#2563eb" font-size="14" font-weight="700">a</text>
+            <text x="25" y="85" fill="#2563eb" font-size="14" font-weight="700">b</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- ТЕОРЕМА О ВЫСОТЕ -->
+  <section class="card">
+    <h2>Высота, проведенная к гипотенузе</h2>
+    <div class="flex-row">
+      <div class="flex-text">
+        <div class="definition">
+          Высота <span class="blue">CH</span> делит прямоугольный треугольник на два маленьких прямоугольных треугольника, подобных исходному.
+        </div>
+        <div class="theorem" style="text-align: left; margin-top: 15px;">
+          <strong>Теорема:</strong> Углы с взаимно перпендикулярными сторонами равны, если они оба острые или оба тупые.<br><br>
+          <em>Доказательство:</em><br>
+          Рассмотрим △ABC (∠C = 90°). Его острые углы — ∠ABC и ∠BAC.<br>
+          Рассмотрим △ACH (∠AHC = 90°). Его острые углы — ∠BAC и ∠ACH.<br>
+          Мы видим, что и для ∠ABC, и для ∠ACH получилось одинаковое математическое выражение: они оба дополняют один и тот же угол до 90°. Следовательно, они равны: <strong>∠ABC = ∠ACH</strong>. Ч.т.д.
+        </div>
+      </div>
+      <div class="flex-img diagram">
+        <svg viewBox="0 0 200 200">
+            <polygon points="50,160 170,160 50,40" fill="#FFF9ED" stroke="#1C393F" stroke-width="2"/>
+            <path d="M50 145 L65 145 L65 160" fill="none" stroke="#e11d48" stroke-width="1.5"/>
+            <line x1="50" y1="160" x2="110" y2="100" stroke="#7c3aed" stroke-width="2"/>
+            <path d="M102.9 92.9 L95.9 100 L102.9 107.1" fill="none" stroke="#7c3aed" stroke-width="1.5"/>
+            <text x="34" y="44" fill="#1C393F" font-size="14" font-weight="700">A</text>
+            <text x="34" y="174" fill="#1C393F" font-size="14" font-weight="700">C</text>
+            <text x="175" y="174" fill="#1C393F" font-size="14" font-weight="700">B</text>
+            <text x="116" y="96" fill="#7c3aed" font-size="14" font-weight="700">H</text>
+            <text x="87" y="137" fill="#7c3aed" font-size="13" font-weight="700" text-anchor="middle" transform="rotate(-45 87 137)">CH</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- ПРИЗНАКИ РАВЕНСТВА -->
+  <section class="card">
+    <h2>Признаки равенства прямоугольных треугольников</h2>
+    <p>Два прямоугольных треугольника равны, если у них равны:</p>
+    <ul class="properties">
+      <li>1. По двум катетам.</li>
+      <li>2. По гипотенузе и катету.</li>
+      <li>3. По катету и прилежащему острому углу.</li>
+      <li>4. По катету и противолежащему острому углу.</li>
+      <li>5. По гипотенузе и острому углу.</li>
+    </ul>
+  </section>
+
+  <!-- ЗАДАЧИ -->
+  <section class="card">
+    <h2>Примеры решения задач</h2>
+
+    <!-- Задача на площадь -->
+    <div class="task">
+      <p class="task-title">Задача 1. (На площадь)</p>
+      <p>Два катета прямоугольного треугольника равны 12 и 5. Найдите площадь этого треугольника.</p>
+      <div class="solution-box">
+        <div class="solution-text">
+          <p><strong>Решение:</strong></p>
+          <p>S = <span class="fraction"><span>a · b</span><span>2</span></span></p>
+          <p>S = <span class="fraction"><span>12 · 5</span><span>2</span></span> = <span class="fraction"><span>60</span><span>2</span></span> = 30</p>
+          <div class="answer">Ответ: 30</div>
+        </div>
+        <div class="solution-img diagram">
+          <svg viewBox="0 0 200 150">
+            <polygon points="50,120 150,120 50,40" fill="#fff" stroke="#1C393F" stroke-width="2"/>
+            <path d="M50 105 L65 105 L65 120" fill="none" stroke="#e11d48" stroke-width="1.5"/>
+            <text x="100" y="140" fill="#2563eb" font-size="14" font-weight="700">12</text>
+            <text x="25" y="85" fill="#2563eb" font-size="14" font-weight="700">5</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача на углы -->
+    <div class="task">
+      <p class="task-title">Задача 2. (На углы)</p>
+      <p>Один из острых углов прямоугольного треугольника равен 23°. Найдите другой острый угол.</p>
+      <div class="solution-box">
+        <div class="solution-text">
+          <p><strong>Решение:</strong></p>
+          <p>Сумма острых углов = 90°.</p>
+          <p>90° - 23° = 67°</p>
+          <div class="answer">Ответ: 67°</div>
+        </div>
+        <div class="solution-img diagram">
+          <svg viewBox="0 0 200 150">
+            <polygon points="50,120 150,120 50,40" fill="#fff" stroke="#1C393F" stroke-width="2"/>
+            <path d="M50 105 L65 105 L65 120" fill="none" stroke="#e11d48" stroke-width="1.5"/>
+            <text x="60" y="55" fill="#2563eb" font-size="12" font-weight="700">23°</text>
+            <text x="130" y="110" fill="#2563eb" font-size="12" font-weight="700">?</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача на Пифагора -->
+    <div class="task">
+      <p class="task-title">Задача 3. (На теорему Пифагора)</p>
+      <p>В прямоугольном треугольнике катет и гипотенуза равны 40 и 41 соответственно. Найдите другой катет.</p>
+      <div class="solution-box">
+        <div class="solution-text">
+          <p><strong>Решение:</strong></p>
+          <p>c² = a² + b²  =>  41² = 40² + b²</p>
+          <p>b = √(41² - 40²) = √(1681 - 1600) = √81 = 9</p>
+          <div class="answer">Ответ: 9</div>
+        </div>
+        <div class="solution-img diagram">
+          <svg viewBox="0 0 200 150">
+            <polygon points="50,120 150,120 50,40" fill="#fff" stroke="#1C393F" stroke-width="2"/>
+            <path d="M50 105 L65 105 L65 120" fill="none" stroke="#e11d48" stroke-width="1.5"/>
+            <text x="100" y="140" fill="#2563eb" font-size="14" font-weight="700">?</text>
+            <text x="25" y="85" fill="#2563eb" font-size="14" font-weight="700">40</text>
+            <text x="115" y="70" fill="#7c3aed" font-size="14" font-weight="700">41</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача на синус -->
+    <div class="task">
+      <p class="task-title">Задача 4. (На синус и косинус)</p>
+      <p>В треугольнике ABC угол C равен 90°, sin∠A = 4/5, AC = 9. Найдите AB.</p>
+      <div class="solution-box">
+        <div class="solution-text">
+          <p><strong>Решение:</strong></p>
+          <p>1. cos∠A = √(1 - sin²∠A) = √(1 - <span class="fraction"><span>16</span><span>25</span></span>) = <span class="fraction"><span>3</span><span>5</span></span></p>
+          <p>2. cos∠A = <span class="fraction"><span>AC</span><span>AB</span></span> => <span class="fraction"><span>3</span><span>5</span></span> = <span class="fraction"><span>9</span><span>AB</span></span></p>
+          <p>AB = <span class="fraction"><span>9 · 5</span><span>3</span></span> = 15</p>
+          <div class="answer">Ответ: 15</div>
+        </div>
+        <div class="solution-img diagram">
+          <svg viewBox="0 0 200 150">
+            <polygon points="50,120 150,120 50,40" fill="#fff" stroke="#1C393F" stroke-width="2"/>
+            <path d="M50 105 L65 105 L65 120" fill="none" stroke="#e11d48" stroke-width="1.5"/>
+            <text x="25" y="85" fill="#2563eb" font-size="14" font-weight="700">9</text>
+            <text x="110" y="70" fill="#7c3aed" font-size="14" font-weight="700">?</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача на тангенс -->
+    <div class="task">
+      <p class="task-title">Задача 5. (На тангенс)</p>
+      <p>В треугольнике ABC угол C равен 90°, BC = 5, AC = 2. Найдите tg∠B.</p>
+      <div class="solution-box">
+        <div class="solution-text">
+          <p><strong>Решение:</strong></p>
+          <p>tg∠B = <span class="fraction"><span>противолежащий</span><span>прилежащий</span></span> = <span class="fraction"><span>AC</span><span>BC</span></span></p>
+          <p>tg∠B = <span class="fraction"><span>2</span><span>5</span></span> = 0,4</p>
+          <div class="answer">Ответ: 0,4</div>
+        </div>
+        <div class="solution-img diagram">
+          <svg viewBox="0 0 200 150">
+            <polygon points="50,120 150,120 50,40" fill="#fff" stroke="#1C393F" stroke-width="2"/>
+            <path d="M50 105 L65 105 L65 120" fill="none" stroke="#e11d48" stroke-width="1.5"/>
+            <text x="100" y="140" fill="#2563eb" font-size="14" font-weight="700">5</text>
+            <text x="25" y="85" fill="#2563eb" font-size="14" font-weight="700">2</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- Задача с высотой -->
+    <div class="task">
+      <p class="task-title">Задача 6. (На высоту)</p>
+      <p>В прямоугольном треугольнике ABC катет AC = 35, а высота CH, опущенная на гипотенузу, равна 14√6. Найдите sin∠ABC.</p>
+      <div class="solution-box">
+        <div class="solution-text">
+          <p><strong>Решение:</strong></p>
+          <p>1. Рассмотрим △ACH (прямоугольный). По теореме Пифагора найдем AH:</p>
+          <p>AH = √(AC² - CH²) = √(35² - (14√6)²) = √(1225 - 1176) = √49 = 7</p>
+          <p>2. sin∠ACH = <span class="fraction"><span>AH</span><span>AC</span></span> = <span class="fraction"><span>7</span><span>35</span></span> = 0,2</p>
+          <p>3. По теореме (см. выше) ∠ABC = ∠ACH. Следовательно, sin∠ABC = 0,2.</p>
+          <div class="answer">Ответ: 0,2</div>
+        </div>
+        <div class="solution-img diagram">
+          <svg viewBox="0 0 200 200">
+            <polygon points="50,160 170,160 50,40" fill="#fff" stroke="#1C393F" stroke-width="2"/>
+            <path d="M50 145 L65 145 L65 160" fill="none" stroke="#e11d48" stroke-width="1.5"/>
+            <line x1="50" y1="160" x2="110" y2="100" stroke="#7c3aed" stroke-width="2"/>
+            <path d="M102.9 92.9 L95.9 100 L102.9 107.1" fill="none" stroke="#7c3aed" stroke-width="1.5"/>
+            <text x="34" y="44" fill="#1C393F" font-size="14" font-weight="700">A</text>
+            <text x="34" y="174" fill="#1C393F" font-size="14" font-weight="700">C</text>
+            <text x="175" y="174" fill="#1C393F" font-size="14" font-weight="700">B</text>
+            <text x="116" y="96" fill="#7c3aed" font-size="14" font-weight="700">H</text>
+            <text x="87" y="137" fill="#7c3aed" font-size="13" font-weight="700" text-anchor="middle" transform="rotate(-45 87 137)">14√6</text>
+            <text x="22" y="105" fill="#2563eb" font-size="14" font-weight="700">35</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ПЕРЕХОД К ПРАКТИКЕ -->
+  <section class="practice-banner">
+    <div>
+      <strong>Пора проверить себя?</strong>
+      <p>Перейди к самостоятельной работе по прямоугольным треугольникам.</p>
+    </div>
+    <a class="practice-button" href="triangles-right-practice.html">К практике →</a>
+  </section>
+
+  <div class="footer">Математика · Подготовка к ОГЭ</div>
+</main>
+
+  <script src="supabase-config.js"></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <script src="auth.js" defer></script>
+</body>
+</html>

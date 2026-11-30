@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>МАТ+ | Подготовка к ОГЭ</title>
+
+    <style>
+        :root {
+            --dutch-white: #F7E5C1;
+            --ecru: #B8A85D;
+            --gunmetal: #1C393F;
+            --cream: #FFF9ED;
+            --sage: #78918A;
+            --antique-gold: #D5A36C;
+            --border: #E1D3B2;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: var(--dutch-white);
+            color: var(--gunmetal);
+        }
+
+        header {
+            padding: 20px 8%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 18px;
+            background: var(--gunmetal);
+            border-bottom: 3px solid var(--ecru);
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            color: var(--dutch-white);
+        }
+
+        .logo span {
+            color: var(--ecru);
+        }
+
+        .account-menu-wrap {
+            position: relative;
+        }
+
+        .account-menu-button {
+            width: 44px;
+            height: 44px;
+            border: 1px solid #ffffff55;
+            border-radius: 12px;
+            background: transparent;
+            color: var(--cream);
+            font-size: 26px;
+            cursor: pointer;
+        }
+
+        .account-menu {
+            position: absolute;
+            z-index: 20;
+            right: 0;
+            top: 52px;
+            width: 230px;
+            padding: 8px;
+            background: var(--cream);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            box-shadow: 0 12px 28px #102a2d30;
+        }
+
+        .account-menu[hidden] {
+            display: none;
+        }
+
+        .account-menu a,
+        .account-menu button {
+            display: block;
+            width: 100%;
+            padding: 11px 12px;
+            border: 0;
+            border-radius: 9px;
+            background: transparent;
+            color: var(--gunmetal);
+            text-align: left;
+            text-decoration: none;
+            font: inherit;
+            cursor: pointer;
+        }
+
+        .account-menu a:hover,
+        .account-menu button:hover {
+            background: #EDE4C9;
+        }
+
+        .home-locked {
+            opacity: .65;
+        }
+
+        .home-lock {
+            display: inline-block;
+            margin-top: 10px;
+            color: #6b6250;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        main {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 48px 24px 60px;
+        }
+
+        .hero {
+            position: relative;
+            overflow: hidden;
+            padding: 44px;
+            background: var(--gunmetal);
+            color: var(--dutch-white);
+            border-radius: 24px;
+        }
+
+        .eyebrow {
+            margin: 0 0 14px;
+            color: var(--ecru);
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .hero h1 {
+            max-width: 700px;
+            margin: 0 0 18px;
+            font-size: clamp(32px, 5vw, 52px);
+            line-height: 1.12;
+        }
+
+        .hero p {
+            max-width: 600px;
+            margin: 0;
+            color: #E4E7DE;
+            font-size: 17px;
+            line-height: 1.7;
+        }
+
+        .hero-decoration {
+            position: absolute;
+            right: 35px;
+            bottom: -55px;
+            color: #B8A85D;
+            opacity: 0.18;
+            font-size: 190px;
+            font-weight: bold;
+            pointer-events: none;
+        }
+
+        .section-heading {
+            margin: 42px 0 8px;
+            font-size: 27px;
+        }
+
+        .section-description {
+            margin: 0;
+            color: #526C69;
+            line-height: 1.6;
+        }
+
+        .sections {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 20px;
+            margin-top: 26px;
+        }
+
+        .card {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            min-height: 245px;
+            padding: 26px;
+            background: var(--cream);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            color: var(--gunmetal);
+            text-decoration: none;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 28px #1C393F18;
+        }
+
+        .emoji {
+            display: grid;
+            width: 54px;
+            height: 54px;
+            place-items: center;
+            background: #EDE4C9;
+            border-radius: 15px;
+            font-size: 27px;
+        }
+
+        .card h3 {
+            margin: 20px 0 9px;
+            font-size: 21px;
+        }
+
+        .card p {
+            flex: 1;
+            margin: 0 0 22px;
+            color: #526C69;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .card-link {
+            display: inline-block;
+            padding: 10px 14px;
+            background: var(--ecru);
+            border-radius: 9px;
+            color: var(--gunmetal);
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .note {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            margin-top: 30px;
+            padding: 20px;
+            background: #EDE4C9;
+            border-radius: 15px;
+            line-height: 1.6;
+        }
+
+        .note-icon {
+            font-size: 23px;
+        }
+
+        .note p {
+            margin: 0;
+        }
+
+        footer {
+            padding: 24px;
+            background: var(--gunmetal);
+            color: #E4E7DE;
+            text-align: center;
+            font-size: 13px;
+        }
+
+        @media (max-width: 760px) {
+            header {
+                padding: 18px 6%;
+            }
+
+            main {
+                padding: 28px 16px 40px;
+            }
+
+            .hero {
+                padding: 30px 24px;
+            }
+
+            .hero-decoration {
+                right: 5px;
+                font-size: 120px;
+            }
+
+            .sections {
+                grid-template-columns: 1fr;
+            }
+
+            .card {
+                min-height: 210px;
+            }
+        }
+    </style>
+</head>
+
+<body data-base-path="">
+
+    <header>
+        <div class="logo">МАТ<span>+</span></div>
+
+        <div class="account-menu-wrap">
+            <button
+                class="account-menu-button"
+                id="accountMenuButton"
+                aria-label="Меню аккаунта"
+                aria-expanded="false"
+            >⋮</button>
+
+            <nav class="account-menu" id="accountMenu" hidden>
+                <a id="menuLogin" href="pages/login.html">Войти в аккаунт</a>
+                <a id="menuDashboard" href="pages/dashboard.html" hidden>Личный кабинет</a>
+                <button id="menuLogout" type="button" hidden>Выйти из аккаунта</button>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+
+        <section class="hero">
+            <p class="eyebrow">Твоя подготовка к экзамену</p>
+
+            <h1>Математика.</h1>
+
+            <p>
+                Изучай теорию, разбирай примеры, решай задачи
+                и отслеживай свой прогресс на пути к ОГЭ.
+            </p>
+
+            <div class="hero-decoration">∑</div>
+        </section>
+
+        <section>
+            <h2 class="section-heading">Выбери раздел</h2>
+
+            <p class="section-description">
+                Начни с нужной темы и двигайся к уверенному решению задач.
+            </p>
+
+            <div class="sections">
+
+                <a class="card" data-home-section="algebra" href="pages/algebra.html">
+                    <div class="emoji">🔢</div>
+
+                    <h3>Алгебра</h3>
+
+                    <p>
+                        Числа и вычисления, выражения, уравнения,
+                        функции и текстовые задачи.
+                    </p>
+
+                    <span class="card-link">Перейти к разделу →</span>
+                </a>
+
+                <a class="card" data-home-section="geometry" href="pages/geometry.html">
+                    <div class="emoji">📐</div>
+
+                    <h3>Геометрия</h3>
+
+                    <p>
+                        Треугольники, четырёхугольники, окружности,
+                        площади и геометрические задачи.
+                    </p>
+
+                    <span class="card-link">Перейти к разделу →</span>
+                </a>
+
+                <a class="card" data-home-topic="probability-statistics" href="pages/algebra.html">
+                    <div class="emoji">📊</div>
+
+                    <h3>Вероятность и статистика</h3>
+
+                    <p>
+                        Вероятности, статистические данные,
+                        таблицы, диаграммы и графики.
+                    </p>
+
+                    <span class="card-link">Перейти к разделу →</span>
+                </a>
+
+                <a class="card" data-home-section="practical-tasks" href="pages/practical-tasks.html">
+                    <div class="emoji">🛣️</div>
+
+                    <h3>Практические задачи</h3>
+
+                    <p>
+                        Задачи на дороги, квартиры, тарифы связи,
+                        шины, печи и бумагу.
+                    </p>
+
+                    <span class="card-link">Перейти к разделу →</span>
+                </a>
+
+                <a class="card" data-home-section="second-part" href="pages/second-part.html">
+                    <div class="emoji">✏️</div>
+
+                    <h3>Вторая часть</h3>
+
+                    <p>
+                        Подготовка к заданиям 20–25:
+                        подробные решения и сложные математические задачи.
+                    </p>
+
+                    <span class="card-link">Перейти к разделу →</span>
+                </a>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        МАТ+ · Подготовка к ОГЭ по математике
+    </footer>
+
+    <script src="pages/supabase-config.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="pages/home.js"></script>
+
+</body>
+</html>

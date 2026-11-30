@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Задание 6. Числа и вычисления | Мат+</title>
+
+  <style>
+
+        /* Стили для таблички-перехода */
+    .practice-banner { 
+      display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap; 
+      background: var(--dark); color: var(--cream); border-radius: 16px; padding: 22px; margin-top: 26px; 
+    }
+    .practice-banner p { margin: 5px 0 0; color: #e0e8e4; font-size: 14px; }
+    .practice-button { 
+      display: inline-block; text-decoration: none; background: var(--paper); color: var(--dark); 
+      border-radius: 11px; padding: 11px 17px; font-weight: 800; white-space: nowrap; transition: 0.2s; 
+    }
+    .practice-button:hover { background: #f2dba8; transform: translateY(-2px); }
+
+    :root {
+      --paper: #F7E5C1;
+      --gold: #B8A85D;
+      --dark: #1C393F;
+      --cream: #FFF9ED;
+      --sage: #78918A;
+      --border: #E1D3B2;
+      --blue: #2563eb;
+      --red: #e11d48;
+      --green: #059669;
+      --purple: #7c3aed;
+      --orange: #ea580c;
+      --font: "Segoe UI", Roboto, Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--cream);
+      color: var(--dark);
+      font-family: var(--font);
+      line-height: 1.7;
+    }
+
+    a { color: inherit; }
+    a:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; border-radius: 6px; }
+
+    .topbar { background: var(--dark); color: var(--cream); padding: 14px 5%; }
+    .topbar-inner { max-width: 1050px; margin: auto; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    .brand { font-weight: 800; font-size: 17px; }
+    .top-link { text-decoration: none; color: var(--cream); border: 1px solid rgba(255,255,255,.35); border-radius: 10px; padding: 7px 13px; font-size: 14px; }
+    .top-link:hover { background: rgba(255,255,255,.12); }
+
+    .container { width: min(1000px, 92%); margin: 32px auto 70px; }
+    .breadcrumbs { color: var(--sage); font-size: 14px; margin-bottom: 14px; }
+    .breadcrumbs a { text-decoration: none; }
+    .breadcrumbs a:hover { text-decoration: underline; }
+
+    h1 { font-size: clamp(30px, 5vw, 42px); line-height: 1.2; margin: 0 0 12px; }
+    h2 { font-size: clamp(21px, 3vw, 26px); line-height: 1.3; margin: 0 0 18px; display: flex; align-items: center; gap: 11px; }
+    h2::before { content: ""; flex: 0 0 5px; height: 27px; border-radius: 5px; background: var(--gold); }
+    h3 { font-size: 18px; margin: 24px 0 12px; color: var(--dark); }
+    p { margin: 10px 0; }
+
+    .subtitle { color: #536a68; font-size: 17px; margin: 0 0 25px; }
+
+    /* Навигация по заданиям */
+    .task-nav { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 22px; }
+    .task-nav span, .task-nav a {
+      padding: 8px 15px; border-radius: 10px; font-size: 14px; text-decoration: none;
+      border: 1px solid var(--border); background: #fff; color: var(--dark); transition: 0.2s;
+    }
+    .task-nav span { background: var(--dark); color: var(--cream); border-color: var(--dark); font-weight: bold; }
+    .task-nav a:hover { border-color: var(--gold); transform: translateY(-2px); }
+
+    .card {
+      background: #fff; border: 1px solid var(--border); border-radius: 18px;
+      padding: clamp(18px, 4vw, 30px); margin-bottom: 22px;
+      box-shadow: 0 4px 16px rgba(28,57,63,.045); min-width: 0;
+    }
+
+    .definition { background: var(--cream); border-left: 4px solid var(--gold); padding: 15px 18px; border-radius: 0 12px 12px 0; font-size: 16px; margin-bottom: 16px; }
+
+    /* --- ДРОБИ (Строго 2 черты) --- */
+    .frac {
+      display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle;
+      margin: 0 4px; line-height: 1.2; font-size: 1.05em; text-align: center;
+    }
+    .frac > span:first-child { border-bottom: 1.5px solid currentColor; padding: 0 4px 2px; }
+    .frac > span:last-child { padding-top: 2px; }
+
+    .formula {
+      display: inline-block; margin: 12px 0 4px; padding: 10px 14px;
+      border: 2px solid var(--green); background: #f0fdf4; border-radius: 11px;
+      font-size: clamp(17px, 3vw, 22px); font-weight: 800; color: var(--dark);
+    }
+    .purple-formula { border-color: var(--purple); background: #f5f3ff; }
+
+    /* --- Блоки для правил --- */
+    .rule-box { background: #fff; border: 1px solid #eee5d2; border-radius: 14px; padding: 16px; margin-bottom: 14px; }
+    .rule-title { font-weight: 700; color: var(--orange); margin-bottom: 8px; display: block; }
+
+    /* Визуализация столбиком */
+    .math-col {
+      font-family: "Courier New", Courier, monospace;
+      font-size: 18px; line-height: 1.2; text-align: right;
+      display: inline-block; background: #fff; padding: 12px 18px; border-radius: 12px;
+      border: 1px solid var(--border); box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+      position: relative; margin: 10px 0;
+    }
+    .math-col span { display: block; }
+    .math-col .line { border-top: 2px solid var(--dark); margin-top: 4px; padding-top: 4px; }
+    .math-col .comma-hint {
+      position: absolute; bottom: -25px; left: 50%; transform: translateX(-50%);
+      font-size: 12px; color: var(--red); white-space: nowrap; font-family: var(--font); font-weight: bold;
+    }
+
+    /* Примеры */
+    .task { padding: 0 0 30px; margin: 0 0 30px; border-bottom: 1px solid var(--border); }
+    .task:last-child { padding-bottom: 0; margin-bottom: 0; border-bottom: none; }
+    .task-title { font-weight: 800; color: var(--orange); font-size: 16px; }
+    .task-condition { font-size: 18px; font-weight: bold; text-align: center; margin: 15px 0; }
+    
+    .solution { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); align-items: center; gap: 18px; margin-top: 12px; }
+    @media (max-width: 680px) { .solution { grid-template-columns: 1fr; } }
+    
+    .solution-steps { background: var(--cream); border-radius: 12px; padding: 16px; min-width: 0; }
+    .solution-steps p { margin: 8px 0; }
+    .answer { display: inline-block; background: #dcfce7; color: #166534; border: 1px solid #86d7a2; border-radius: 9px; padding: 5px 12px; font-weight: 800; margin-top: 10px; }
+
+    /* Дополнительные стили для примеров */
+    .highlight { color: var(--red); font-weight: bold; }
+    .step-num { font-weight: bold; color: var(--blue); margin-right: 5px; }
+  </style>
+</head>
+
+<body data-access-type="topic" data-access-key="algebra-task-6">
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">Мат+ · ОГЭ</div>
+    <a class="top-link" href="algebra.html">← К алгебре</a>
+  </div>
+</header>
+
+<main class="container">
+  <div class="breadcrumbs">
+    <a href="../index.html">Главная</a> /
+    <a href="algebra.html">Алгебра</a> /
+    Задание 6
+  </div>
+
+  <h1>Задание 6. Числа и вычисления</h1>
+  <p class="subtitle">Действия с обыкновенными и десятичными дробями, свойства чисел</p>
+
+  <div class="task-nav">
+    <span>Задание 6</span>
+    <a href="algebra-task-7.html">Задание 7</a>
+    <a href="algebra-task-8.html">Задание 8</a>
+    <a href="algebra-task-9.html">Задание 9</a>
+    <a href="algebra-task-11.html">Задание 11</a>
+  </div>
+
+  <!-- БЛОК 1: ОБЫКНОВЕННЫЕ ДРОБИ -->
+  <section class="card">
+    <h2>Обыкновенные дроби</h2>
+    
+    <div class="definition">
+      <strong>Дробь</strong> — число, показывающее, на сколько равных частей разделили целое и сколько таких частей взяли. Записывается как <span class="frac"><span>a</span><span>b</span></span>, где <strong>a</strong> — числитель (сколько взяли), <strong>b</strong> — знаменатель (на сколько частей разделили).
+    </div>
+    
+    <div class="rule-box">
+      <span class="rule-title">Правильные и неправильные дроби</span>
+      <ul>
+        <li><strong>Правильная</strong> — числитель меньше знаменателя (например, <span class="frac"><span>3</span><span>8</span></span>). Она всегда меньше 1.</li>
+        <li><strong>Неправильная</strong> — числитель больше или равен знаменателю (например, <span class="frac"><span>8</span><span>8</span></span> = 1, <span class="frac"><span>11</span><span>8</span></span> &gt; 1).</li>
+      </ul>
+    </div>
+
+    <div class="rule-box">
+      <span class="rule-title">Основное свойство дроби</span>
+      <p>Если числитель и знаменатель умножить или разделить на одно и то же число (не равное нулю), значение дроби не изменится.</p>
+      <div class="formula purple-formula">
+        <span class="frac"><span>a</span><span>b</span></span> = <span class="frac"><span>a · k</span><span>b · k</span></span> = <span class="frac"><span>a : n</span><span>b : n</span></span>
+      </div>
+      <p style="margin-top:10px; font-size: 14px; color: #536a68;">Это свойство нужно для сокращения дробей и приведения к общему знаменателю (НОК).</p>
+    </div>
+
+    <div class="rule-box" style="border-color: var(--purple); background: #f9f9ff;">
+      <span class="rule-title" style="color: var(--purple);">Многоэтажные дроби</span>
+      <p>Если дробь стоит в знаменателе другой дроби, нижний знаменатель переходит в числитель верхней дроби, а действие меняется на умножение:</p>
+      <div style="text-align:center; margin-top:15px; font-size: 22px;">
+        <span class="frac">
+          <span>a</span>
+          <span style="padding: 4px 0;">
+            <span class="frac"><span>b</span><span>c</span></span>
+          </span>
+        </span> 
+        = 
+        <span class="frac" style="font-size: 1.1em;">
+          <span>a · c</span>
+          <span>b</span>
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <!-- БЛОК 2: ДЕСЯТИЧНЫЕ ДРОБИ -->
+  <section class="card">
+    <h2>Десятичные дроби</h2>
+    <div class="definition">
+      <strong>Десятичная дробь</strong> — это запись обыкновенной дроби со знаменателем 10, 100, 1000 и т.д. Целая часть отделяется запятой. <em>Важно:</em> после запятой должно быть столько цифр, сколько нулей в знаменателе.
+    </div>
+    <p>Например: 3 <span class="frac"><span>3</span><span>10</span></span> = 3,3; &nbsp; 4 <span class="frac"><span>17</span><span>100</span></span> = 4,17; &nbsp; 1 <span class="frac"><span>1</span><span>100</span></span> = 1,01 (добавили ноль).</p>
+
+    <h3>Сложение и вычитание столбиком</h3>
+    <p>Записываем числа в столбик так, чтобы <strong>запятая была под запятой</strong>. Если цифр не хватает, добавляем нули.</p>
+    
+    <div style="display: flex; gap: 30px; flex-wrap: wrap; margin-top: 15px; align-items: flex-start;">
+      <div class="math-col">
+        <span>45,30</span>
+        <span>+ 87,61</span>
+        <span class="line">132,91</span>
+        <span class="comma-hint">запятая под запятой</span>
+      </div>
+      <div class="math-col">
+        <span>102,000</span>
+        <span>+ 31,781</span>
+        <span class="line">133,781</span>
+        <span class="comma-hint">добавили нули</span>
+      </div>
+      <div class="math-col">
+        <span>39,000</span>
+        <span>− 12,487</span>
+        <span class="line">26,513</span>
+        <span class="comma-hint">уравняли нулями</span>
+      </div>
+    </div>
+
+    <div class="rule-box" style="margin-top: 40px;">
+      <span class="rule-title">Умножение и деление на 10, 100, 1000</span>
+      <ul>
+        <li>При умножении на 10, 100... запятая переносится <strong>вправо</strong> на столько знаков, сколько нулей.</li>
+        <li>При делении — <strong>влево</strong>.</li>
+      </ul>
+      <p>Пример: 182 : 100 = 1,82 (запятая сдвинулась на 2 знака влево).</p>
+    </div>
+  </section>
+
+  <!-- БЛОК 3: ПРИМЕРЫ -->
+  <section class="card">
+    <h2>Примеры решения задач</h2>
+    
+    <!-- Пример 1: Десятичные дроби (сложение) -->
+    <div class="task">
+      <p class="task-title">Пример 1. Сложение десятичных дробей</p>
+      <p>Найдите значение выражения <strong>3,8 + 2,9</strong>.</p>
+      <div class="solution">
+        <div class="solution-steps">
+          <p><span class="step-num">1.</span> Записываем в столбик: запятая под запятой.</p>
+          <p><span class="step-num">2.</span> Складываем как обычные числа: 38 + 29 = 67.</p>
+          <p><span class="step-num">3.</span> Ставим запятую под запятыми.</p>
+          <div class="answer">Ответ: 6,7</div>
+        </div>
+        <div class="math-col" style="margin:0 auto;">
+          <span>3,8</span>
+          <span>+ 2,9</span>
+          <span class="line">6,7</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Пример 2: Десятичные дроби (умножение) -->
+    <div class="task">
+      <p class="task-title">Пример 2. Умножение десятичных дробей</p>
+      <p>Найдите значение выражения <strong>1,6 · 5,1</strong>.</p>
+      <div class="solution">
+        <div class="solution-steps">
+          <p><span class="step-num">1.</span> Отбрасываем запятые: умножаем 16 на 51.</p>
+          <p><span class="step-num">2.</span> 16 · 51 = 816.</p>
+          <p><span class="step-num">3.</span> Считаем знаки после запятых: в 1,6 — один, в 5,1 — один. Всего два знака. Отделяем справа два знака запятой.</p>
+          <div class="answer">Ответ: 8,16</div>
+        </div>
+        <div class="math-col" style="margin:0 auto;">
+          <span>&nbsp;&nbsp;16</span>
+          <span>× 51</span>
+          <span class="line">&nbsp;&nbsp;16</span>
+          <span>+80&nbsp;&nbsp;</span>
+          <span class="line">816</span>
+          <span class="comma-hint">2 знака → 8,16</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Пример 3: Обыкновенные дроби (вычитание) -->
+    <div class="task">
+      <p class="task-title">Пример 3. Вычитание обыкновенных дробей</p>
+      <p>Найдите значение выражения <span class="frac"><span>5</span><span>6</span></span> − <span class="frac"><span>3</span><span>14</span></span>. Представьте результат в виде несократимой дроби.</p>
+      <div class="solution">
+        <div class="solution-steps">
+          <p><span class="step-num">1.</span> Находим общий знаменатель. НОК(6, 14) = 42.</p>
+          <p><span class="step-num">2.</span> Приводим к знаменателю 42:</p>
+          <p><span class="frac"><span>5</span><span>6</span></span> = <span class="frac"><span>5 · 7</span><span>6 · 7</span></span> = <span class="frac"><span>35</span><span>42</span></span>; &nbsp; <span class="frac"><span>3</span><span>14</span></span> = <span class="frac"><span>3 · 3</span><span>14 · 3</span></span> = <span class="frac"><span>9</span><span>42</span></span>.</p>
+          <p><span class="step-num">3.</span> Вычитаем: <span class="frac"><span>35 − 9</span><span>42</span></span> = <span class="frac"><span>26</span><span>42</span></span>.</p>
+          <p><span class="step-num">4.</span> Сокращаем на 2: <span class="frac"><span>13</span><span>21</span></span>.</p>
+          <div class="answer">Ответ: <span class="frac"><span>13</span><span>21</span></span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Пример 4: Обыкновенные дроби (умножение) -->
+    <div class="task">
+      <p class="task-title">Пример 4. Умножение обыкновенных дробей</p>
+      <p>Найдите значение выражения <span class="frac"><span>9</span><span>5</span></span> · <span class="frac"><span>2</span><span>3</span></span>.</p>
+      <div class="solution">
+        <div class="solution-steps">
+          <p><span class="step-num">1.</span> Умножаем числитель на числитель, знаменатель на знаменатель: <span class="frac"><span>9 · 2</span><span>5 · 3</span></span>.</p>
+          <p><span class="step-num">2.</span> Сокращаем 9 и 3 на 3: <span class="frac"><span>3 · 2</span><span>5 · 1</span></span> = <span class="frac"><span>6</span><span>5</span></span>.</p>
+          <p><span class="step-num">3.</span> Выделяем целую часть: <span class="frac"><span>6</span><span>5</span></span> = 1 <span class="frac"><span>1</span><span>5</span></span> = 1,2.</p>
+          <div class="answer">Ответ: 1,2 (или 1 <span class="frac"><span>1</span><span>5</span></span>)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Пример 5: Деление обыкновенных дробей -->
+    <div class="task">
+      <p class="task-title">Пример 5. Деление обыкновенных дробей</p>
+      <p>Найдите значение выражения <span class="frac"><span>12</span><span>5</span></span> : <span class="frac"><span>15</span><span>2</span></span>.</p>
+      <div class="solution">
+        <div class="solution-steps">
+          <p><span class="step-num">1.</span> Заменяем деление умножением, переворачивая вторую дробь: <span class="frac"><span>12</span><span>5</span></span> · <span class="frac"><span>2</span><span>15</span></span>.</p>
+          <p><span class="step-num">2.</span> Сокращаем 12 и 15 на 3: <span class="frac"><span>4 · 2</span><span>5 · 5</span></span> = <span class="frac"><span>8</span><span>25</span></span>.</p>
+          <p><span class="step-num">3.</span> Переводим в десятичную: 8 : 25 = 0,32.</p>
+          <div class="answer">Ответ: 0,32</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Пример 6: Деление десятичных дробей -->
+    <div class="task">
+      <p class="task-title">Пример 6. Деление десятичных дробей</p>
+      <p>Найдите значение выражения <span class="frac"><span>9,6</span><span>1,2</span></span>.</p>
+      <div class="solution">
+        <div class="solution-steps">
+          <p><span class="step-num">1.</span> Переносим запятую в делимом и делителе на столько знаков вправо, сколько их после запятой в делителе (на 1 знак): 96 : 12.</p>
+          <p><span class="step-num">2.</span> Делим: 96 : 12 = 8.</p>
+          <div class="answer">Ответ: 8</div>
+        </div>
+        <div class="math-col" style="margin:0 auto;">
+          <span>&nbsp;96 | 12</span>
+          <span>−96 |<span style="border-left: 1px solid var(--dark); padding-left: 5px; margin-left: 5px;">8</span></span>
+          <span class="line" style="border-top: 1px solid var(--dark); margin-top: 2px;">&nbsp;0</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Пример 7: Многоэтажная дробь -->
+    <div class="task">
+      <p class="task-title">Пример 7. Многоэтажная дробь</p>
+      <p>Найдите значение выражения <span class="frac" style="font-size: 1.2em;"><span>1</span><span><span class="frac"><span>1</span><span>30</span></span> + <span class="frac"><span>1</span><span>42</span></span></span></span>.</p>
+      <div class="solution">
+        <div class="solution-steps">
+          <p><span class="step-num">1.</span> Считаем знаменатель. НОК(30, 42) = 210.</p>
+          <p><span class="frac"><span>1</span><span>30</span></span> = <span class="frac"><span>7</span><span>210</span></span>; &nbsp; <span class="frac"><span>1</span><span>42</span></span> = <span class="frac"><span>5</span><span>210</span></span>.</p>
+          <p>Сумма: <span class="frac"><span>7 + 5</span><span>210</span></span> = <span class="frac"><span>12</span><span>210</span></span>.</p>
+          <p><span class="step-num">2.</span> Применяем правило «домиком» (переворачиваем):</p>
+          <p>1 : <span class="frac"><span>12</span><span>210</span></span> = 1 · <span class="frac"><span>210</span><span>12</span></span> = <span class="frac"><span>210</span><span>12</span></span>.</p>
+          <p><span class="step-num">3.</span> Сокращаем на 6: <span class="frac"><span>35</span><span>2</span></span> = 17,5.</p>
+          <div class="answer">Ответ: 17,5</div>
+        </div>
+      </div>
+    </div>
+    
+  </section>
+
+    <!-- ПЕРЕХОД К ПРАКТИКЕ -->
+  <section class="practice-banner">
+    <div>
+      <strong>Пора проверить себя?</strong>
+      <p>Перейди к самостоятельной работе по произвольным треугольникам.</p>
+    </div>
+    <a class="practice-button" href="algebra-task-6-practice.html">К практике →</a>
+  </section>
+
+  <div class="footer">Мат+ · Подготовка к ОГЭ</div>
+</main>
+
+  <script src="supabase-config.js"></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <script src="auth.js" defer></script>
+</body>
+</html>

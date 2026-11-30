@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ромб — Теория | Мат+</title>
+
+  <style>
+    :root {
+      --paper: #F7E5C1;
+      --gold: #B8A85D;
+      --dark: #1C393F;
+      --cream: #FFF9ED;
+      --sage: #78918A;
+      --border: #E1D3B2;
+      --blue: #2563eb;
+      --red: #e11d48;
+      --green: #059669;
+      --purple: #7c3aed;
+      --orange: #ea580c;
+      --pink: #db2777;
+      --font: "Segoe UI", Roboto, Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--cream);
+      color: var(--dark);
+      font-family: var(--font);
+      line-height: 1.7;
+    }
+
+    a { color: inherit; }
+    a:focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 3px;
+      border-radius: 6px;
+    }
+
+    .topbar {
+      background: var(--dark);
+      color: var(--cream);
+      padding: 14px 5%;
+    }
+
+    .topbar-inner {
+      max-width: 1050px;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand { font-weight: 800; font-size: 17px; }
+
+    .top-link {
+      text-decoration: none;
+      color: var(--cream);
+      border: 1px solid rgba(255,255,255,.35);
+      border-radius: 10px;
+      padding: 7px 13px;
+      font-size: 14px;
+    }
+
+    .top-link:hover { background: rgba(255,255,255,.12); }
+
+    .container {
+      width: min(1000px, 92%);
+      margin: 32px auto 70px;
+    }
+
+    .breadcrumbs {
+      color: var(--sage);
+      font-size: 14px;
+      margin-bottom: 14px;
+    }
+
+    .breadcrumbs a { text-decoration: none; }
+    .breadcrumbs a:hover { text-decoration: underline; }
+
+    h1 {
+      font-size: clamp(30px, 5vw, 42px);
+      line-height: 1.2;
+      margin: 0 0 12px;
+    }
+
+    h2 {
+      font-size: clamp(21px, 3vw, 26px);
+      line-height: 1.3;
+      margin: 0 0 18px;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    h2::before {
+      content: "";
+      flex: 0 0 5px;
+      height: 27px;
+      border-radius: 5px;
+      background: var(--gold);
+    }
+
+    h3 { font-size: 17px; margin: 5px 0 12px; }
+    p { margin: 10px 0; }
+
+    .subtitle {
+      color: #536a68;
+      font-size: 17px;
+      margin: 0 0 25px;
+    }
+
+    .card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: clamp(18px, 4vw, 30px);
+      margin-bottom: 22px;
+      box-shadow: 0 4px 16px rgba(28,57,63,.045);
+      min-width: 0;
+    }
+
+    .definition {
+      background: var(--cream);
+      border-left: 4px solid var(--gold);
+      padding: 15px 18px;
+      border-radius: 0 12px 12px 0;
+      font-size: 16px;
+    }
+
+    .blue { color: var(--blue); font-weight: 700; }
+    .red { color: var(--red); font-weight: 700; }
+    .green { color: var(--green); font-weight: 700; }
+    .purple { color: var(--purple); font-weight: 700; }
+    .orange { color: var(--orange); font-weight: 700; }
+    .pink { color: var(--pink); font-weight: 700; }
+
+    .diagram {
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 14px;
+      min-width: 0;
+      text-align: center;
+    }
+
+    .diagram svg {
+      display: block;
+      width: 100%;
+      max-width: 430px;
+      height: auto;
+      margin: auto;
+      overflow: visible;
+    }
+
+    .caption {
+      margin-top: 8px;
+      font-size: 14px;
+      color: #536a68;
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      margin-top: 18px;
+      padding: 14px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+    }
+
+    .swatch {
+      width: 23px;
+      height: 5px;
+      border-radius: 5px;
+      flex-shrink: 0;
+    }
+
+    .properties {
+      list-style: none;
+      padding: 0;
+      margin: 20px 0 0;
+      display: grid;
+      gap: 12px;
+    }
+
+    .properties li {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      padding: 13px 15px;
+      border-radius: 12px;
+      background: #fff;
+      border: 1px solid #eee5d2;
+    }
+
+    .number {
+      display: flex;
+      flex: 0 0 29px;
+      width: 29px;
+      height: 29px;
+      align-items: center;
+      justify-content: center;
+      border-radius: 9px;
+      background: var(--paper);
+      font-weight: 800;
+    }
+
+    .diagram-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 18px;
+    }
+
+    .diagram-grid .diagram:last-child:nth-child(odd) { grid-column: 1 / -1; }
+
+    .formula {
+      display: inline-block;
+      margin: 12px 0 4px;
+      padding: 10px 14px;
+      border: 2px solid var(--green);
+      background: #f0fdf4;
+      border-radius: 11px;
+      font-size: clamp(17px, 3vw, 22px);
+      font-weight: 800;
+      color: var(--dark);
+      max-width: 100%;
+      overflow-wrap: anywhere;
+    }
+
+    .blue-formula {
+      border-color: var(--blue);
+      background: #eff6ff;
+    }
+
+    .purple-formula {
+      border-color: var(--purple);
+      background: #f5f3ff;
+    }
+
+    .fraction {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 4px;
+      line-height: 1.15;
+    }
+    .fraction span:first-child { border-bottom: 2px solid currentColor; padding: 0 3px 2px; }
+    .fraction span:last-child { padding-top: 2px; }
+
+    .note {
+      background: #f5f3ff;
+      border-left: 4px solid var(--purple);
+      padding: 13px 16px;
+      border-radius: 0 11px 11px 0;
+      margin-top: 16px;
+    }
+
+    .task {
+      padding: 0 0 25px;
+      margin: 0 0 25px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .task:last-child {
+      padding-bottom: 0;
+      margin-bottom: 0;
+      border-bottom: none;
+    }
+
+    .task-title { font-weight: 800; color: var(--orange); }
+
+    .solution {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr);
+      align-items: center;
+      gap: 18px;
+      margin-top: 12px;
+    }
+
+    .solution-steps {
+      background: var(--cream);
+      border-radius: 12px;
+      padding: 16px;
+      min-width: 0;
+    }
+
+    .solution-steps p { margin: 5px 0; }
+
+    .answer {
+      display: inline-block;
+      background: #dcfce7;
+      color: #166534;
+      border: 1px solid #86d7a2;
+      border-radius: 9px;
+      padding: 5px 12px;
+      font-weight: 800;
+      margin-top: 10px;
+    }
+
+    .practice-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+      background: var(--dark);
+      color: var(--cream);
+      border-radius: 16px;
+      padding: 22px;
+      margin-top: 26px;
+    }
+
+    .practice-banner p {
+      margin: 5px 0 0;
+      color: #e0e8e4;
+      font-size: 14px;
+    }
+
+    .practice-button {
+      display: inline-block;
+      text-decoration: none;
+      background: var(--paper);
+      color: var(--dark);
+      border-radius: 11px;
+      padding: 11px 17px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .practice-button:hover { background: #f2dba8; }
+
+    .footer {
+      text-align: center;
+      color: var(--sage);
+      font-size: 13px;
+      margin-top: 28px;
+    }
+
+    @media (max-width: 680px) {
+      .container { margin-top: 22px; }
+      .diagram-grid,
+      .solution { grid-template-columns: 1fr; }
+      .solution .diagram { order: -1; }
+      .topbar-inner { align-items: flex-start; }
+    }
+
+  </style>
+</head>
+
+<body data-access-type="topic" data-access-key="rhombus">
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">Мат+ · ОГЭ</div>
+    <a class="top-link" href="geometry.html">← К геометрии</a>
+  </div>
+</header>
+
+<main class="container">
+  <div class="breadcrumbs">
+    <a href="../index.html">Главная</a> /
+    <a href="geometry.html">Геометрия</a> /
+    Ромб
+  </div>
+
+  <h1>Ромб</h1>
+  <p class="subtitle">Определение, свойства, признаки, площадь и разобранные задачи</p>
+
+  <!-- ОПРЕДЕЛЕНИЕ -->
+  <section class="card">
+    <h2>Определение</h2>
+
+    <div class="definition">
+      <span class="blue">Ромб</span> — это параллелограмм, у которого все стороны равны.
+    </div>
+
+    <div class="diagram" style="margin-top:18px;">
+      <svg viewBox="0 0 360 190" role="img" aria-label="Ромб ABCD с диагоналями">
+<polygon points="80,160 215,160 261.2,33.1 126.2,33.1" fill="#FFF9ED" stroke="#1C393F" stroke-width="2.5" stroke-linejoin="round"/><line x1="108.7" y1="98.6" x2="97.4" y2="94.5" stroke="#059669" stroke-width="2.5" stroke-linecap="round"/><line x1="193.7" y1="39.1" x2="193.7" y2="27.1" stroke="#059669" stroke-width="2.5" stroke-linecap="round"/><line x1="232.4" y1="94.5" x2="243.7" y2="98.6" stroke="#059669" stroke-width="2.5" stroke-linecap="round"/><line x1="147.5" y1="154" x2="147.5" y2="166" stroke="#059669" stroke-width="2.5" stroke-linecap="round"/><line x1="80" y1="160" x2="261.2" y2="33.1" stroke="#2563eb" stroke-width="2.2" stroke-linecap="round"/><line x1="126.2" y1="33.1" x2="215" y2="160" stroke="#e11d48" stroke-width="2.2" stroke-linecap="round"/><path d="M179.6 90.3 L173.3 81.3 L164.3 87.6" fill="none" stroke="#e11d48" stroke-width="2" stroke-linejoin="round"/><circle cx="170.6" cy="96.6" r="3.5" fill="#1C393F"/><text x="183.6" y="107.6" fill="#1C393F" font-size="14" font-weight="700" text-anchor="middle" dominant-baseline="central">O</text><text x="66.9" y="169.2" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">A</text>
+<text x="224.2" y="173.1" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">D</text>
+<text x="274.3" y="24" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">C</text>
+<text x="117" y="20" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">B</text>
+</svg>
+      <div class="caption">AB = BC = CD = AD. Диагонали AC и BD пересекаются в точке O под прямым углом.</div>
+    </div>
+
+    <div class="note">
+      Ромб — частный случай параллелограмма, поэтому у него есть все свойства параллелограмма:
+      противоположные стороны параллельны, противоположные углы равны (∠A = ∠C, ∠B = ∠D),
+      а соседние углы в сумме дают 180°.
+    </div>
+  </section>
+
+  <!-- СВОЙСТВА -->
+  <section class="card">
+    <h2>Свойства ромба</h2>
+
+    <ul class="properties">
+      <li><span class="number">1</span><div><strong>Все стороны равны.</strong><br><span class="green">AB = BC = CD = AD</span>.</div></li>
+      <li><span class="number">2</span><div><strong>Диагонали точкой пересечения делятся пополам.</strong><br><span class="blue">AO = OC</span>, <span class="red">BO = OD</span>.</div></li>
+      <li><span class="number">3</span><div><strong>Диагонали перпендикулярны.</strong><br><span class="purple">AC ⊥ BD</span>.</div></li>
+      <li><span class="number">4</span><div><strong>Диагонали — биссектрисы углов ромба.</strong><br>Каждая диагональ делит углы, из которых выходит, пополам.</div></li>
+      <li><span class="number">5</span><div><strong>Диагонали делят ромб на четыре равных прямоугольных треугольника.</strong><br>Катеты равны половинам диагоналей, а гипотенуза — стороне ромба.</div></li>
+    </ul>
+
+    <div class="diagram-grid">
+      <div class="diagram">
+        <h3>Диагонали делятся пополам</h3>
+        <svg viewBox="0 0 360 190" role="img" aria-label="Диагонали ромба делятся пополам">
+<polygon points="80,160 215,160 261.2,33.1 126.2,33.1" fill="#fff" stroke="#1C393F" stroke-width="2.5" stroke-linejoin="round"/><line x1="80" y1="160" x2="261.2" y2="33.1" stroke="#2563eb" stroke-width="2.2" stroke-linecap="round"/><line x1="126.2" y1="33.1" x2="215" y2="160" stroke="#e11d48" stroke-width="2.2" stroke-linecap="round"/><line x1="128.7" y1="133.2" x2="121.9" y2="123.4" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round"/><line x1="219.3" y1="69.8" x2="212.4" y2="59.9" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round"/><line x1="142" y1="66.2" x2="151.9" y2="59.4" stroke="#e11d48" stroke-width="2.5" stroke-linecap="round"/><line x1="144.9" y1="70.3" x2="154.7" y2="63.5" stroke="#e11d48" stroke-width="2.5" stroke-linecap="round"/><line x1="186.4" y1="129.7" x2="196.3" y2="122.8" stroke="#e11d48" stroke-width="2.5" stroke-linecap="round"/><line x1="189.3" y1="133.8" x2="199.1" y2="126.9" stroke="#e11d48" stroke-width="2.5" stroke-linecap="round"/><circle cx="170.6" cy="96.6" r="3.5" fill="#1C393F"/><text x="183.6" y="107.6" fill="#1C393F" font-size="14" font-weight="700" text-anchor="middle" dominant-baseline="central">O</text><text x="66.9" y="169.2" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">A</text>
+<text x="224.2" y="173.1" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">D</text>
+<text x="274.3" y="24" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">C</text>
+<text x="117" y="20" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">B</text>
+</svg>
+        <div class="caption">AO = OC, BO = OD.</div>
+      </div>
+      <div class="diagram">
+        <h3>Диагонали — биссектрисы</h3>
+        <svg viewBox="0 0 360 190" role="img" aria-label="Диагонали ромба — биссектрисы его углов">
+<polygon points="80,160 215,160 261.2,33.1 126.2,33.1" fill="#fff" stroke="#1C393F" stroke-width="2.5" stroke-linejoin="round"/><line x1="80" y1="160" x2="261.2" y2="33.1" stroke="#2563eb" stroke-width="2.2" stroke-linecap="round"/><line x1="126.2" y1="33.1" x2="215" y2="160" stroke="#e11d48" stroke-width="2.2" stroke-linecap="round"/><path d="M114 160 A34 34 0 0 0 107.9 140.5" fill="none" stroke="#ea580c" stroke-width="2.5" stroke-linecap="round"/><path d="M107.9 140.5 A34 34 0 0 0 91.6 128.1" fill="none" stroke="#ea580c" stroke-width="2.5" stroke-linecap="round"/><text x="131.5" y="143.8" fill="#ea580c" font-size="14" font-weight="700" text-anchor="middle" dominant-baseline="central">φ</text><text x="112.9" y="117.2" fill="#ea580c" font-size="14" font-weight="700" text-anchor="middle" dominant-baseline="central">φ</text><path d="M117.3 57.6 A26 26 0 0 0 141.1 54.4" fill="none" stroke="#7c3aed" stroke-width="2.5" stroke-linecap="round"/><path d="M141.1 54.4 A26 26 0 0 0 152.2 33.1" fill="none" stroke="#7c3aed" stroke-width="2.5" stroke-linecap="round"/><text x="132.2" y="78.7" fill="#7c3aed" font-size="14" font-weight="700" text-anchor="middle" dominant-baseline="central">ψ</text><text x="167" y="54.4" fill="#7c3aed" font-size="14" font-weight="700" text-anchor="middle" dominant-baseline="central">ψ</text><text x="66.9" y="169.2" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">A</text>
+<text x="224.2" y="173.1" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">D</text>
+<text x="274.3" y="24" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">C</text>
+<text x="117" y="20" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">B</text>
+</svg>
+        <div class="caption">∠BAC = ∠CAD, ∠ABD = ∠DBC и так далее.</div>
+      </div>
+    </div>
+
+    <div class="note">
+      <strong>Какая диагональ больше?</strong> Большая диагональ соединяет вершины <em>острых</em> углов,
+      а меньшая — вершины <em>тупых</em>. На чертежах этой страницы AC — большая диагональ, BD — меньшая.
+    </div>
+  </section>
+
+  <!-- ПРИЗНАКИ -->
+  <section class="card">
+    <h2>Признаки ромба</h2>
+    <ul class="properties" style="margin-top:0;">
+      <li><span class="number">1</span><div>Если у четырёхугольника все стороны равны, то это ромб.</div></li>
+      <li><span class="number">2</span><div>Если в параллелограмме диагонали перпендикулярны, то это ромб.</div></li>
+      <li><span class="number">3</span><div>Если в параллелограмме две соседние стороны равны, то это ромб.</div></li>
+      <li><span class="number">4</span><div>Если в параллелограмме диагональ делит угол пополам, то это ромб.</div></li>
+    </ul>
+  </section>
+
+  <!-- ПЛОЩАДЬ -->
+  <section class="card">
+    <h2>Площадь ромба</h2>
+
+    <p><strong>Через диагонали.</strong> Ромб состоит из четырёх равных прямоугольных треугольников с катетами d₁/2 и d₂/2, поэтому его площадь равна половине произведения диагоналей:</p>
+    <div class="formula">S = <span class="fraction"><span>d₁ · d₂</span><span>2</span></span></div>
+
+    <p style="margin-top:18px;"><strong>Через сторону и высоту</strong> — как у любого параллелограмма:</p>
+    <div class="formula blue-formula">S = a · h</div>
+
+    <p style="margin-top:18px;"><strong>Через сторону и угол</strong>, потому что h = a · sin α:</p>
+    <div class="formula purple-formula">S = a² · sin α</div>
+
+    <div class="diagram-grid">
+      <div class="diagram">
+        <h3>Диагонали d₁ и d₂</h3>
+        <svg viewBox="0 0 360 190" role="img" aria-label="Площадь ромба через диагонали">
+<polygon points="80,160 215,160 261.2,33.1 126.2,33.1" fill="#fff" stroke="#1C393F" stroke-width="2.5" stroke-linejoin="round"/><polygon points="80,160 170.6,96.6 126.2,33.1" fill="#93c5fd" fill-opacity="0.55"/><polygon points="80,160 215,160 261.2,33.1 126.2,33.1" fill="none" stroke="#1C393F" stroke-width="2.5" stroke-linejoin="round"/><line x1="80" y1="160" x2="261.2" y2="33.1" stroke="#2563eb" stroke-width="2.2" stroke-linecap="round"/><line x1="126.2" y1="33.1" x2="215" y2="160" stroke="#e11d48" stroke-width="2.2" stroke-linecap="round"/><path d="M179.6 90.3 L173.3 81.3 L164.3 87.6" fill="none" stroke="#e11d48" stroke-width="2" stroke-linejoin="round"/><circle cx="170.6" cy="96.6" r="3.5" fill="#1C393F"/><text x="223.9" y="76.3" fill="#2563eb" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">d₁</text><text x="204.3" y="120.3" fill="#e11d48" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">d₂</text><text x="66.9" y="169.2" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">A</text>
+<text x="224.2" y="173.1" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">D</text>
+<text x="274.3" y="24" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">C</text>
+<text x="117" y="20" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">B</text>
+</svg>
+        <div class="caption">Закрашен один из четырёх равных треугольников.</div>
+      </div>
+      <div class="diagram">
+        <h3>Сторона, высота и угол</h3>
+        <svg viewBox="0 0 360 190" role="img" aria-label="Площадь ромба через сторону и высоту">
+<polygon points="80,160 215,160 261.2,33.1 126.2,33.1" fill="#fff" stroke="#1C393F" stroke-width="2.5" stroke-linejoin="round"/><line x1="126.2" y1="33.1" x2="126.2" y2="160" stroke="#7c3aed" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="5 4"/><path d="M126.2 149 L137.2 149 L137.2 160" fill="none" stroke="#e11d48" stroke-width="2" stroke-linejoin="round"/><path d="M106 160 A26 26 0 0 0 88.9 135.6" fill="none" stroke="#ea580c" stroke-width="2.5" stroke-linecap="round"/><text x="117.7" y="133.6" fill="#ea580c" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">α</text><text x="169.5" y="177" fill="#2563eb" font-size="16" font-weight="700" text-anchor="middle" dominant-baseline="central">a</text><text x="137.2" y="96.6" fill="#7c3aed" font-size="16" font-weight="700" text-anchor="middle" dominant-baseline="central">h</text><text x="117.2" y="175" fill="#1C393F" font-size="13" font-weight="700" text-anchor="middle" dominant-baseline="central">H</text><text x="66.9" y="169.2" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">A</text>
+<text x="224.2" y="173.1" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">D</text>
+<text x="274.3" y="24" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">C</text>
+<text x="117" y="20" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">B</text>
+</svg>
+        <div class="caption">h = a · sin α.</div>
+      </div>
+    </div>
+
+    <div class="note">
+      Сторону ромба можно найти по теореме Пифагора из прямоугольного треугольника с катетами d₁/2 и d₂/2:
+      a² = (d₁/2)² + (d₂/2)². Периметр ромба P = 4a.
+    </div>
+  </section>
+
+  <!-- ЗАДАЧИ -->
+  <section class="card">
+    <h2>Примеры решения задач</h2>
+
+    <div class="task">
+      <p class="task-title">Задача 1.</p>
+      <p>Сторона ромба равна 34, а острый угол равен 60°. Высота ромба, опущенная из вершины тупого угла, делит сторону на два отрезка. Каковы длины этих отрезков?</p>
+      <div class="solution">
+        <div class="solution-steps">
+          <p>В △ABH угол H прямой, AB = 34, ∠A = 60°.</p>
+          <p>AH = AB · cos 60° = 34 · ½ = 17.</p>
+          <p>HD = AD − AH = 34 − 17 = 17.</p>
+          <p>Короче: AB = AD и ∠A = 60°, значит △ABD равносторонний, а его высота BH ещё и медиана — поэтому H делит AD пополам.</p>
+          <div class="answer">Ответ: 17 и 17</div>
+        </div>
+        <div class="diagram">
+          <svg viewBox="0 0 320 190" role="img" aria-label="Ромб со стороной 34 и высотой BH">
+<polygon points="60,150 179,150 238.5,46.9 119.5,46.9" fill="#fff" stroke="#1C393F" stroke-width="2.5" stroke-linejoin="round"/><line x1="119.5" y1="46.9" x2="119.5" y2="150" stroke="#7c3aed" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="5 4"/><path d="M119.5 139 L130.5 139 L130.5 150" fill="none" stroke="#e11d48" stroke-width="2" stroke-linejoin="round"/><path d="M86 150 A26 26 0 0 0 73 127.5" fill="none" stroke="#ea580c" stroke-width="2.5" stroke-linecap="round"/><text x="99.8" y="127" fill="#ea580c" font-size="13" font-weight="700" text-anchor="middle" dominant-baseline="central">60°</text><text x="76.8" y="91" fill="#2563eb" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">34</text><text x="89.8" y="167" fill="#059669" font-size="16" font-weight="700" text-anchor="middle" dominant-baseline="central">?</text><text x="149.2" y="167" fill="#059669" font-size="16" font-weight="700" text-anchor="middle" dominant-baseline="central">?</text><text x="46.1" y="158" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">A</text>
+<text x="187" y="163.9" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">D</text>
+<text x="252.4" y="38.9" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">C</text>
+<text x="111.5" y="33.1" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">B</text>
+</svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="task">
+      <p class="task-title">Задача 2.</p>
+      <p>Один из углов ромба равен 43°. Найдите больший угол этого ромба. Ответ дайте в градусах.</p>
+      <div class="solution">
+        <div class="solution-steps">
+          <p>Соседние углы ромба в сумме дают 180°.</p>
+          <p>Больший угол: 180° − 43° = 137°.</p>
+          <div class="answer">Ответ: 137</div>
+        </div>
+        <div class="diagram">
+          <svg viewBox="0 0 320 190" role="img" aria-label="Ромб с острым углом 43°">
+<polygon points="60,150 180,150 267.8,68.2 147.8,68.2" fill="#fff" stroke="#1C393F" stroke-width="2.5" stroke-linejoin="round"/><path d="M86 150 A26 26 0 0 0 79 132.3" fill="none" stroke="#ea580c" stroke-width="2.5" stroke-linecap="round"/><text x="102.8" y="133.1" fill="#ea580c" font-size="13" font-weight="700" text-anchor="middle" dominant-baseline="central">43°</text><path d="M133.1 81.8 A20 20 0 0 0 167.8 68.2" fill="none" stroke="#059669" stroke-width="2.5" stroke-linecap="round"/><text x="161" y="101.7" fill="#059669" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">?</text><text x="45.1" y="155.9" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">A</text>
+<text x="185.9" y="164.9" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">D</text>
+<text x="282.6" y="62.3" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">C</text>
+<text x="141.9" y="53.3" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">B</text>
+</svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="task">
+      <p class="task-title">Задача 3.</p>
+      <p>В ромбе ABCD угол ABC равен 72°. Найдите угол ACD. Ответ дайте в градусах.</p>
+      <div class="solution">
+        <div class="solution-steps">
+          <p>Соседние углы в сумме дают 180°: ∠BCD = 180° − 72° = 108°.</p>
+          <p>Диагональ AC — биссектриса угла C, поэтому ∠ACD = 108° ÷ 2 = 54°.</p>
+          <div class="answer">Ответ: 54</div>
+        </div>
+        <div class="diagram">
+          <svg viewBox="0 0 320 190" role="img" aria-label="Ромб ABCD с диагональю AC">
+<polygon points="120,160 240,160 202.9,45.9 82.9,45.9" fill="#fff" stroke="#1C393F" stroke-width="2.5" stroke-linejoin="round"/><line x1="120" y1="160" x2="202.9" y2="45.9" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round"/><path d="M90.3 68.7 A24 24 0 0 0 106.9 45.9" fill="none" stroke="#ea580c" stroke-width="2.5" stroke-linecap="round"/><text x="118.5" y="71.7" fill="#ea580c" font-size="13" font-weight="700" text-anchor="middle" dominant-baseline="central">72°</text><path d="M190 63.7 A22 22 0 0 0 209.7 66.8" fill="none" stroke="#059669" stroke-width="2.5" stroke-linecap="round"/><text x="196.7" y="85.4" fill="#059669" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">?</text><text x="110.6" y="172.9" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">A</text>
+<text x="252.9" y="169.4" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">D</text>
+<text x="212.3" y="32.9" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">C</text>
+<text x="70" y="36.5" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">B</text>
+</svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="task">
+      <p class="task-title">Задача 4.</p>
+      <p>Сторона ромба равна 4, а один из углов равен 150°. Найдите высоту этого ромба.</p>
+      <div class="solution">
+        <div class="solution-steps">
+          <p>Острый угол ромба: 180° − 150° = 30°.</p>
+          <p>В △ABH угол H прямой, ∠A = 30°, гипотенуза AB = 4.</p>
+          <p>Катет против угла 30° равен половине гипотенузы: h = BH = 4 ÷ 2 = 2.</p>
+          <div class="answer">Ответ: 2</div>
+        </div>
+        <div class="diagram">
+          <svg viewBox="0 0 320 190" role="img" aria-label="Ромб со стороной 4 и углом 150°">
+<polygon points="45,155 165,155 268.9,95 148.9,95" fill="#fff" stroke="#1C393F" stroke-width="2.5" stroke-linejoin="round"/><line x1="148.9" y1="95" x2="148.9" y2="155" stroke="#7c3aed" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="5 4"/><path d="M148.9 144 L159.9 144 L159.9 155" fill="none" stroke="#e11d48" stroke-width="2" stroke-linejoin="round"/><path d="M131.6 105 A20 20 0 0 0 168.9 95" fill="none" stroke="#ea580c" stroke-width="2.5" stroke-linecap="round"/><text x="159.8" y="135.6" fill="#ea580c" font-size="13" font-weight="700" text-anchor="middle" dominant-baseline="central">150°</text><text x="113" y="172" fill="#2563eb" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">4</text><text x="159.9" y="125" fill="#7c3aed" font-size="16" font-weight="700" text-anchor="middle" dominant-baseline="central">h</text><text x="139.9" y="170" fill="#1C393F" font-size="13" font-weight="700" text-anchor="middle" dominant-baseline="central">H</text><text x="29.5" y="159.1" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">A</text>
+<text x="169.1" y="170.5" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">D</text>
+<text x="284.4" y="90.9" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">C</text>
+<text x="144.8" y="79.5" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">B</text>
+</svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="task">
+      <p class="task-title">Задача 5.</p>
+      <p>Перпендикуляр, проведённый из точки пересечения диагоналей ромба к его стороне, образует с одной из диагоналей угол 35°. Сколько градусов составляет острый угол ромба?</p>
+      <div class="solution">
+        <div class="solution-steps">
+          <p>Пусть OH ⟂ AB и ∠HOB = 35°. В △OHB: ∠OBH = 90° − 35° = 55°.</p>
+          <p>Диагональ BD — биссектриса угла B, поэтому ∠B = 2 · 55° = 110°. Это тупой угол.</p>
+          <p>Острый угол: 180° − 110° = 70°.</p>
+          <div class="answer">Ответ: 70</div>
+        </div>
+        <div class="diagram">
+          <svg viewBox="0 0 320 190" role="img" aria-label="Перпендикуляр OH из точки пересечения диагоналей к стороне AB">
+<polygon points="70,160 190,160 231,47.2 111,47.2" fill="#fff" stroke="#1C393F" stroke-width="2.5" stroke-linejoin="round"/><line x1="70" y1="160" x2="231" y2="47.2" stroke="#1C393F" stroke-width="1.5" stroke-linecap="round"/><line x1="111" y1="47.2" x2="190" y2="160" stroke="#1C393F" stroke-width="1.5" stroke-linecap="round"/><line x1="150.5" y1="103.6" x2="97.5" y2="84.3" stroke="#7c3aed" stroke-width="2.4" stroke-linecap="round"/><path d="M106.9 87.8 L103.5 97.2 L94.1 93.7" fill="none" stroke="#e11d48" stroke-width="2" stroke-linejoin="round"/><path d="M126.1 94.7 A26 26 0 0 1 135.6 82.3" fill="none" stroke="#ea580c" stroke-width="2.5" stroke-linecap="round"/><text x="114.8" y="76.2" fill="#ea580c" font-size="13" font-weight="700" text-anchor="middle" dominant-baseline="central">35°</text><path d="M94 160 A24 24 0 0 0 78.2 137.4" fill="none" stroke="#059669" stroke-width="2.5" stroke-linecap="round"/><text x="104.4" y="135.9" fill="#059669" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">?</text><circle cx="150.5" cy="103.6" r="3.5" fill="#1C393F"/><text x="162.5" y="115.6" fill="#1C393F" font-size="14" font-weight="700" text-anchor="middle" dominant-baseline="central">O</text><text x="85.5" y="80.3" fill="#1C393F" font-size="14" font-weight="700" text-anchor="middle" dominant-baseline="central">H</text><text x="56.9" y="169.2" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">A</text>
+<text x="199.2" y="173.1" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">D</text>
+<text x="244.1" y="38.1" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">C</text>
+<text x="101.9" y="34.1" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">B</text>
+</svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="task">
+      <p class="task-title">Задача 6.</p>
+      <p>Один из углов ромба равен 134°. Сколько градусов составляет угол между высотой, проведённой из вершины тупого угла, и большей диагональю ромба?</p>
+      <div class="solution">
+        <div class="solution-steps">
+          <p>Острый угол ромба: 180° − 134° = 46°.</p>
+          <p>Большая диагональ соединяет вершины острых углов. AC — биссектриса угла A: ∠CAD = 46° ÷ 2 = 23°.</p>
+          <p>Высота BH перпендикулярна AD. В △APH угол H прямой, поэтому ∠APH = 90° − 23° = 67°.</p>
+          <div class="answer">Ответ: 67</div>
+        </div>
+        <div class="diagram">
+          <svg viewBox="0 0 320 190" role="img" aria-label="Ромб с тупым углом 134°, высота BH и большая диагональ AC">
+<polygon points="50,160 170,160 253.4,73.7 133.4,73.7" fill="#fff" stroke="#1C393F" stroke-width="2.5" stroke-linejoin="round"/><line x1="50" y1="160" x2="253.4" y2="73.7" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round"/><line x1="133.4" y1="73.7" x2="133.4" y2="160" stroke="#7c3aed" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="5 4"/><path d="M133.4 149 L144.4 149 L144.4 160" fill="none" stroke="#e11d48" stroke-width="2" stroke-linejoin="round"/><path d="M119.5 88.1 A20 20 0 0 0 153.4 73.7" fill="none" stroke="#ea580c" stroke-width="2.5" stroke-linecap="round"/><text x="149.8" y="112.3" fill="#ea580c" font-size="13" font-weight="700" text-anchor="middle" dominant-baseline="central">134°</text><path d="M114.9 132.4 A20 20 0 0 0 133.4 144.6" fill="none" stroke="#059669" stroke-width="2.5" stroke-linecap="round"/><text x="113.5" y="154.6" fill="#059669" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">?</text><circle cx="133.4" cy="124.6" r="3" fill="#1C393F"/><text x="124.4" y="175" fill="#1C393F" font-size="13" font-weight="700" text-anchor="middle" dominant-baseline="central">H</text><text x="35.3" y="166.3" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">A</text>
+<text x="176.3" y="174.7" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">D</text>
+<text x="268.1" y="67.4" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">C</text>
+<text x="127.1" y="59" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">B</text>
+</svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="task">
+      <p class="task-title">Задача 7.</p>
+      <p>Острый угол ромба равен 52°. Сколько градусов составляет угол между стороной и меньшей диагональю ромба?</p>
+      <div class="solution">
+        <div class="solution-steps">
+          <p>Меньшая диагональ BD соединяет вершины тупых углов. Тупой угол: 180° − 52° = 128°.</p>
+          <p>BD — биссектриса угла B: ∠ABD = 128° ÷ 2 = 64°.</p>
+          <p>Проверка: △ABD равнобедренный (AB = AD), ∠A = 52°, значит, углы при основании (180° − 52°) ÷ 2 = 64°.</p>
+          <div class="answer">Ответ: 64</div>
+        </div>
+        <div class="diagram">
+          <svg viewBox="0 0 320 190" role="img" aria-label="Ромб с острым углом 52° и меньшей диагональю BD">
+<polygon points="60,160 180,160 253.9,65.4 133.9,65.4" fill="#fff" stroke="#1C393F" stroke-width="2.5" stroke-linejoin="round"/><line x1="133.9" y1="65.4" x2="180" y2="160" stroke="#e11d48" stroke-width="2.5" stroke-linecap="round"/><path d="M86 160 A26 26 0 0 0 76 139.5" fill="none" stroke="#ea580c" stroke-width="2.5" stroke-linecap="round"/><text x="101.3" y="139.8" fill="#ea580c" font-size="13" font-weight="700" text-anchor="middle" dominant-baseline="central">52°</text><path d="M120.3 82.8 A22 22 0 0 0 143.5 85.2" fill="none" stroke="#059669" stroke-width="2.5" stroke-linecap="round"/><text x="129.7" y="105.2" fill="#059669" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">?</text><text x="45.6" y="167" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">A</text>
+<text x="187" y="174.4" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">D</text>
+<text x="268.3" y="58.4" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">C</text>
+<text x="126.9" y="51.1" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">B</text>
+</svg>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ПЕРЕХОД К ПРАКТИКЕ -->
+  <section class="practice-banner">
+    <div>
+      <strong>Пора проверить себя?</strong>
+      <p>Перейди к самостоятельной работе по ромбу.</p>
+    </div>
+    <a class="practice-button" href="rhombus-practice.html">К практике →</a>
+  </section>
+
+  <div class="footer">Мат+ · Подготовка к ОГЭ</div>
+</main>
+
+  <script src="supabase-config.js"></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <script src="auth.js" defer></script>
+</body>
+</html>

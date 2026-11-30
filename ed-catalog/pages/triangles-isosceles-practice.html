@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Практикум: Равнобедренный и равносторонний треугольники | Мат+</title>
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%231C393F'/><text x='50' y='55' font-family='Segoe UI, Arial, sans-serif' font-size='55' font-weight='bold' fill='%23F7E5C1' text-anchor='middle' dominant-baseline='central'>М+</text></svg>" />
+
+  <script>
+    MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] }, svg: { fontCache: 'global' } };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+  <style>
+    :root {
+      --paper: #F7E5C1; --gold: #B8A85D; --dark: #1C393F; --cream: #FFF9ED; --sage: #78918A; --border: #E1D3B2;
+      --blue: #2563eb; --red: #e11d48; --green: #059669; --purple: #7c3aed; --orange: #ea580c;
+      --font: "Segoe UI", Roboto, Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--cream); color: var(--dark); font-family: var(--font); line-height: 1.7; }
+    a { color: inherit; text-decoration: none; }
+    
+    .topbar { background: var(--dark); color: var(--cream); padding: 14px 5%; }
+    .topbar-inner { max-width: 1050px; margin: auto; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    .brand { font-weight: 800; font-size: 17px; }
+    .top-link { color: var(--cream); border: 1px solid rgba(255,255,255,.35); border-radius: 10px; padding: 7px 13px; font-size: 14px; }
+    .top-link:hover { background: rgba(255,255,255,.12); }
+
+    .container { width: min(1000px, 92%); margin: 32px auto 70px; }
+    .breadcrumbs { color: var(--sage); font-size: 14px; margin-bottom: 14px; }
+    .breadcrumbs a:hover { text-decoration: underline; }
+
+    h1 { font-size: clamp(30px, 5vw, 42px); line-height: 1.2; margin: 0 0 12px; }
+    .subtitle { color: #536a68; font-size: 17px; margin: 0 0 25px; }
+
+    /* Вкладки вариантов */
+    .variants-nav { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 25px; }
+    .variant-btn {
+      background: #fff; border: 2px solid var(--border); color: var(--dark);
+      padding: 10px 20px; border-radius: 12px; font-size: 16px; font-weight: bold;
+      cursor: pointer; transition: 0.2s;
+    }
+    .variant-btn:hover { border-color: var(--gold); }
+    .variant-btn.active { background: var(--dark); color: var(--cream); border-color: var(--dark); }
+
+    /* Контейнеры вариантов */
+    .variant-content { display: none; }
+    .variant-content.active { display: block; animation: fadeIn 0.3s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+
+    .card { background: #fff; border: 1px solid var(--border); border-radius: 18px; padding: clamp(18px, 4vw, 30px); margin-bottom: 22px; box-shadow: 0 4px 16px rgba(28,57,63,.045); }
+    
+    /* Задачи */
+    .task { margin-bottom: 25px; padding-bottom: 20px; border-bottom: 1px dashed var(--border); }
+    .task:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+    
+    /* Заголовок задачи золотистого цвета */
+    .task-title { 
+      font-weight: 800; 
+      color: var(--gold); 
+      margin-bottom: 8px; 
+      font-size: 18px; 
+    }
+    
+    .task-text { margin-bottom: 15px; }
+    
+    /* Поле ввода */
+    .answer-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .answer-input {
+      width: 120px; padding: 8px 12px; border: 2px solid var(--border);
+      border-radius: 8px; font-size: 16px; font-family: var(--font);
+      outline: none; transition: border-color 0.2s;
+    }
+    .answer-input:focus { border-color: var(--blue); }
+    .answer-input.correct { border-color: var(--green); background: #f0fdf4; }
+    .answer-input.incorrect { border-color: var(--red); background: #fff1f2; }
+    
+    .check-btn {
+      background: var(--dark); color: #fff; border: none;
+      padding: 8px 16px; border-radius: 8px; font-weight: bold; cursor: pointer;
+      transition: 0.2s;
+    }
+    .check-btn:hover { background: #111; }
+    
+    .result-icon { font-size: 20px; font-weight: bold; display: none; }
+    .result-icon.correct { display: inline-block; color: var(--green); }
+    .result-icon.incorrect { display: inline-block; color: var(--red); }
+
+    .footer { text-align: center; color: var(--sage); font-size: 13px; margin-top: 28px; }
+  </style>
+</head>
+
+<body data-access-type="topic" data-access-key="triangles-isosceles">
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">Мат+ · Практикум</div>
+    <a class="top-link" href="triangles-isosceles.html">← К теории</a>
+  </div>
+</header>
+
+<main class="container">
+  <div class="breadcrumbs">
+    <a href="../index.html">Главная</a> /
+    <a href="geometry.html">Геометрия</a> /
+    <a href="triangles-isosceles.html">Равнобедренный и равносторонний</a> /
+    Практика
+  </div>
+
+  <h1>Практикум: Равнобедренный и равносторонний треугольники</h1>
+  <p class="subtitle">Выбери вариант и реши задачи. Твой прогресс сохраняется автоматически.</p>
+
+  <!-- Кнопки вариантов -->
+  <div class="variants-nav">
+    <button class="variant-btn active" onclick="switchTab(1)">Вариант 1</button>
+    <button class="variant-btn" onclick="switchTab(2)">Вариант 2</button>
+    <button class="variant-btn" onclick="switchTab(3)">Вариант 3</button>
+    <button class="variant-btn" onclick="switchTab(4)">Вариант 4</button>
+    <button class="variant-btn" onclick="switchTab(5)">Вариант 5</button>
+  </div>
+
+  <!-- Сюда скрипт вставит все варианты -->
+  <div id="variants-container"></div>
+
+  <div class="footer">Мат+ · Подготовка к ОГЭ</div>
+</main>
+
+<script>
+  // === БАЗА ЗАДАЧ (3 задачи на вариант) ===
+  const variantsData = [
+    // Вариант 1 (оригинальные)
+    [
+      { text: "В равнобедренном треугольнике ABC с основанием AC внешний угол при вершине C равен 123°. Найдите величину угла ABC. Ответ дайте в градусах.", answer: 66 },
+      { text: "В треугольнике ABC известно, что AB = BC, ∠ABC = 108°. Найдите угол BCA. Ответ дайте в градусах.", answer: 36 },
+      { text: "Сторона равностороннего треугольника равна $16\\sqrt{3}$. Найдите медиану этого треугольника.", answer: 24 }
+    ],
+    // Вариант 2
+    [
+      { text: "В равнобедренном треугольнике ABC с основанием AC внешний угол при вершине C равен 110°. Найдите величину угла ABC. Ответ дайте в градусах.", answer: 40 },
+      { text: "В треугольнике ABC известно, что AB = BC, ∠ABC = 100°. Найдите угол BCA. Ответ дайте в градусах.", answer: 40 },
+      { text: "Сторона равностороннего треугольника равна $20\\sqrt{3}$. Найдите медиану этого треугольника.", answer: 30 }
+    ],
+    // Вариант 3
+    [
+      { text: "В равнобедренном треугольнике ABC с основанием AC внешний угол при вершине C равен 130°. Найдите величину угла ABC. Ответ дайте в градусах.", answer: 80 },
+      { text: "В треугольнике ABC известно, что AB = BC, ∠ABC = 80°. Найдите угол BCA. Ответ дайте в градусах.", answer: 50 },
+      { text: "Сторона равностороннего треугольника равна $24\\sqrt{3}$. Найдите медиану этого треугольника.", answer: 36 }
+    ],
+    // Вариант 4
+    [
+      { text: "В равнобедренном треугольнике ABC с основанием AC внешний угол при вершине C равен 140°. Найдите величину угла ABC. Ответ дайте в градусах.", answer: 100 },
+      { text: "В треугольнике ABC известно, что AB = BC, ∠ABC = 120°. Найдите угол BCA. Ответ дайте в градусах.", answer: 30 },
+      { text: "Сторона равностороннего треугольника равна $28\\sqrt{3}$. Найдите медиану этого треугольника.", answer: 42 }
+    ],
+    // Вариант 5
+    [
+      { text: "В равнобедренном треугольнике ABC с основанием AC внешний угол при вершине C равен 150°. Найдите величину угла ABC. Ответ дайте в градусах.", answer: 120 },
+      { text: "В треугольнике ABC известно, что AB = BC, ∠ABC = 90°. Найдите угол BCA. Ответ дайте в градусах.", answer: 45 },
+      { text: "Сторона равностороннего треугольника равна $32\\sqrt{3}$. Найдите медиану этого треугольника.", answer: 48 }
+    ]
+  ];
+
+  // === ГЕНЕРАЦИЯ HTML ===
+  const container = document.getElementById('variants-container');
+
+  variantsData.forEach((variantTasks, vIndex) => {
+    const vNum = vIndex + 1;
+    let tasksHTML = '';
+
+    variantTasks.forEach((task, tIndex) => {
+      tasksHTML += `
+        <div class="task">
+          <div class="task-title">Задача ${tIndex + 1}</div>
+          <div class="task-text">${task.text}</div>
+          <div class="answer-row">
+            <input type="text" class="answer-input" id="input-${vNum}-${tIndex}" placeholder="Ответ..." oninput="saveAnswer(${vNum}, ${tIndex})">
+            <button class="check-btn" onclick="checkAnswer(${vNum}, ${tIndex}, ${task.answer})">Проверить</button>
+            <span class="result-icon" id="result-${vNum}-${tIndex}"></span>
+          </div>
+        </div>
+      `;
+    });
+
+    const variantHTML = `
+      <div class="card variant-content" id="variant-${vNum}">
+        <h2>Вариант ${vNum}</h2>
+        ${tasksHTML}
+      </div>
+    `;
+    container.innerHTML += variantHTML;
+  });
+
+  // === ЛОГИКА РАБОТЫ ===
+  
+  // 1. Переключение вкладок
+  function switchTab(vNum) {
+    document.querySelectorAll('.variant-btn').forEach(btn => btn.classList.remove('active'));
+    document.querySelectorAll('.variant-content').forEach(content => content.classList.remove('active'));
+    
+    document.querySelectorAll('.variant-btn')[vNum - 1].classList.add('active');
+    document.getElementById(`variant-${vNum}`).classList.add('active');
+    
+    if (window.MathJax) MathJax.typesetPromise();
+  }
+
+  // 2. Сохранение ответа (при вводе)
+  function saveAnswer(vNum, tIndex) {
+    const input = document.getElementById(`input-${vNum}-${tIndex}`);
+    localStorage.setItem(`iso_v${vNum}_t${tIndex}`, input.value);
+    
+    const icon = document.getElementById(`result-${vNum}-${tIndex}`);
+    input.classList.remove('correct', 'incorrect');
+    icon.className = 'result-icon';
+  }
+
+  // 3. Проверка ответа
+  function checkAnswer(vNum, tIndex, correctAnswer) {
+    const input = document.getElementById(`input-${vNum}-${tIndex}`);
+    const icon = document.getElementById(`result-${vNum}-${tIndex}`);
+    
+    let userAnswer = input.value.trim().replace(',', '.');
+    if (userAnswer === '') return; 
+
+    const isCorrect = parseFloat(userAnswer) === parseFloat(correctAnswer);
+
+    if (isCorrect) {
+      input.classList.add('correct');
+      input.classList.remove('incorrect');
+      icon.textContent = '✓';
+      icon.className = 'result-icon correct';
+    } else {
+      input.classList.add('incorrect');
+      input.classList.remove('correct');
+      icon.textContent = '✗';
+      icon.className = 'result-icon incorrect';
+    }
+  }
+
+  // 4. Загрузка сохраненных ответов при старте
+  function loadAnswers() {
+    variantsData.forEach((variantTasks, vIndex) => {
+      const vNum = vIndex + 1;
+      variantTasks.forEach((task, tIndex) => {
+        const savedValue = localStorage.getItem(`iso_v${vNum}_t${tIndex}`);
+        if (savedValue) {
+          document.getElementById(`input-${vNum}-${tIndex}`).value = savedValue;
+        }
+      });
+    });
+  }
+
+  // Инициализация
+  switchTab(1);
+  loadAnswers();
+
+</script>
+
+  <script src="supabase-config.js"></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <script src="auth.js" defer></script>
+
+  <script src="practice-system.js" defer></script>
+</body>
+</html>

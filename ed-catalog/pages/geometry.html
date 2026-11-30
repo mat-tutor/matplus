@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Геометрия | Мат+</title>
+
+  <style>
+    :root {
+      --paper: #F7E5C1;
+      --gold: #B8A85D;
+      --dark: #1C393F;
+      --white: #FFFFFF;
+      --sage: #78918A;
+      --border: #E1D3B2;
+      --text-muted: #627477;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--dark);
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+    }
+
+    header {
+      background: var(--dark);
+      color: var(--white);
+      padding: 30px 7%;
+    }
+
+    .top-link {
+      display: inline-block;
+      color: var(--paper);
+      text-decoration: none;
+      margin-bottom: 20px;
+      font-size: 14px;
+    }
+    .top-link:hover { text-decoration: underline; }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(32px, 5vw, 46px);
+      letter-spacing: -0.5px;
+    }
+
+    header p {
+      max-width: 600px;
+      color: var(--paper);
+      margin-top: 10px;
+      margin-bottom: 0;
+      opacity: 0.9;
+    }
+
+    main {
+      width: min(1000px, 90%);
+      margin: 40px auto 60px;
+      display: flex;
+      flex-direction: column;
+      gap: 35px;
+    }
+
+    /* Красивый заголовок "Выбери раздел" */
+    .page-title {
+      margin: 0;
+      font-size: 24px;
+      color: var(--dark);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .page-title::after {
+      content: "";
+      flex-grow: 1;
+      height: 2px;
+      background: var(--border);
+      border-radius: 2px;
+    }
+
+    /* Блок-раздел (как папка) */
+    .section-group {
+      background: rgba(255, 255, 255, 0.4);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 30px;
+    }
+
+    .section-title {
+      margin: 0 0 20px 0;
+      font-size: 22px;
+      color: var(--dark);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .section-title::before {
+      content: "";
+      display: block;
+      width: 6px;
+      height: 26px;
+      background: var(--gold);
+      border-radius: 4px;
+    }
+
+    .topics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+    }
+
+    /* Белые плитки */
+    .topic {
+      display: block;
+      padding: 20px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      color: var(--dark);
+      text-decoration: none;
+      font-weight: bold;
+      text-align: center;
+      font-size: 16px;
+      box-shadow: 0 4px 12px rgba(28, 57, 63, 0.04);
+      transition: all 0.2s ease;
+    }
+
+    .topic:hover {
+      transform: translateY(-4px);
+      border-color: var(--gold);
+      box-shadow: 0 8px 20px rgba(28, 57, 63, 0.1);
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      color: var(--sage);
+      font-size: 14px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body data-access-type="section" data-access-key="geometry">
+
+  <header>
+    <a class="top-link" href="../index.html">← Вернуться на главную</a>
+    <h1>Геометрия</h1>
+    <p>Изучай фигуры, разбирай чертежи и готовься к ОГЭ в удобном формате.</p>
+  </header>
+
+  <main>
+    <!-- Заголовок перед блоками -->
+    <h2 class="page-title">Выбери раздел</h2>
+
+    <!-- ЧЕТЫРЁХУГОЛЬНИКИ -->
+    <div class="section-group">
+      <h3 class="section-title">Четырёхугольники</h3>
+      <div class="topics">
+        <a class="topic" href="parallelogram.html">Параллелограммы</a>
+        <a class="topic" href="trapezoid.html">Трапеции</a>
+        <a class="topic" href="rectangle.html">Прямоугольники</a>
+        <a class="topic" href="rhombus.html">Ромбы</a>
+        <a class="topic" href="square.html">Квадраты</a>
+      </div>
+    </div>
+
+    <!-- ТРЕУГОЛЬНИКИ -->
+    <div class="section-group">
+      <h3 class="section-title">Треугольники</h3>
+      <div class="topics">
+        <a class="topic" href="triangles-right.html">Прямоугольные</a>
+        <a class="topic" href="triangles-isosceles.html">Равнобедренные и равносторонние</a>
+        <a class="topic" href="triangles-similar.html">Подобие треугольников</a>
+        <a class="topic" href="triangles-general.html">Произвольные</a>
+      </div>
+    </div>
+
+    <!-- ОКРУЖНОСТЬ -->
+    <div class="section-group">
+      <h3 class="section-title">Окружность</h3>
+      <div class="topics">
+        <a class="topic" href="circle.html">Окружность</a>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    МАТ+ · Подготовка к ОГЭ по математике
+  </footer>
+
+
+  <script src="supabase-config.js"></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <script src="auth.js" defer></script>
+
+  <script src="listing-access.js" defer></script>
+</body>
+</html>

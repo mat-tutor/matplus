@@ -1,0 +1,995 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Параллелограмм — Теория</title>
+
+  <style>
+    :root {
+      --paper: #F7E5C1;
+      --gold: #B8A85D;
+      --dark: #1C393F;
+      --cream: #FFF9ED;
+      --sage: #78918A;
+      --border: #E1D3B2;
+      --blue: #2563eb;
+      --red: #e11d48;
+      --green: #059669;
+      --purple: #7c3aed;
+      --orange: #ea580c;
+      --pink: #db2777;
+      --font: "Segoe UI", Roboto, Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--cream);
+      color: var(--dark);
+      font-family: var(--font);
+      line-height: 1.7;
+    }
+
+    a { color: inherit; }
+
+    .topbar {
+      background: var(--dark);
+      color: var(--cream);
+      padding: 14px 5%;
+    }
+
+    .topbar-inner {
+      max-width: 1050px;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand { font-weight: 800; font-size: 17px; }
+
+    .top-link {
+      text-decoration: none;
+      color: var(--cream);
+      border: 1px solid rgba(255,255,255,.35);
+      border-radius: 10px;
+      padding: 7px 13px;
+      font-size: 14px;
+    }
+
+    .top-link:hover { background: rgba(255,255,255,.12); }
+
+    .container {
+      width: min(1000px, 92%);
+      margin: 32px auto 70px;
+    }
+
+    .breadcrumbs {
+      color: var(--sage);
+      font-size: 14px;
+      margin-bottom: 14px;
+    }
+
+    .breadcrumbs a { text-decoration: none; }
+    .breadcrumbs a:hover { text-decoration: underline; }
+
+    h1 {
+      font-size: clamp(30px, 5vw, 42px);
+      line-height: 1.2;
+      margin: 0 0 12px;
+    }
+
+    h2 {
+      font-size: clamp(21px, 3vw, 26px);
+      line-height: 1.3;
+      margin: 0 0 18px;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    h2::before {
+      content: "";
+      flex: 0 0 5px;
+      height: 27px;
+      border-radius: 5px;
+      background: var(--gold);
+    }
+
+    h3 { font-size: 17px; margin: 5px 0 12px; }
+    p { margin: 10px 0; }
+
+    .subtitle {
+      color: #536a68;
+      font-size: 17px;
+      margin: 0 0 25px;
+    }
+
+    .card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: clamp(18px, 4vw, 30px);
+      margin-bottom: 22px;
+      box-shadow: 0 4px 16px rgba(28,57,63,.045);
+      min-width: 0;
+    }
+
+    .definition {
+      background: var(--cream);
+      border-left: 4px solid var(--gold);
+      padding: 15px 18px;
+      border-radius: 0 12px 12px 0;
+      font-size: 16px;
+    }
+
+    .blue { color: var(--blue); font-weight: 700; }
+    .red { color: var(--red); font-weight: 700; }
+    .green { color: var(--green); font-weight: 700; }
+    .purple { color: var(--purple); font-weight: 700; }
+    .orange { color: var(--orange); font-weight: 700; }
+    .pink { color: var(--pink); font-weight: 700; }
+
+    .diagram {
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 14px;
+      min-width: 0;
+      text-align: center;
+    }
+
+    .diagram svg {
+      display: block;
+      width: 100%;
+      max-width: 430px;
+      height: auto;
+      margin: auto;
+      overflow: visible;
+    }
+
+    .caption {
+      margin-top: 8px;
+      font-size: 14px;
+      color: #536a68;
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      margin-top: 18px;
+      padding: 14px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+    }
+
+    .swatch {
+      width: 23px;
+      height: 5px;
+      border-radius: 5px;
+      flex-shrink: 0;
+    }
+
+    .properties {
+      list-style: none;
+      padding: 0;
+      margin: 20px 0 0;
+      display: grid;
+      gap: 12px;
+    }
+
+    .properties li {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      padding: 13px 15px;
+      border-radius: 12px;
+      background: #fff;
+      border: 1px solid #eee5d2;
+    }
+
+    .number {
+      display: flex;
+      flex: 0 0 29px;
+      width: 29px;
+      height: 29px;
+      align-items: center;
+      justify-content: center;
+      border-radius: 9px;
+      background: var(--paper);
+      font-weight: 800;
+    }
+
+    .diagram-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 18px;
+    }
+
+    .formula {
+      display: inline-block;
+      margin: 12px 0 4px;
+      padding: 10px 14px;
+      border: 2px solid var(--green);
+      background: #f0fdf4;
+      border-radius: 11px;
+      font-size: clamp(17px, 3vw, 22px);
+      font-weight: 800;
+      color: var(--dark);
+      max-width: 100%;
+      overflow-wrap: anywhere;
+    }
+
+    .blue-formula {
+      border-color: var(--blue);
+      background: #eff6ff;
+    }
+
+    .purple-formula {
+      border-color: var(--purple);
+      background: #f5f3ff;
+    }
+
+    .note {
+      background: #f5f3ff;
+      border-left: 4px solid var(--purple);
+      padding: 13px 16px;
+      border-radius: 0 11px 11px 0;
+      margin-top: 16px;
+    }
+
+    .theorem {
+      background: #fffdf7;
+      border: 1px dashed var(--gold);
+      border-radius: 14px;
+      padding: 18px;
+      text-align: center;
+      margin-top: 16px;
+    }
+
+    .task {
+      padding: 0 0 25px;
+      margin: 0 0 25px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .task:last-child {
+      padding-bottom: 0;
+      margin-bottom: 0;
+      border-bottom: none;
+    }
+
+    .task-title { font-weight: 800; color: var(--orange); }
+
+    .solution {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr);
+      align-items: center;
+      gap: 18px;
+      margin-top: 12px;
+    }
+
+    .solution-steps {
+      background: var(--cream);
+      border-radius: 12px;
+      padding: 16px;
+      min-width: 0;
+    }
+
+    .solution-steps p { margin: 5px 0; }
+
+    .answer {
+      display: inline-block;
+      background: #dcfce7;
+      color: #166534;
+      border: 1px solid #86d7a2;
+      border-radius: 9px;
+      padding: 5px 12px;
+      font-weight: 800;
+      margin-top: 10px;
+    }
+
+    .practice-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+      background: var(--dark);
+      color: var(--cream);
+      border-radius: 16px;
+      padding: 22px;
+      margin-top: 26px;
+    }
+
+    .practice-banner p {
+      margin: 5px 0 0;
+      color: #e0e8e4;
+      font-size: 14px;
+    }
+
+    .practice-button {
+      display: inline-block;
+      text-decoration: none;
+      background: var(--paper);
+      color: var(--dark);
+      border-radius: 11px;
+      padding: 11px 17px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .practice-button:hover { background: #f2dba8; }
+
+    .footer {
+      text-align: center;
+      color: var(--sage);
+      font-size: 13px;
+      margin-top: 28px;
+    }
+
+    @media (max-width: 680px) {
+      .container { margin-top: 22px; }
+      .diagram-grid,
+      .solution { grid-template-columns: 1fr; }
+      .solution .diagram { order: -1; }
+      .topbar-inner { align-items: flex-start; }
+    }
+  </style>
+</head>
+
+<body data-access-type="topic" data-access-key="parallelogram">
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">Математика · ОГЭ</div>
+    <a class="top-link" href="geometry.html">← К геометрии</a>
+  </div>
+</header>
+
+<main class="container">
+  <div class="breadcrumbs">
+    <a href="../index.html">Главная</a> /
+    <a href="geometry.html">Геометрия</a> /
+    Параллелограмм
+  </div>
+
+  <h1>Параллелограмм</h1>
+  <p class="subtitle">Теория, свойства, формулы и разобранные задачи</p>
+
+  <!-- ОПРЕДЕЛЕНИЕ -->
+  <section class="card">
+    <h2>Определение</h2>
+
+    <div class="definition">
+      <span class="blue">Параллелограмм</span> — четырёхугольник,
+      у которого противоположные стороны попарно параллельны.
+      Его противоположные стороны также равны.
+    </div>
+
+    <div class="diagram" style="margin-top:18px;">
+      <svg viewBox="0 0 360 190" role="img"
+           aria-label="Параллелограмм ABCD">
+        <polygon points="55,145 285,145 325,55 95,55"
+          fill="#FFF9ED" stroke="#1C393F" stroke-width="2.5"/>
+
+        <!-- Равные основания -->
+        <line x1="165" y1="139" x2="165" y2="151"
+          stroke="#2563eb" stroke-width="3"/>
+        <line x1="215" y1="49" x2="215" y2="61"
+          stroke="#2563eb" stroke-width="3"/>
+
+        <!-- Равные боковые стороны -->
+        <line x1="67" y1="91" x2="79" y2="97"
+          stroke="#059669" stroke-width="3"/>
+        <line x1="70" y1="84" x2="82" y2="90"
+          stroke="#059669" stroke-width="3"/>
+        <line x1="298" y1="91" x2="310" y2="97"
+          stroke="#059669" stroke-width="3"/>
+        <line x1="301" y1="84" x2="313" y2="90"
+          stroke="#059669" stroke-width="3"/>
+
+        <g fill="#1C393F" font-size="17" font-weight="700">
+          <text x="38" y="166">A</text>
+          <text x="287" y="166">B</text>
+          <text x="329" y="51">C</text>
+          <text x="78" y="51">D</text>
+        </g>
+      </svg>
+      <div class="caption">
+        Противоположные стороны параллельны и равны.
+      </div>
+    </div>
+
+    <div class="legend">
+      <div class="legend-item">
+        <span class="swatch" style="background:#2563eb"></span>
+        AB = CD
+      </div>
+      <div class="legend-item">
+        <span class="swatch" style="background:#059669"></span>
+        AD = BC
+      </div>
+    </div>
+  </section>
+
+  <!-- СВОЙСТВА -->
+  <section class="card">
+    <h2>Свойства параллелограмма</h2>
+
+    <ul class="properties">
+      <li>
+        <span class="number">1</span>
+        <div>
+          <strong>Противоположные стороны равны.</strong><br>
+          <span class="blue">AB = CD</span>,
+          <span class="green">BC = AD</span>.
+        </div>
+      </li>
+
+      <li>
+        <span class="number">2</span>
+        <div>
+          <strong>Противоположные углы равны.</strong><br>
+          <span class="purple">∠A = ∠C</span>,
+          <span class="orange">∠B = ∠D</span>.
+        </div>
+      </li>
+
+      <li>
+        <span class="number">3</span>
+        <div>
+          <strong>Сумма соседних углов равна 180°.</strong><br>
+          ∠A + ∠B = 180°; ∠B + ∠C = 180°;
+          ∠C + ∠D = 180°; ∠D + ∠A = 180°.
+        </div>
+      </li>
+
+      <li>
+        <span class="number">4</span>
+        <div>
+          <strong>Диагонали делятся точкой пересечения пополам.</strong><br>
+          Если AC и BD пересекаются в O, то
+          <span class="red">AO = OC</span> и
+          <span class="red">BO = OD</span>.
+        </div>
+      </li>
+
+      <li>
+        <span class="number">5</span>
+        <div>
+          <strong>Диагональ делит параллелограмм на два равных треугольника.</strong><br>
+          Диагональ AC делит ABCD на △ABC и △CDA.
+        </div>
+      </li>
+
+      <li>
+        <span class="number">6</span>
+        <div>
+          <strong>Накрест лежащие углы при диагонали равны.</strong><br>
+          ∠BAC = ∠ACD и ∠BCA = ∠CAD.
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <!-- ДИАГОНАЛИ -->
+  <section class="card">
+    <h2>Диагонали</h2>
+
+    <div class="diagram-grid">
+      <div class="diagram">
+        <h3>Точка пересечения O</h3>
+        <svg viewBox="0 0 340 190" role="img"
+             aria-label="Диагонали AC и BD пересекаются в точке O">
+          <polygon points="55,145 285,145 325,55 95,55"
+            fill="#fff" stroke="#1C393F" stroke-width="2.5"/>
+          <line x1="55" y1="145" x2="325" y2="55"
+            stroke="#e11d48" stroke-width="2.5"/>
+          <line x1="95" y1="55" x2="285" y2="145"
+            stroke="#2563eb" stroke-width="2.5"/>
+          <circle cx="190" cy="100" r="4" fill="#1C393F"/>
+
+          <g fill="#1C393F" font-size="16" font-weight="700">
+            <text x="38" y="164">A</text>
+            <text x="287" y="164">B</text>
+            <text x="329" y="51">C</text>
+            <text x="78" y="51">D</text>
+            <text x="198" y="96">O</text>
+          </g>
+        </svg>
+        <div class="caption">AO = OC; BO = OD.</div>
+      </div>
+
+      <div class="diagram">
+        <h3>Диагональ AC</h3>
+        <svg viewBox="0 0 340 190" role="img"
+             aria-label="Диагональ AC делит параллелограмм на два треугольника">
+          <polygon points="55,145 285,145 325,55 95,55"
+            fill="#f3e8ff" stroke="#1C393F" stroke-width="2.5"/>
+          <polygon points="55,145 285,145 325,55"
+            fill="#c4b5fd" fill-opacity=".55"/>
+          <polygon points="55,145 325,55 95,55"
+            fill="#f9a8d4" fill-opacity=".4"/>
+          <line x1="55" y1="145" x2="325" y2="55"
+            stroke="#7c3aed" stroke-width="3"/>
+
+          <g fill="#1C393F" font-size="16" font-weight="700">
+            <text x="38" y="164">A</text>
+            <text x="287" y="164">B</text>
+            <text x="329" y="51">C</text>
+            <text x="78" y="51">D</text>
+          </g>
+          <text x="220" y="122" font-size="14"
+                font-weight="700" fill="#5b21b6">△ABC</text>
+          <text x="115" y="76" font-size="14"
+                font-weight="700" fill="#9d174d">△CDA</text>
+        </svg>
+        <div class="caption">
+          Диагональ делит фигуру на два равных треугольника.
+        </div>
+      </div>
+
+      <div class="diagram">
+        <h3>Накрест лежащие углы</h3>
+        <svg viewBox="0 0 340 190" role="img"
+             aria-label="Диагональ AC пересекает параллельные стороны AD и BC">
+          <polygon points="55,145 285,145 325,55 95,55"
+            fill="#fff" stroke="#1C393F" stroke-width="2.5"/>
+          <line x1="55" y1="145" x2="325" y2="55"
+            stroke="#1C393F" stroke-width="2.5"/>
+
+          <!-- Угол BAC при A -->
+          <path d="M82 145 A27 27 0 0 0 80 136"
+            fill="none" stroke="#059669" stroke-width="3"/>
+
+          <!-- Равный угол ACD при C -->
+          <path d="M298 55 A27 27 0 0 0 300 64"
+            fill="none" stroke="#059669" stroke-width="3"/>
+
+          <g fill="#1C393F" font-size="16" font-weight="700">
+            <text x="38" y="164">A</text>
+            <text x="287" y="164">B</text>
+            <text x="329" y="51">C</text>
+            <text x="78" y="51">D</text>
+          </g>
+        </svg>
+        <div class="caption">∠BAC = ∠ACD; ∠BCA = ∠CAD.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ВЫСОТА И ПЛОЩАДЬ -->
+  <section class="card">
+    <h2>Высота и площадь параллелограмма</h2>
+
+    <div class="definition">
+      <span class="blue">Высота</span> — перпендикуляр,
+      проведённый из вершины к прямой, содержащей противоположную
+      сторону. Высота образует угол 90° с основанием.
+    </div>
+
+    <div class="diagram-grid">
+
+      <!-- ВЫСОТА: D-H, H лежит на AB -->
+      <div class="diagram">
+        <h3>Высота к основанию AB</h3>
+
+        <svg viewBox="0 0 320 195" role="img"
+             aria-label="Высота DH перпендикулярна основанию AB в точке H">
+          <!-- A=(45,145), B=(265,145), C=(305,55), D=(85,55) -->
+          <polygon points="45,145 265,145 305,55 85,55"
+            fill="#fff" stroke="#1C393F" stroke-width="2.5"
+            stroke-linejoin="round"/>
+
+          <!-- Высота строго вертикальна: D(85,55) -> H(85,145) -->
+          <line x1="85" y1="55" x2="85" y2="145"
+            stroke="#7c3aed" stroke-width="3"/>
+
+          <!-- Прямой угол именно в H -->
+          <path d="M85 129 L101 129 L101 145"
+            fill="none" stroke="#7c3aed" stroke-width="2.5"/>
+
+          <g fill="#1C393F" font-size="15" font-weight="700">
+            <text x="28" y="163">A</text>
+            <text x="267" y="163">B</text>
+            <text x="309" y="51">C</text>
+            <text x="68" y="49">D</text>
+            <text x="72" y="163">H</text>
+          </g>
+
+          <text x="94" y="99" fill="#7c3aed"
+                font-size="16" font-weight="700">hₐ</text>
+          <text x="161" y="174" fill="#2563eb"
+                font-size="16" font-weight="700">a</text>
+        </svg>
+
+        <div class="formula">S = a · hₐ</div>
+        <div class="caption">
+          DH ⟂ AB. Точка H лежит на основании AB.
+        </div>
+      </div>
+
+      <!-- ПЛОЩАДЬ ЧЕРЕЗ СТОРОНЫ И УГОЛ -->
+      <div class="diagram">
+        <h3>Через стороны и синус угла</h3>
+
+        <svg viewBox="0 0 320 195" role="img"
+             aria-label="Угол между сторонами AB и AD">
+          <polygon points="45,145 265,145 305,55 85,55"
+            fill="#fff" stroke="#1C393F" stroke-width="2.5"
+            stroke-linejoin="round"/>
+
+          <!-- Внутренний угол BAD: между AB и AD -->
+          <path d="M75 145 A30 30 0 0 0 57 118"
+            fill="none" stroke="#db2777" stroke-width="3"/>
+
+          <g fill="#1C393F" font-size="15" font-weight="700">
+            <text x="28" y="163">A</text>
+            <text x="267" y="163">B</text>
+            <text x="309" y="51">C</text>
+            <text x="68" y="49">D</text>
+          </g>
+
+          <text x="160" y="174" fill="#2563eb"
+                font-size="16" font-weight="700">a</text>
+          <text x="48" y="91" fill="#2563eb"
+                font-size="16" font-weight="700">b</text>
+          <text x="76" y="119" fill="#db2777"
+                font-size="16" font-weight="700">α</text>
+        </svg>
+
+        <div class="formula">S = a · b · sin α</div>
+        <div class="caption">
+          α — внутренний угол между сторонами a и b.
+        </div>
+      </div>
+
+      <!-- ПЛОЩАДЬ ЧЕРЕЗ ДИАГОНАЛИ -->
+      <div class="diagram">
+        <h3>Через диагонали и синус</h3>
+
+        <svg viewBox="0 0 320 195" role="img"
+             aria-label="Диагонали AC и BD и угол φ между ними">
+          <polygon points="45,145 265,145 305,55 85,55"
+            fill="#fff" stroke="#1C393F" stroke-width="2.5"
+            stroke-linejoin="round"/>
+
+          <!-- AC -->
+          <line x1="45" y1="145" x2="305" y2="55"
+            stroke="#e11d48" stroke-width="2.5"/>
+
+          <!-- DB -->
+          <line x1="85" y1="55" x2="265" y2="145"
+            stroke="#2563eb" stroke-width="2.5"/>
+
+          <!-- Точка пересечения диагоналей -->
+          <circle cx="175" cy="100" r="3.5" fill="#1C393F"/>
+
+          <!-- Угол между лучами OD и OA -->
+          <path d="M154 90 A23 23 0 0 0 154 107"
+            fill="none" stroke="#ea580c" stroke-width="2.5"/>
+
+          <g fill="#1C393F" font-size="14" font-weight="700">
+            <text x="28" y="163">A</text>
+            <text x="267" y="163">B</text>
+            <text x="309" y="51">C</text>
+            <text x="68" y="49">D</text>
+          </g>
+
+          <text x="93" y="111" fill="#e11d48"
+                font-size="14" font-weight="700">d₁</text>
+          <text x="218" y="111" fill="#2563eb"
+                font-size="14" font-weight="700">d₂</text>
+          <text x="143" y="124" fill="#ea580c"
+                font-size="14" font-weight="700">φ</text>
+        </svg>
+
+        <div class="formula">S = d₁ · d₂ · sin φ / 2</div>
+        <div class="caption">φ — угол между диагоналями.</div>
+      </div>
+    </div>
+
+    <div class="note">
+      Высота должна быть перпендикулярна основанию или его продолжению.
+      На первом рисунке высота DH перпендикулярна AB, а точка H
+      обозначает основание перпендикуляра.
+    </div>
+  </section>
+
+  <!-- ТЕОРЕМА -->
+  <section class="card">
+    <h2>Сумма квадратов диагоналей</h2>
+    <p>
+      Сумма квадратов диагоналей равна сумме квадратов всех
+      четырёх сторон.
+    </p>
+
+    <div class="theorem">
+      <p><strong>Общая формула</strong></p>
+      <div class="formula blue-formula">
+        AC² + BD² = AB² + BC² + CD² + AD²
+      </div>
+
+      <p><strong>Для параллелограмма</strong></p>
+      <div class="formula purple-formula">
+        AC² + BD² = 2 · (AB² + BC²)
+      </div>
+    </div>
+
+    <p class="caption">
+      Теорема приведена для общего развития. В самостоятельной работе
+      заданий на неё нет.
+    </p>
+  </section>
+
+  <!-- РЕШЁННЫЕ ЗАДАЧИ -->
+  <section class="card">
+    <h2>Примеры решения задач</h2>
+
+    <!-- ЗАДАЧА 1 -->
+    <div class="task">
+      <p class="task-title">Задача 1.</p>
+      <p>
+        Диагонали AC и BD параллелограмма ABCD пересекаются в точке O.
+        AC = 22, BD = 24, AB = 3. Найдите DO.
+      </p>
+
+      <div class="solution">
+        <div class="solution-steps">
+          <p>Диагонали делятся точкой пересечения пополам:</p>
+          <p>BO = OD, AO = OC.</p>
+          <p>OD = BD ÷ 2 = 24 ÷ 2 = 12.</p>
+          <div class="answer">Ответ: 12</div>
+        </div>
+
+        <div class="diagram">
+          <svg viewBox="0 0 320 190" role="img"
+               aria-label="Диагонали параллелограмма пересекаются в точке O">
+            <polygon points="45,145 265,145 305,55 85,55"
+              fill="#fff" stroke="#1C393F" stroke-width="2"/>
+
+            <line x1="45" y1="145" x2="305" y2="55"
+              stroke="#e11d48" stroke-width="2"/>
+            <line x1="85" y1="55" x2="265" y2="145"
+              stroke="#2563eb" stroke-width="2"/>
+
+            <circle cx="175" cy="100" r="3.5" fill="#1C393F"/>
+
+            <g fill="#1C393F" font-size="15" font-weight="700">
+              <text x="28" y="163">A</text>
+              <text x="267" y="163">B</text>
+              <text x="309" y="51">C</text>
+              <text x="68" y="49">D</text>
+              <text x="183" y="96">O</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- ЗАДАЧА 2 -->
+    <div class="task">
+      <p class="task-title">Задача 2.</p>
+      <p>
+        Один из углов параллелограмма равен 41°.
+        Найдите больший угол.
+      </p>
+
+      <div class="solution">
+        <div class="solution-steps">
+          <p>Сумма соседних углов равна 180°.</p>
+          <p>180° − 41° = 139°.</p>
+          <div class="answer">Ответ: 139°</div>
+        </div>
+
+        <div class="diagram">
+          <svg viewBox="0 0 320 190" role="img"
+               aria-label="Соседние углы параллелограмма">
+            <polygon points="45,145 265,145 305,55 85,55"
+              fill="#fff" stroke="#1C393F" stroke-width="2"/>
+
+            <!-- Острый угол A -->
+            <path d="M75 145 A30 30 0 0 0 57 118"
+              fill="none" stroke="#2563eb" stroke-width="2.5"/>
+
+            <!-- Тупой угол B -->
+            <path d="M235 145 A30 30 0 0 1 278 118"
+              fill="none" stroke="#ea580c" stroke-width="2.5"/>
+
+            <text x="76" y="119" fill="#2563eb"
+                  font-size="14" font-weight="700">41°</text>
+            <text x="225" y="119" fill="#ea580c"
+                  font-size="14" font-weight="700">139°</text>
+
+            <g fill="#1C393F" font-size="15" font-weight="700">
+              <text x="28" y="163">A</text>
+              <text x="267" y="163">B</text>
+              <text x="309" y="51">C</text>
+              <text x="68" y="49">D</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- ЗАДАЧА 3 -->
+    <div class="task">
+      <p class="task-title">Задача 3.</p>
+      <p>
+        Площадь параллелограмма равна 40, а две его стороны равны
+        5 и 10. Найдите высоты. В ответе укажите большую высоту.
+      </p>
+
+      <div class="solution">
+        <div class="solution-steps">
+          <p>S = 40.</p>
+          <p>40 = 10 · h₁, поэтому h₁ = 4.</p>
+          <p>40 = 5 · h₂, поэтому h₂ = 8.</p>
+          <div class="answer">Ответ: 8</div>
+        </div>
+
+        <div class="diagram">
+          <svg viewBox="0 0 320 195" role="img"
+               aria-label="Высота DH перпендикулярна основанию AB">
+            <polygon points="45,145 265,145 305,55 85,55"
+              fill="#fff" stroke="#1C393F" stroke-width="2"/>
+
+            <!-- Вертикальная высота от D до AB -->
+            <line x1="85" y1="55" x2="85" y2="145"
+              stroke="#7c3aed" stroke-width="2.5"/>
+
+            <!-- Прямой угол у основания высоты -->
+            <path d="M85 130 L100 130 L100 145"
+              fill="none" stroke="#7c3aed" stroke-width="2"/>
+
+            <g fill="#1C393F" font-size="15" font-weight="700">
+              <text x="28" y="163">A</text>
+              <text x="267" y="163">B</text>
+              <text x="309" y="51">C</text>
+              <text x="68" y="49">D</text>
+              <text x="72" y="163">H</text>
+            </g>
+
+            <text x="94" y="99" fill="#7c3aed"
+                  font-size="15" font-weight="700">h</text>
+            <text x="155" y="174" fill="#2563eb"
+                  font-size="15" font-weight="700">10</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- ЗАДАЧА 4 -->
+    <div class="task">
+      <p class="task-title">Задача 4.</p>
+      <p>
+        В параллелограмме ABCD проведена диагональ AC.
+        Угол DAC равен 47°, а угол CAB равен 11°.
+        Найдите больший угол параллелограмма.
+      </p>
+
+      <div class="solution">
+        <div class="solution-steps">
+          <p>∠A = 47° + 11° = 58°.</p>
+          <p>180° − 58° = 122°.</p>
+          <div class="answer">Ответ: 122°</div>
+        </div>
+
+        <div class="diagram">
+          <svg viewBox="0 0 320 190" role="img"
+               aria-label="Диагональ AC делит угол A на углы DAC и CAB">
+            <polygon points="45,145 265,145 305,55 85,55"
+              fill="#fff" stroke="#1C393F" stroke-width="2"/>
+
+            <line x1="45" y1="145" x2="305" y2="55"
+              stroke="#1C393F" stroke-width="2.5"/>
+
+            <!-- Угол CAB между AB и AC -->
+            <path d="M75 145 A30 30 0 0 0 73 135"
+              fill="none" stroke="#ea580c" stroke-width="2.5"/>
+
+            <!-- Угол DAC между AD и AC -->
+            <path d="M66 99 A45 45 0 0 0 59 109"
+              fill="none" stroke="#059669" stroke-width="2.5"/>
+
+            <text x="78" y="127" fill="#ea580c"
+                  font-size="12" font-weight="700">11°</text>
+            <text x="48" y="94" fill="#059669"
+                  font-size="12" font-weight="700">47°</text>
+
+            <g fill="#1C393F" font-size="15" font-weight="700">
+              <text x="28" y="163">A</text>
+              <text x="267" y="163">B</text>
+              <text x="309" y="51">C</text>
+              <text x="68" y="49">D</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- ЗАДАЧА 5 -->
+    <div class="task">
+      <p class="task-title">Задача 5.</p>
+      <p>
+        Найдите площадь параллелограмма, изображённого на рисунке.
+      </p>
+
+      <div class="solution">
+        <div class="solution-steps">
+          <p>Основание = 3 + 7 = 10.</p>
+          <p>Высота = 4.</p>
+          <p>S = 10 · 4 = 40.</p>
+          <div class="answer">Ответ: 40</div>
+        </div>
+
+        <div class="diagram">
+          <svg viewBox="0 0 320 195" role="img"
+               aria-label="Основание разделено на 3 и 7, высота равна 4">
+            <polygon points="35,145 275,145 315,55 75,55"
+              fill="#fff" stroke="#1C393F" stroke-width="2"/>
+
+            <!-- Высота внутри фигуры: перпендикуляр к AB -->
+            <line x1="95" y1="55" x2="95" y2="145"
+              stroke="#7c3aed" stroke-width="2.5"
+              stroke-dasharray="5 4"/>
+
+            <path d="M95 130 L110 130 L110 145"
+              fill="none" stroke="#7c3aed" stroke-width="2"/>
+
+            <text x="60" y="174" fill="#e11d48"
+                  font-size="16" font-weight="700">3</text>
+            <text x="183" y="174" fill="#e11d48"
+                  font-size="16" font-weight="700">7</text>
+            <text x="103" y="98" fill="#7c3aed"
+                  font-size="16" font-weight="700">4</text>
+
+            <g fill="#1C393F" font-size="14" font-weight="700">
+              <text x="19" y="163">A</text>
+              <text x="277" y="163">B</text>
+              <text x="317" y="51">C</text>
+              <text x="58" y="49">D</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ПЕРЕХОД К ПРАКТИКЕ -->
+  <section class="practice-banner">
+    <div>
+      <strong>Пора проверить себя?</strong>
+      <p>Перейди к самостоятельной работе по параллелограмму.</p>
+    </div>
+    <a class="practice-button" href="parallelogram-practice.html">
+      К практике →
+    </a>
+  </section>
+
+  <div class="footer">Математика · Подготовка к ОГЭ</div>
+</main>
+
+  <script src="supabase-config.js"></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <script src="auth.js" defer></script>
+</body>
+</html>

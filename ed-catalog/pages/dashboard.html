@@ -1,0 +1,553 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Личный кабинет | Мат+</title>
+
+  <script src="supabase-config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <style>
+    :root {
+      --paper: #F7E5C1;
+      --gold: #B8A85D;
+      --dark: #1C393F;
+      --cream: #FFF9ED;
+      --sage: #78918A;
+      --border: #E1D3B2;
+      --green: #B8A85D;
+      --font: "Segoe UI", Roboto, Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--paper);
+      color: var(--dark);
+      font-family: var(--font);
+    }
+
+    button, select {
+      font: inherit;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .topbar {
+      background: var(--dark);
+      color: var(--cream);
+      padding: 15px 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: .3px;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .topbar-btn {
+      border: 1px solid rgba(255,255,255,.35);
+      background: transparent;
+      color: var(--cream);
+      padding: 9px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: .2s;
+    }
+
+    .topbar-btn:hover {
+      background: rgba(255,255,255,.12);
+    }
+
+    .container {
+      width: min(1120px, 92%);
+      margin: 30px auto 50px;
+    }
+
+    .welcome-card {
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 27px;
+      margin-bottom: 22px;
+      box-shadow: 0 5px 18px rgba(28,57,63,.05);
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(25px, 4vw, 34px);
+    }
+
+    .greeting-name {
+      color: var(--gold);
+    }
+
+    .subtitle {
+      margin: 0;
+      color: #64746E;
+      line-height: 1.5;
+    }
+
+    h2 {
+      margin: 30px 0 15px;
+      font-size: 23px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 13px;
+      margin: 20px 0;
+    }
+
+    .stat-box {
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      min-height: 105px;
+    }
+
+    .stat-num {
+      font-size: 30px;
+      font-weight: 800;
+      color: var(--dark);
+      margin-bottom: 5px;
+    }
+
+    .stat-label {
+      color: #64746E;
+      font-size: 14px;
+      line-height: 1.35;
+    }
+
+    .charts-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin: 20px 0 28px;
+    }
+
+    .chart-card {
+      min-width: 0;
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+    }
+
+    .chart-card h3 {
+      margin: 0 0 15px;
+      font-size: 17px;
+    }
+
+    .chart-wrap {
+      position: relative;
+      height: 245px;
+    }
+
+    .section-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 13px;
+      margin: 18px 0 28px;
+    }
+
+    .section-stat {
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 16px;
+    }
+
+    .section-stat strong {
+      display: block;
+      font-size: 19px;
+      margin-bottom: 6px;
+    }
+
+    .section-stat span {
+      color: #64746E;
+      font-size: 14px;
+    }
+
+    .topics-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 13px;
+    }
+
+    .topic-card {
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 17px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      min-width: 0;
+      transition: .2s;
+    }
+
+    .topic-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(28,57,63,.07);
+    }
+
+    .topic-card.locked {
+      opacity: .7;
+    }
+
+    .topic-info {
+      min-width: 0;
+    }
+
+    .topic-info strong {
+      display: block;
+      overflow-wrap: anywhere;
+      margin-bottom: 5px;
+    }
+
+    .topic-info small {
+      color: #64746E;
+    }
+
+    .topic-actions {
+      display: flex;
+      gap: 7px;
+      flex-shrink: 0;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .topic-btn {
+      display: inline-block;
+      padding: 8px 11px;
+      border-radius: 9px;
+      background: var(--dark);
+      color: var(--cream);
+      font-size: 13px;
+      border: 0;
+      cursor: pointer;
+    }
+
+    .topic-btn.secondary {
+      background: var(--sage);
+    }
+
+    .topic-btn:disabled {
+      cursor: not-allowed;
+      opacity: .5;
+    }
+
+    .admin-panel {
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      margin-top: 35px;
+    }
+
+    .admin-panel h2 {
+      margin-top: 0;
+    }
+
+    .admin-description {
+      color: #64746E;
+      line-height: 1.5;
+      margin-top: -5px;
+    }
+
+    .admin-select {
+      width: 100%;
+      max-width: 420px;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: white;
+      color: var(--dark);
+      margin: 8px 0 15px;
+    }
+
+    .admin-message {
+      min-height: 22px;
+      margin: 8px 0 14px;
+      color: var(--sage);
+      font-size: 14px;
+    }
+
+    .admin-groups {
+      display: grid;
+      gap: 13px;
+    }
+
+    .admin-group {
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 15px;
+      background: #fffdf7;
+    }
+
+    .admin-group h3 {
+      margin: 0 0 12px;
+      font-size: 17px;
+    }
+
+    .admin-topic-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px;
+    }
+
+    .admin-toggle {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 9px;
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .admin-toggle input {
+      accent-color: var(--sage);
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+    }
+
+    .admin-parent {
+      font-weight: 700;
+      background: #F4EBD5;
+    }
+
+    .dashboard-status {
+      padding: 14px 16px;
+      margin: 15px 0;
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      color: var(--dark);
+    }
+
+    .dashboard-status.error {
+      border-color: #b96c5c;
+      color: #8d3e32;
+    }
+
+    .footer {
+      text-align: center;
+      color: #64746E;
+      padding: 20px;
+      font-size: 13px;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    @media (max-width: 700px) {
+      .stats-grid,
+      .section-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .charts-grid,
+      .topics-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .admin-topic-list {
+        grid-template-columns: 1fr;
+      }
+
+      .welcome-card {
+        padding: 21px;
+      }
+
+      .container {
+        margin-top: 20px;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .stats-grid,
+      .section-stats {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .stat-box {
+        padding: 13px;
+      }
+
+      .stat-num {
+        font-size: 25px;
+      }
+
+      .topic-card {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .topic-actions {
+        justify-content: flex-start;
+      }
+
+      .topbar {
+        padding: 13px 4%;
+      }
+
+      .brand {
+        font-size: 18px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="brand">Мат+ · Личный кабинет</div>
+
+    <div class="topbar-actions">
+      <a class="topbar-btn" href="../index.html">На главную</a>
+      <button class="topbar-btn" id="logoutBtn" type="button">Выйти</button>
+    </div>
+  </header>
+
+  <main class="container" id="mainContent" hidden>
+    <section class="welcome-card">
+      <h1>
+        Личный прогресс
+        <span class="greeting-name" id="userGreeting"></span>
+      </h1>
+      <p class="subtitle">
+        Здесь собраны твои результаты и доступные темы Mat+.
+      </p>
+    </section>
+
+    <div class="dashboard-status" id="dashboardStatus" role="status">
+      Загружаем личный кабинет...
+    </div>
+
+    <section aria-label="Общая статистика">
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-num" id="solvedCount">0</div>
+          <div class="stat-label">Решено верно</div>
+        </div>
+
+        <div class="stat-box">
+          <div class="stat-num" id="topicsCount">0</div>
+          <div class="stat-label">Открыто тем</div>
+        </div>
+
+        <div class="stat-box">
+          <div class="stat-num" id="totalTopicsCount">33</div>
+          <div class="stat-label">Всего тем</div>
+        </div>
+
+        <div class="stat-box">
+          <div class="stat-num" id="answeredCount">0</div>
+          <div class="stat-label">Заданий с ответом</div>
+        </div>
+
+        <div class="stat-box">
+          <div class="stat-num" id="correctCount">0</div>
+          <div class="stat-label">Верных ответов</div>
+        </div>
+
+        <div class="stat-box">
+          <div class="stat-num" id="incorrectCount">0</div>
+          <div class="stat-label">Неверных ответов</div>
+        </div>
+      </div>
+    </section>
+
+    <h2>Статистика</h2>
+
+    <section class="charts-grid">
+      <div class="chart-card">
+        <h3>Проверенные задания по разделам</h3>
+        <div class="chart-wrap">
+          <canvas id="sectionProgressChart"></canvas>
+        </div>
+      </div>
+
+      <div class="chart-card">
+        <h3>Результаты заданий</h3>
+        <div class="chart-wrap">
+          <canvas id="answerResultsChart"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <h2>Разделы Mat+</h2>
+
+    <section class="section-stats">
+      <div class="section-stat">
+        <strong>Алгебра</strong>
+        <span id="algebraStats">0 из 9 тем открыто</span>
+      </div>
+
+      <div class="section-stat">
+        <strong>Геометрия</strong>
+        <span id="geometryStats">0 из 12 тем открыто</span>
+      </div>
+
+      <div class="section-stat">
+        <strong>Практические задания</strong>
+        <span id="practicalStats">0 из 6 тем открыто</span>
+      </div>
+
+      <div class="section-stat">
+        <strong>Вторая часть</strong>
+        <span id="secondPartStats">0 из 6 тем открыто</span>
+      </div>
+    </section>
+
+        <section class="admin-panel" id="adminPanel" hidden>
+      <h2>Управление доступом</h2>
+      <p class="admin-description">Выбери ученика и управляй его доступом к разделам и отдельным заданиям. Изменения сохраняются в базе данных.</p>
+
+      <label for="studentSelect"><strong>Ученик</strong></label>
+      <br>
+      <select class="admin-select" id="studentSelect">
+        <option value="">Загрузка списка...</option>
+      </select>
+
+      <div class="admin-message" id="adminMessage" role="status"></div>
+      <div class="admin-groups" id="accessControls"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    Мат+ · Подготовка к ОГЭ по математике
+  </footer>
+
+  <script src="dashboard.js"></script>
+</body>
+</html>

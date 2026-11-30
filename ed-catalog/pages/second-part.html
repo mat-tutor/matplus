@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вторая часть | Mat+</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #F7E5C1;
+            color: #1C393F;
+        }
+
+        header {
+            background: #1C393F;
+            color: white;
+            padding: 22px 7%;
+        }
+
+        .top-link {
+            display: inline-block;
+            color: #F7E5C1;
+            text-decoration: none;
+            margin-bottom: 18px;
+            font-size: 15px;
+        }
+
+        .top-link:hover {
+            text-decoration: underline;
+        }
+
+        header h1 {
+            margin: 0 0 10px;
+            font-size: clamp(26px, 5vw, 38px);
+        }
+
+        header p {
+            margin: 0;
+            color: #E8E0CC;
+            line-height: 1.5;
+        }
+
+        main {
+            width: min(1100px, 90%);
+            margin: 35px auto 70px;
+        }
+
+        .intro {
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+
+        .topics {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 18px;
+        }
+
+        .topic {
+            display: block;
+            padding: 22px;
+            background: #FFF9ED;
+            border: 1px solid #D8CBAA;
+            border-radius: 16px;
+            text-decoration: none;
+            color: #1C393F;
+            transition: 0.2s ease;
+        }
+
+        .topic:hover {
+            transform: translateY(-4px);
+            border-color: #B8A85D;
+            box-shadow: 0 7px 18px rgba(28, 57, 63, 0.10);
+        }
+
+        .number {
+            display: inline-block;
+            background: #B8A85D;
+            color: #1C393F;
+            padding: 6px 11px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+
+        .topic h2 {
+            margin: 0 0 10px;
+            font-size: 21px;
+        }
+
+        .topic p {
+            margin: 0;
+            line-height: 1.5;
+            color: #526363;
+            font-size: 15px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 22px;
+            color: #526363;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body data-access-type="section" data-access-key="second-part">
+
+    <header>
+        <a class="top-link" href="../index.html">← На главную</a>
+        <h1>Вторая часть</h1>
+        <p>Подготовка к заданиям второй части ОГЭ по математике</p>
+    </header>
+
+    <main>
+        <div class="intro">
+            <p>
+                Выберите номер задания, чтобы перейти к материалам
+                и подготовке по соответствующей теме.
+            </p>
+        </div>
+
+        <section class="topics">
+
+            <a class="topic" href="task-20.html">
+                <span class="number">Задание 20</span>
+                <h2>Задание 20</h2>
+                <p>Материалы и практика для подготовки.</p>
+            </a>
+
+            <a class="topic" href="task-21.html">
+                <span class="number">Задание 21</span>
+                <h2>Задание 21</h2>
+                <p>Материалы и практика для подготовки.</p>
+            </a>
+
+            <a class="topic" href="task-22.html">
+                <span class="number">Задание 22</span>
+                <h2>Задание 22</h2>
+                <p>Материалы и практика для подготовки.</p>
+            </a>
+
+            <a class="topic" href="task-23.html">
+                <span class="number">Задание 23</span>
+                <h2>Задание 23</h2>
+                <p>Материалы и практика для подготовки.</p>
+            </a>
+
+            <a class="topic" href="task-24.html">
+                <span class="number">Задание 24</span>
+                <h2>Задание 24</h2>
+                <p>Материалы и практика для подготовки.</p>
+            </a>
+
+            <a class="topic" href="task-25.html">
+                <span class="number">Задание 25</span>
+                <h2>Задание 25</h2>
+                <p>Материалы и практика для подготовки.</p>
+            </a>
+
+        </section>
+    </main>
+
+    <footer>
+        Mat+ — подготовка к ОГЭ по математике
+    </footer>
+
+
+<script src="supabase-config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="auth.js" defer></script>
+<script src="listing-access.js" defer></script>
+
+</body>
+</html>
