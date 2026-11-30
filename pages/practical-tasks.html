@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Практические задачи | Мат+</title>
+
+  <style>
+    :root {
+      --paper: #F7E5C1;
+      --gold: #B8A85D;
+      --dark: #1C393F;
+      --cream: #FFF9ED;
+      --sage: #78918A;
+      --border: #E1D3B2;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--dark);
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+      line-height: 1.6;
+    }
+
+    a:focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 3px;
+      border-radius: 6px;
+    }
+
+    header {
+      background: var(--dark);
+      color: var(--cream);
+      padding: 22px 7%;
+    }
+
+    .top-link {
+      display: inline-block;
+      color: var(--paper);
+      text-decoration: none;
+      margin-bottom: 18px;
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.2s;
+    }
+
+    .top-link:hover {
+      border-bottom-color: var(--paper);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(30px, 5vw, 46px);
+    }
+
+    header p {
+      max-width: 650px;
+      color: var(--paper);
+      margin-bottom: 0;
+    }
+
+    main {
+      width: min(1100px, 90%);
+      margin: 35px auto 70px;
+    }
+
+    .intro {
+      margin-bottom: 25px;
+    }
+
+    .topics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+    }
+
+    .topic {
+      display: flex;
+      flex-direction: column;
+      padding: 22px;
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      color: var(--dark);
+      text-decoration: none;
+      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 10px rgba(28,57,63,.03);
+    }
+
+    .topic:hover {
+      transform: translateY(-4px);
+      border-color: var(--gold);
+      box-shadow: 0 6px 16px rgba(28,57,63,.08);
+    }
+
+    .number {
+      display: inline-block;
+      background: var(--gold);
+      padding: 4px 11px;
+      border-radius: 8px;
+      font-weight: bold;
+      margin-bottom: 10px;
+      align-self: flex-start;
+    }
+
+    .topic h2 {
+      margin: 0 0 8px;
+      font-size: 20px;
+    }
+
+    .topic p {
+      margin: 0;
+      color: #526568;
+      font-size: 15px;
+      flex-grow: 1;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      color: var(--sage);
+      font-size: 14px;
+    }
+
+    @media (max-width: 600px) {
+      .topics {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body data-access-type="section" data-access-key="practical-tasks">
+
+  <header>
+    <a class="top-link" href="../index.html">← Вернуться на главную</a>
+    <h1>Практические задачи</h1>
+    <p>Практико-ориентированные задания ОГЭ по математике.</p>
+  </header>
+
+  <main>
+
+    <section class="intro">
+      <h2>Разделы практических задач</h2>
+      <p>Выбери тему, которую хочешь повторить.</p>
+    </section>
+
+    <section class="topics">
+
+      <a class="topic" href="roads.html">
+        <span class="number">1-5</span>
+        <h2>Дороги</h2>
+        <p>Задачи о маршрутах, расстояниях и передвижении.</p>
+      </a>
+
+      <a class="topic" href="apartments.html">
+        <span class="number">1-5</span>
+        <h2>Квартиры и садовые участки</h2>
+        <p>Планы помещений, участки и практические расчёты.</p>
+      </a>
+
+      <a class="topic" href="communication.html">
+        <span class="number">1-5</span>
+        <h2>Связь</h2>
+        <p>Тарифы, стоимость услуг и расчёты.</p>
+      </a>
+
+      <a class="topic" href="tire.html">
+        <span class="number">1-5</span>
+        <h2>Шина</h2>
+        <p>Практические задачи, связанные с автомобильными шинами.</p>
+      </a>
+
+      <a class="topic" href="stove.html">
+        <span class="number">1-5</span>
+        <h2>Печка</h2>
+        <p>Задачи с практическими бытовыми ситуациями.</p>
+        </a>
+
+      <a class="topic" href="paper.html">
+        <span class="number">1-5</span>
+        <h2>Листы бумаги</h2>
+        <p>Размеры, форматы и вычисления.</p>
+      </a>
+
+    </section>
+
+  </main>
+
+  <footer>
+    Мат+ · Подготовка к ОГЭ по математике
+  </footer>
+
+
+<script src="supabase-config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="auth.js" defer></script>
+<script src="listing-access.js" defer></script>
+
+</body>
+</html>

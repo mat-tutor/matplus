@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Задание 9. Уравнения | Мат+</title>
+
+  <!-- Фавиконка -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%231C393F'/><text x='50' y='55' font-family='Segoe UI, Arial, sans-serif' font-size='55' font-weight='bold' fill='%23F7E5C1' text-anchor='middle' dominant-baseline='central'>М+</text></svg>" />
+
+  <!-- MathJax для красивых формул -->
+  <script>
+    MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] }, svg: { fontCache: 'global' } };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+
+  <style>
+
+        /* Стили для таблички-перехода */
+    .practice-banner { 
+      display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap; 
+      background: var(--dark); color: var(--cream); border-radius: 16px; padding: 22px; margin-top: 26px; 
+    }
+    .practice-banner p { margin: 5px 0 0; color: #e0e8e4; font-size: 14px; }
+    .practice-button { 
+      display: inline-block; text-decoration: none; background: var(--paper); color: var(--dark); 
+      border-radius: 11px; padding: 11px 17px; font-weight: 800; white-space: nowrap; transition: 0.2s; 
+    }
+    .practice-button:hover { background: #f2dba8; transform: translateY(-2px); }
+    
+    :root {
+      --paper: #F7E5C1; --gold: #B8A85D; --dark: #1C393F; --cream: #FFF9ED; --sage: #78918A; --border: #E1D3B2;
+      --blue: #2563eb; --red: #e11d48; --green: #059669; --purple: #7c3aed;
+      --font: "Segoe UI", Roboto, Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--cream); color: var(--dark); font-family: var(--font); line-height: 1.7; }
+    a { color: inherit; }
+    a:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; border-radius: 6px; }
+
+    .topbar { background: var(--dark); color: var(--cream); padding: 14px 5%; }
+    .topbar-inner { max-width: 1050px; margin: auto; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    .brand { font-weight: 800; font-size: 17px; }
+    .top-link { text-decoration: none; color: var(--cream); border: 1px solid rgba(255,255,255,.35); border-radius: 10px; padding: 7px 13px; font-size: 14px; }
+    .top-link:hover { background: rgba(255,255,255,.12); }
+
+    .container { width: min(1000px, 92%); margin: 32px auto 70px; }
+    .breadcrumbs { color: var(--sage); font-size: 14px; margin-bottom: 14px; }
+    .breadcrumbs a { text-decoration: none; }
+    .breadcrumbs a:hover { text-decoration: underline; }
+
+    h1 { font-size: clamp(30px, 5vw, 42px); line-height: 1.2; margin: 0 0 12px; }
+    h2 { font-size: clamp(21px, 3vw, 26px); line-height: 1.3; margin: 0 0 18px; display: flex; align-items: center; gap: 11px; }
+    h2::before { content: ""; flex: 0 0 5px; height: 27px; border-radius: 5px; background: var(--gold); }
+    h3 { font-size: 18px; margin: 24px 0 12px; color: var(--dark); }
+    p { margin: 10px 0; }
+
+    .subtitle { color: #536a68; font-size: 17px; margin: 0 0 25px; }
+
+    /* Навигация */
+    .task-nav { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 22px; }
+    .task-nav span, .task-nav a { padding: 8px 15px; border-radius: 10px; font-size: 14px; text-decoration: none; border: 1px solid var(--border); background: #fff; color: var(--dark); transition: 0.2s; }
+    .task-nav span { background: var(--dark); color: var(--cream); border-color: var(--dark); font-weight: bold; }
+    .task-nav a:hover { border-color: var(--gold); transform: translateY(-2px); }
+
+    .card { background: #fff; border: 1px solid var(--border); border-radius: 18px; padding: clamp(18px, 4vw, 30px); margin-bottom: 22px; box-shadow: 0 4px 16px rgba(28,57,63,.045); min-width: 0; }
+
+    .definition { background: var(--cream); border-left: 4px solid var(--gold); padding: 15px 18px; border-radius: 0 12px 12px 0; font-size: 16px; margin-bottom: 16px; }
+
+    /* Блоки правил */
+    .rule-box { background: #fff; border: 1px solid #eee5d2; border-radius: 14px; padding: 16px; margin-bottom: 14px; }
+    .rule-title { font-weight: 700; color: var(--dark); margin-bottom: 8px; display: block; font-size: 18px; }
+    .highlight { color: var(--red); font-weight: bold; }
+    .step-num { font-weight: bold; color: var(--blue); margin-right: 5px; }
+
+    /* Примеры */
+    .task { padding: 0 0 30px; margin: 0 0 30px; border-bottom: 1px solid var(--border); }
+    .task:last-child { padding-bottom: 0; margin-bottom: 0; border-bottom: none; }
+    .task-title { font-weight: 800; color: var(--dark); font-size: 16px; }
+    .solution-steps { background: var(--cream); border-radius: 12px; padding: 16px; min-width: 0; margin-top: 12px; }
+    .answer { display: inline-block; background: #dcfce7; color: #166534; border: 1px solid #86d7a2; border-radius: 9px; padding: 5px 12px; font-weight: 800; margin-top: 10px; }
+
+    /* Таблица */
+    .table-wrap { overflow-x: auto; margin-top: 14px; }
+    table { width: 100%; border-collapse: collapse; text-align: left; font-size: 15px; background: #fff; }
+    th, td { border: 1px solid var(--border); padding: 10px; }
+    th { background: var(--paper); font-weight: bold; }
+    
+    /* Баннер практики */
+    .practice-banner {
+      display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap;
+      background: var(--dark); color: var(--cream); border-radius: 16px; padding: 22px; margin-top: 26px;
+    }
+    .practice-banner p { margin: 5px 0 0; color: #e0e8e4; font-size: 14px; }
+    .practice-button {
+      display: inline-block; text-decoration: none; background: var(--paper); color: var(--dark);
+      border-radius: 11px; padding: 11px 17px; font-weight: 800; white-space: nowrap; transition: 0.2s;
+    }
+    .practice-button:hover { background: #f2dba8; transform: translateY(-2px); }
+
+    mjx-container { font-size: 110% !important; }
+    .footer { text-align: center; color: var(--sage); font-size: 13px; margin-top: 28px; }
+  </style>
+</head>
+
+<body data-access-type="topic" data-access-key="algebra-task-9">
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">Мат+ · ОГЭ</div>
+    <a class="top-link" href="algebra.html">← К алгебре</a>
+  </div>
+</header>
+
+<main class="container">
+  <div class="breadcrumbs">
+    <a href="../index.html">Главная</a> /
+    <a href="algebra.html">Алгебра</a> /
+    Задание 9
+  </div>
+
+  <h1>Задание 9. Уравнения</h1>
+  <p class="subtitle">Линейные и квадратные уравнения, теорема Виета</p>
+
+  <div class="task-nav">
+    <a href="algebra-task-6.html">Задание 6</a>
+    <a href="algebra-task-7.html">Задание 7</a>
+    <a href="algebra-task-8.html">Задание 8</a>
+    <span>Задание 9</span>
+    <a href="algebra-task-11.html">Задание 11</a>
+  </div>
+
+  <!-- БЛОК 1: ЧТО ТАКОЕ УРАВНЕНИЕ -->
+  <section class="card">
+    <h2>Что такое уравнение?</h2>
+    <div class="definition">
+      <strong>Уравнение</strong> - это равенство, содержащее неизвестное число (переменную), которое нужно найти. 
+      <br><br>
+      <strong>Корень уравнения</strong> - это значение переменной, при котором уравнение превращается в верное числовое равенство. 
+      <br><strong>Решить уравнение</strong> значит найти все его корни (или доказать, что их нет).
+    </div>
+
+    <div class="rule-box">
+      <span class="rule-title">Из чего состоит уравнение?</span>
+      <p>Любое уравнение состоит из двух частей (левой и правой), между которыми стоит знак равенства. В эти части входят:</p>
+      <ul>
+        <li><strong>Переменные (неизвестные):</strong> обычно обозначаются буквами \(x, y, a, b\).</li>
+        <li><strong>Числа (коэффициенты):</strong> числа, которые стоят перед переменными или сами по себе.</li>
+        <li><strong>Знаки действий:</strong> плюс, минус, умножение, деление.</li>
+      </ul>
+      <p>Например, в уравнении \(3x - 5 = 10\): левая часть это \(3x - 5\), правая часть это \(10\). Переменная \(x\), коэффициент 3.</p>
+    </div>
+  </section>
+
+  <!-- БЛОК 2: ЛИНЕЙНЫЕ УРАВНЕНИЯ -->
+  <section class="card">
+    <h2>Линейные уравнения</h2>
+    <div class="definition">
+      <strong>Линейное уравнение</strong> - это уравнение вида <strong>\(ax = b\)</strong>, где \(a\) и \(b\) любые числа, а \(x\) переменная (причём \(a \neq 0\)). 
+      <br><br>
+      Главное правило: чтобы найти \(x\), нужно перенести все числа в одну сторону, а переменные в другую. При переносе через знак равенства <strong>знак числа меняется на противоположный</strong>.
+    </div>
+
+    <div class="rule-box">
+      <span class="rule-title">Как решать (алгоритм)</span>
+      <ol>
+        <li>Раскрыть скобки (если есть).</li>
+        <li>Перенести слагаемые с \(x\) в левую часть, а числа в правую (с противоположным знаком).</li>
+        <li>Привести подобные слагаемые.</li>
+        <li>Разделить обе части на коэффициент перед \(x\).</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- БЛОК 3: КВАДРАТНЫЕ УРАВНЕНИЯ -->
+  <section class="card">
+    <h2>Квадратные уравнения</h2>
+    <div class="definition">
+      <strong>Квадратное уравнение</strong> - это уравнение вида <strong>\(ax^2 + bx + c = 0\)</strong>, где \(x\) переменная, а \(a, b, c\) числа (причём \(a \neq 0\)). 
+      <br>Число \(a\) называют первым коэффициентом, \(b\) вторым, \(c\) свободным членом.
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <tr><th>Тип уравнения</th><th>Вид</th><th>Пример</th></tr>
+        <tr><td>Полное</td><td>\(ax^2 + bx + c = 0\) (все коэффициенты есть)</td><td>\(2x^2 - 5x + 3 = 0\)</td></tr>
+        <tr><td>Неполное (нет \(b\))</td><td>\(ax^2 + c = 0\)</td><td>\(3x^2 - 12 = 0\)</td></tr>
+        <tr><td>Неполное (нет \(c\))</td><td>\(ax^2 + bx = 0\)</td><td>\(x^2 + 4x = 0\)</td></tr>
+        <tr><td>Неполное (нет \(b\) и \(c\))</td><td>\(ax^2 = 0\)</td><td>\(5x^2 = 0\)</td></tr>
+      </table>
+    </div>
+
+    <h3 style="margin-top:24px;">Решение полных квадратных уравнений</h3>
+    <div class="rule-box">
+      <span class="rule-title">Через дискриминант</span>
+      <p><strong>Формула дискриминанта:</strong> \(D = b^2 - 4ac\).</p>
+      <ul>
+        <li>Если \(D > 0\), то два корня: \(x_{1,2} = \frac{-b \pm \sqrt{D}}{2a}\).</li>
+        <li>Если \(D = 0\), то один корень: \(x = \frac{-b}{2a}\).</li>
+        <li>Если \(D < 0\), то корней нет.</li>
+      </ul>
+    </div>
+
+    <div class="rule-box">
+      <span class="rule-title">Теорема Виета</span>
+      <p>Теорема Виета работает для уравнения вида \(ax^2 + bx + c = 0\), но <strong>только при условии, что \(a = 1\)</strong>. Такое уравнение называют приведённым.</p>
+      <p>Если \(a = 1\), уравнение выглядит как \(x^2 + bx + c = 0\). В этом случае:</p>
+      <ul>
+        <li>Сумма корней равна второму коэффициенту с противоположным знаком: <strong>\(x_1 + x_2 = -b\)</strong>.</li>
+        <li>Произведение корней равно свободному члену: <strong>\(x_1 \cdot x_2 = c\)</strong>.</li>
+      </ul>
+      <p style="margin-top: 10px;"><em>Пример:</em> В уравнении \(x^2 - 7x + 10 = 0\) коэффициент \(a=1\), \(b=-7\), \(c=10\). Значит, \(x_1 + x_2 = 7\), а \(x_1 \cdot x_2 = 10\). Подбираем корни: 2 и 5.</p>
+      <p style="margin-top: 10px; color: var(--red);"><strong>Важно:</strong> если \(a \neq 1\), то использовать теорему Виета в таком виде нельзя. Сначала нужно разделить всё уравнение на \(a\), чтобы получить \(x^2 + \frac{b}{a}x + \frac{c}{a} = 0\).</p>
+    </div>
+
+    <h3 style="margin-top:24px;">Решение неполных квадратных уравнений</h3>
+    
+    <div class="rule-box">
+      <span class="rule-title">1. Уравнение вида \(ax^2 + bx = 0\) (нет свободного члена)</span>
+      <p>Выносим \(x\) за скобку: \(x(ax + b) = 0\).</p>
+      <p>Произведение равно нулю, когда хотя бы один из множителей равен нулю. Значит, \(x = 0\) или \(ax + b = 0\).</p>
+      <p><em>Пример:</em> \(x^2 + 4x = 0 \Rightarrow x(x + 4) = 0 \Rightarrow x_1 = 0, x_2 = -4\).</p>
+    </div>
+
+    <div class="rule-box">
+      <span class="rule-title">2. Уравнение вида \(ax^2 + c = 0\) (нет второго коэффициента)</span>
+      <p>Переносим число \(c\) в правую часть, меняя его знак на противоположный. Затем делим обе части уравнения на число \(a\).</p>
+      <p>В итоге получаем: \(x^2 = -\frac{c}{a}\).</p>
+      <ul>
+        <li>Если получившееся число положительное, то корня будет два: \(x = \pm\sqrt{-\frac{c}{a}}\).</li>
+        <li>Если число отрицательное, то корней нет (так как квадрат любого числа не может быть отрицательным).</li>
+      </ul>
+      <p><em>Пример:</em> \(3x^2 - 12 = 0\). Переносим 12: \(3x^2 = 12\). Делим на 3: \(x^2 = 4\). Корни: \(x_1 = 2, x_2 = -2\).</p>
+    </div>
+  </section>
+
+  <!-- БЛОК 4: ПРИМЕРЫ -->
+  <section class="card">
+    <h2>Примеры решения задач</h2>
+    
+    <div class="task">
+      <p class="task-title">Пример 1. Линейное уравнение</p>
+      <p>Решите уравнение: \(5x - 8 = 2x + 7\).</p>
+      <div class="solution-steps">
+        <p><span class="step-num">1.</span> Перенесём слагаемые с \(x\) влево, а числа вправо (меняя знак):</p>
+        <p>\(5x - 2x = 7 + 8\)</p>
+        <p><span class="step-num">2.</span> Приведём подобные:</p>
+        <p>\(3x = 15\)</p>
+        <p><span class="step-num">3.</span> Разделим на 3:</p>
+        <p>\(x = 5\)</p>
+        <div class="answer">Ответ: 5</div>
+      </div>
+    </div>
+
+    <div class="task">
+      <p class="task-title">Пример 2. Неполное квадратное уравнение (нет c)</p>
+      <p>Решите уравнение: \(x^2 - 5x = 0\).</p>
+      <div class="solution-steps">
+        <p><span class="step-num">1.</span> Вынесем \(x\) за скобку:</p>
+        <p>\(x(x - 5) = 0\)</p>
+        <p><span class="step-num">2.</span> Произведение равно нулю, если один из множителей равен нулю:</p>
+        <p>\(x = 0\) или \(x - 5 = 0 \Rightarrow x = 5\).</p>
+        <div class="answer">Ответ: 0; 5</div>
+      </div>
+    </div>
+
+    <div class="task">
+      <p class="task-title">Пример 3. Неполное квадратное уравнение (нет b)</p>
+      <p>Решите уравнение: \(2x^2 - 18 = 0\).</p>
+      <div class="solution-steps">
+        <p><span class="step-num">1.</span> Перенесём число вправо:</p>
+        <p>\(2x^2 = 18\)</p>
+        <p><span class="step-num">2.</span> Разделим на 2:</p>
+        <p>\(x^2 = 9\)</p>
+        <p><span class="step-num">3.</span> Извлекаем корень (не забываем про минус):</p>
+        <p>\(x_1 = 3, x_2 = -3\).</p>
+        <div class="answer">Ответ: -3; 3</div>
+      </div>
+    </div>
+
+    <div class="task">
+      <p class="task-title">Пример 4. Полное квадратное уравнение (через дискриминант)</p>
+      <p>Решите уравнение: \(2x^2 - 7x + 3 = 0\).</p>
+      <div class="solution-steps">
+        <p>Здесь \(a=2, b=-7, c=3\).</p>
+        <p><span class="step-num">1.</span> Найдём дискриминант:</p>
+        <p>\(D = b^2 - 4ac = (-7)^2 - 4 \cdot 2 \cdot 3 = 49 - 24 = 25\).</p>
+        <p><span class="step-num">2.</span> \(D > 0\), значит два корня:</p>
+        <p>\(x_{1,2} = \frac{-(-7) \pm \sqrt{25}}{2 \cdot 2} = \frac{7 \pm 5}{4}\).</p>
+        <p><span class="step-num">3.</span> Считаем:</p>
+        <p>\(x_1 = \frac{7 + 5}{4} = 3\); &nbsp; \(x_2 = \frac{7 - 5}{4} = \frac{2}{4} = 0,5\).</p>
+        <div class="answer">Ответ: 0,5; 3</div>
+      </div>
+    </div>
+
+    <div class="task">
+      <p class="task-title">Пример 5. Теорема Виета</p>
+      <p>Решите уравнение: \(x^2 - 7x + 10 = 0\) (с помощью теоремы Виета).</p>
+      <div class="solution-steps">
+        <p>Здесь приведённое уравнение, значит \(a = 1\), \(b = -7\), \(c = 10\).</p>
+        <p><span class="step-num">1.</span> По теореме Виета:</p>
+        <p>\(x_1 + x_2 = -(-7) = 7\)</p>
+        <p>\(x_1 \cdot x_2 = 10\)</p>
+        <p><span class="step-num">2.</span> Подбираем числа, которые в сумме дают 7, а в произведении 10. Это 5 и 2.</p>
+        <div class="answer">Ответ: 2; 5</div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ПЕРЕХОД К ПРАКТИКЕ -->
+  <section class="practice-banner">
+    <div>
+      <strong>Пора проверить себя?</strong>
+      <p>Перейди к самостоятельной работе по уравнениям.</p>
+    </div>
+    <a class="practice-button" href="algebra-task-9-practice.html">К практике →</a>
+  </section>
+
+  <div class="footer">Мат+ · Подготовка к ОГЭ</div>
+</main>
+
+  <script src="supabase-config.js"></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <script src="auth.js" defer></script>
+</body>
+</html>

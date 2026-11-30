@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Практикум: Числа на координатной прямой | Мат+</title>
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%231C393F'/><text x='50' y='55' font-family='Segoe UI, Arial, sans-serif' font-size='55' font-weight='bold' fill='%23F7E5C1' text-anchor='middle' dominant-baseline='central'>М+</text></svg>" />
+
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        processEscapes: true
+      },
+      svg: { fontCache: 'global' }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+  <style>
+    :root {
+      --paper: #F7E5C1; --gold: #B8A85D; --dark: #1C393F; --cream: #FFF9ED; --sage: #78918A; --border: #E1D3B2;
+      --blue: #2563eb; --red: #e11d48; --green: #059669; --purple: #7c3aed; --orange: #ea580c;
+      --font: "Segoe UI", Roboto, Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--cream); color: var(--dark); font-family: var(--font); line-height: 1.7; }
+    a { color: inherit; text-decoration: none; }
+    
+    .topbar { background: var(--dark); color: var(--cream); padding: 14px 5%; }
+    .topbar-inner { max-width: 1050px; margin: auto; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    .brand { font-weight: 800; font-size: 17px; }
+    .top-link { color: var(--cream); border: 1px solid rgba(255,255,255,.35); border-radius: 10px; padding: 7px 13px; font-size: 14px; }
+    .top-link:hover { background: rgba(255,255,255,.12); }
+
+    .container { width: min(1000px, 92%); margin: 32px auto 70px; }
+    .breadcrumbs { color: var(--sage); font-size: 14px; margin-bottom: 14px; }
+    .breadcrumbs a:hover { text-decoration: underline; }
+
+    h1 { font-size: clamp(30px, 5vw, 42px); line-height: 1.2; margin: 0 0 12px; }
+    .subtitle { color: #536a68; font-size: 17px; margin: 0 0 25px; }
+
+    /* Вкладки вариантов */
+    .variants-nav { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 25px; }
+    .variant-btn {
+      background: #fff; border: 2px solid var(--border); color: var(--dark);
+      padding: 10px 20px; border-radius: 12px; font-size: 16px; font-weight: bold;
+      cursor: pointer; transition: 0.2s;
+    }
+    .variant-btn:hover { border-color: var(--gold); }
+    .variant-btn.active { background: var(--dark); color: var(--cream); border-color: var(--dark); }
+
+    /* Контейнеры вариантов */
+    .variant-content { display: none; }
+    .variant-content.active { display: block; animation: fadeIn 0.3s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+
+    .card { background: #fff; border: 1px solid var(--border); border-radius: 18px; padding: clamp(18px, 4vw, 30px); margin-bottom: 22px; box-shadow: 0 4px 16px rgba(28,57,63,.045); }
+    
+    /* Задачи */
+    .task { margin-bottom: 25px; padding-bottom: 20px; border-bottom: 1px dashed var(--border); }
+    .task:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+    
+    /* Заголовок задачи золотистого цвета */
+    .task-title { 
+      font-weight: 800; 
+      color: var(--gold); 
+      margin-bottom: 8px; 
+      font-size: 18px; 
+    }
+    
+    .task-text { margin-bottom: 15px; font-size: 17px; }
+    
+    /* Визуализация координатной прямой в задачах */
+    .task-svg { display: block; margin: 10px auto; max-width: 100%; height: auto; }
+
+    /* Поле ввода */
+    .answer-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .answer-input {
+      width: 140px; padding: 8px 12px; border: 2px solid var(--border);
+      border-radius: 8px; font-size: 16px; font-family: var(--font);
+      outline: none; transition: border-color 0.2s;
+    }
+    .answer-input:focus { border-color: var(--blue); }
+    .answer-input.correct { border-color: var(--green); background: #f0fdf4; }
+    .answer-input.incorrect { border-color: var(--red); background: #fff1f2; }
+    
+    .check-btn {
+      background: var(--dark); color: #fff; border: none;
+      padding: 8px 16px; border-radius: 8px; font-weight: bold; cursor: pointer;
+      transition: 0.2s;
+    }
+    .check-btn:hover { background: #111; }
+    
+    .result-icon { font-size: 20px; font-weight: bold; display: none; }
+    .result-icon.correct { display: inline-block; color: var(--green); }
+    .result-icon.incorrect { display: inline-block; color: var(--red); }
+
+    /* Стили для таблички-перехода */
+    .practice-banner { 
+      display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap; 
+      background: var(--dark); color: var(--cream); border-radius: 16px; padding: 22px; margin-top: 26px; 
+    }
+    .practice-banner p { margin: 5px 0 0; color: #e0e8e4; font-size: 14px; }
+    .practice-button { 
+      display: inline-block; text-decoration: none; background: var(--paper); color: var(--dark); 
+      border-radius: 11px; padding: 11px 17px; font-weight: 800; white-space: nowrap; transition: 0.2s; 
+    }
+    .practice-button:hover { background: #f2dba8; transform: translateY(-2px); }
+
+    .footer { text-align: center; color: var(--sage); font-size: 13px; margin-top: 28px; }
+  </style>
+</head>
+
+<body data-access-type="topic" data-access-key="algebra-task-7">
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">Мат+ · Практикум</div>
+    <a class="top-link" href="algebra-task-7.html">← К теории</a>
+  </div>
+</header>
+
+<main class="container">
+  <div class="breadcrumbs">
+    <a href="../index.html">Главная</a> /
+    <a href="algebra.html">Алгебра</a> /
+    <a href="algebra-task-7.html">Задание 7</a> /
+    Практика
+  </div>
+
+  <h1>Практикум: Числа на координатной прямой</h1>
+  <p class="subtitle">Выбери вариант и реши задачи. В ответ записывай число, букву или номер варианта.</p>
+
+  <!-- Кнопки вариантов -->
+  <div class="variants-nav">
+    <button class="variant-btn active" onclick="switchTab(1)">Вариант 1</button>
+    <button class="variant-btn" onclick="switchTab(2)">Вариант 2</button>
+    <button class="variant-btn" onclick="switchTab(3)">Вариант 3</button>
+    <button class="variant-btn" onclick="switchTab(4)">Вариант 4</button>
+    <button class="variant-btn" onclick="switchTab(5)">Вариант 5</button>
+  </div>
+
+  <!-- Сюда скрипт вставит все варианты -->
+  <div id="variants-container"></div>
+
+  <!-- ТАБЛИЧКА ВНИЗУ -->
+  <section class="practice-banner">
+    <div>
+      <strong>Хочешь повторить теорию?</strong>
+      <p>Вернись к странице с правилами и разобранными примерами.</p>
+    </div>
+    <a class="practice-button" href="algebra-task-7.html">К теории →</a>
+  </section>
+
+  <div class="footer">Мат+ · Подготовка к ОГЭ</div>
+</main>
+
+<script>
+  // Функция для генерации SVG координатной прямой
+  // params: { min, max, points: [{val, label, color}] }
+  function makeLineSVG(params) {
+    const w = 400, h = 60, pad = 30;
+    const range = params.max - params.min;
+    const scale = (w - pad * 2) / range;
+    const y = 30;
+    
+    let svg = `<svg viewBox="0 0 ${w} ${h}" class="task-svg">`;
+    // Ось
+    svg += `<line x1="10" y1="${y}" x2="${w-10}" y2="${y}" stroke="#1C393F" stroke-width="2" marker-end="url(#arrow)"/>`;
+    svg += `<defs><marker id="arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#1C393F" /></marker></defs>`;
+
+    // Засечки
+    for (let i = params.min; i <= params.max; i++) {
+      const x = pad + (i - params.min) * scale;
+      svg += `<line x1="${x}" y1="${y-5}" x2="${x}" y2="${y+5}" stroke="#1C393F" stroke-width="1.5"/>`;
+      svg += `<text x="${x}" y="${y+20}" font-size="12" fill="#536a68" text-anchor="middle">${i}</text>`;
+    }
+
+    // Точки
+    params.points.forEach(p => {
+      const x = pad + (p.val - params.min) * scale;
+      svg += `<circle cx="${x}" cy="${y}" r="4" fill="${p.color}"/>`;
+      svg += `<text x="${x}" y="${y-12}" font-size="14" fill="${p.color}" font-weight="bold" text-anchor="middle">${p.label}</text>`;
+    });
+
+    svg += `</svg>`;
+    return svg;
+  }
+
+  // === БАЗА ЗАДАЧ (12 задач на вариант) ===
+  const variantsData = [
+    // Вариант 1
+    [
+      { text: "На координатной прямой отмечено число \\(a\\). Какое из утверждений относительно этого числа является верным?<br>1) \\(-a < 2\\) &nbsp; 2) \\(-1 - a > 0\\) &nbsp; 3) \\(1/a > 0\\) &nbsp; 4) \\(a + 3 < 0\\)", svg: makeLineSVG({min:-3, max:1, points:[{val:-2.3, label:'a', color:'#e11d48'}]}), answer: "2" },
+      { text: "На координатной прямой отмечены числа \\(a\\) и \\(b\\). Какое из приведенных утверждений неверно?<br>1) \\(ab > 0\\) &nbsp; 2) \\(b - a > 0\\) &nbsp; 3) \\(ab < 0\\) &nbsp; 4) \\(a + b < 0\\)", svg: makeLineSVG({min:-5, max:4, points:[{val:-4, label:'a', color:'#e11d48'}, {val:3, label:'b', color:'#2563eb'}]}), answer: "1" },
+      { text: "На координатной прямой отмечены числа \\(p, q\\) и \\(r\\). Какая из разностей отрицательна?<br>1) \\(p - r\\) &nbsp; 2) \\(p - q\\) &nbsp; 3) \\(q - p\\) &nbsp; 4) \\(r - p\\)", svg: makeLineSVG({min:1, max:5, points:[{val:2, label:'q', color:'#ea580c'}, {val:3, label:'r', color:'#7c3aed'}, {val:4, label:'p', color:'#059669'}]}), answer: "3" },
+      { text: "На координатной прямой отмечено число \\(a\\). Какое из утверждений верно?<br>1) \\(a - 8 > 0\\) &nbsp; 2) \\(a - 7 < 0\\) &nbsp; 3) \\(2a - 3 > 0\\) &nbsp; 4) \\(2 - a > 0\\)", svg: makeLineSVG({min:3, max:6, points:[{val:4.5, label:'a', color:'#e11d48'}]}), answer: "3" },
+      { text: "Какое из следующих чисел заключено между числами \\(\\frac{1}{6}\\) и \\(\\frac{1}{4}\\)?<br>1) 0,1 &nbsp; 2) 0,2 &nbsp; 3) 0,3 &nbsp; 4) 0,4", answer: "2" },
+      { text: "Какому из данных промежутков принадлежит число \\(\\frac{5}{9}\\)?<br>1) [0,5; 0,6] &nbsp; 2) [0,6; 0,7] &nbsp; 3) [0,7; 0,8] &nbsp; 4) [0,8; 0,9]", answer: "1" },
+      { text: "Какому промежутку принадлежит число \\(\\sqrt{53}\\)?<br>1) [4;5] &nbsp; 2) [5;6] &nbsp; 3) [6;7] &nbsp; 4) [7;8]", answer: "4" },
+      { text: "Какое из данных чисел принадлежит промежутку [6; 7]?<br>1) \\(\\sqrt{42}\\) &nbsp; 2) \\(\\sqrt{36}\\) &nbsp; 3) \\(\\sqrt{49}\\) &nbsp; 4) \\(\\sqrt{64}\\)", answer: "1" },
+      { text: "Какое из данных чисел принадлежит отрезку [3; 4]?<br>1) \\(\\frac{45}{19}\\) &nbsp; 2) \\(\\frac{52}{19}\\) &nbsp; 3) \\(\\frac{68}{19}\\) &nbsp; 4) \\(\\frac{77}{19}\\)", answer: "3" },
+      { text: "Одно из чисел \\(\\sqrt{5}, \\sqrt{7}, \\sqrt{11}, \\sqrt{14}\\) отмечено на прямой точкой A. Какое это число?", svg: makeLineSVG({min:2, max:4, points:[{val:2.6, label:'A', color:'#e11d48'}]}), answer: "7" },
+      { text: "На координатной прямой отмечены точки A, B, C и D. Одна из них соответствует числу \\(\\sqrt{85}\\). Какая это точка?", svg: makeLineSVG({min:9, max:10, points:[{val:9.1, label:'A', color:'#e11d48'}, {val:9.3, label:'B', color:'#2563eb'}, {val:9.6, label:'C', color:'#059669'}, {val:9.8, label:'D', color:'#ea580c'}]}), answer: "B" },
+      { text: "Запишите 3 числа, которые больше \\(3,4\\), но меньше \\(3,6\\). В ответ запишите наименьшее из них.", answer: "3.45" }
+    ],
+    // Вариант 2
+    [
+      { text: "На координатной прямой отмечено число \\(a\\). Какое из утверждений относительно этого числа является верным?<br>1) \\(a < 3\\) &nbsp; 2) \\(a > 4\\) &nbsp; 3) \\(a - 3 > 0\\) &nbsp; 4) \\(4 - a < 0\\)", svg: makeLineSVG({min:2, max:5, points:[{val:3.6, label:'a', color:'#e11d48'}]}), answer: "3" },
+      { text: "На координатной прямой отмечены числа \\(a\\) и \\(b\\). Какое из приведенных утверждений неверно?<br>1) \\(ab > 0\\) &nbsp; 2) \\(b - a > 0\\) &nbsp; 3) \\(ab < 0\\) &nbsp; 4) \\(a + b < 0\\)", svg: makeLineSVG({min:-5, max:2, points:[{val:-4, label:'a', color:'#e11d48'}, {val:1, label:'b', color:'#2563eb'}]}), answer: "1" },
+      { text: "На координатной прямой отмечены числа \\(p, q\\) и \\(r\\). Какая из разностей отрицательна?<br>1) \\(p - r\\) &nbsp; 2) \\(r - q\\) &nbsp; 3) \\(q - p\\) &nbsp; 4) \\(r - p\\)", svg: makeLineSVG({min:0, max:5, points:[{val:1, label:'p', color:'#ea580c'}, {val:2, label:'q', color:'#7c3aed'}, {val:4, label:'r', color:'#059669'}]}), answer: "1" },
+      { text: "На координатной прямой отмечено число \\(a\\). Какое из утверждений верно?<br>1) \\(a - 2 > 0\\) &nbsp; 2) \\(a + 1 > 0\\) &nbsp; 3) \\(a + 2 > 0\\) &nbsp; 4) \\(-a - 2 > 0\\)", svg: makeLineSVG({min:-3, max:1, points:[{val:-1.5, label:'a', color:'#e11d48'}]}), answer: "3" },
+      { text: "Какое из следующих чисел заключено между числами \\(\\frac{1}{5}\\) и \\(\\frac{1}{3}\\)?<br>1) 0,1 &nbsp; 2) 0,2 &nbsp; 3) 0,3 &nbsp; 4) 0,5", answer: "3" },
+      { text: "Какому из данных промежутков принадлежит число \\(\\frac{4}{7}\\)?<br>1) [0,4; 0,5] &nbsp; 2) [0,5; 0,6] &nbsp; 3) [0,6; 0,7] &nbsp; 4) [0,7; 0,8]", answer: "2" },
+      { text: "Какому промежутку принадлежит число \\(\\sqrt{41}\\)?<br>1) [5;6] &nbsp; 2) [6;7] &nbsp; 3) [7;8] &nbsp; 4) [8;9]", answer: "2" },
+      { text: "Какое из данных чисел принадлежит промежутку [7; 8]?<br>1) \\(\\sqrt{42}\\) &nbsp; 2) \\(\\sqrt{49}\\) &nbsp; 3) \\(\\sqrt{59}\\) &nbsp; 4) \\(\\sqrt{64}\\)", answer: "3" },
+      { text: "Какое из данных чисел принадлежит отрезку [4; 5]?<br>1) \\(\\frac{75}{19}\\) &nbsp; 2) \\(\\frac{82}{19}\\) &nbsp; 3) \\(\\frac{98}{19}\\) &nbsp; 4) \\(\\frac{107}{19}\\)", answer: "2" },
+      { text: "Одно из чисел \\(\\sqrt{6}, \\sqrt{8}, \\sqrt{12}, \\sqrt{15}\\) отмечено на прямой точкой A. Какое это число?", svg: makeLineSVG({min:2, max:4, points:[{val:2.8, label:'A', color:'#e11d48'}]}), answer: "8" },
+      { text: "На координатной прямой отмечены точки A, B, C и D. Одна из них соответствует числу \\(\\sqrt{90}\\). Какая это точка?", svg: makeLineSVG({min:9, max:10, points:[{val:9.2, label:'A', color:'#e11d48'}, {val:9.4, label:'B', color:'#2563eb'}, {val:9.5, label:'C', color:'#059669'}, {val:9.7, label:'D', color:'#ea580c'}]}), answer: "C" },
+      { text: "Запишите 3 числа, которые больше \\(4,5\\), но меньше \\(4,7\\). В ответ запишите наибольшее из них.", answer: "4.65" }
+    ],
+    // Вариант 3
+    [
+      { text: "На координатной прямой отмечено число \\(a\\). Какое из утверждений относительно этого числа является верным?<br>1) \\(a > -4\\) &nbsp; 2) \\(a < -5\\) &nbsp; 3) \\(-a > 4\\) &nbsp; 4) \\(a + 4 < 0\\)", svg: makeLineSVG({min:-5, max:-3, points:[{val:-4.2, label:'a', color:'#e11d48'}]}), answer: "3" },
+      { text: "На координатной прямой отмечены числа \\(a\\) и \\(b\\). Какое из приведенных утверждений неверно?<br>1) \\(ab > 0\\) &nbsp; 2) \\(a - b > 0\\) &nbsp; 3) \\(ab < 0\\) &nbsp; 4) \\(a + b < 0\\)", svg: makeLineSVG({min:-4, max:2, points:[{val:-3, label:'b', color:'#e11d48'}, {val:1, label:'a', color:'#2563eb'}]}), answer: "1" },
+      { text: "На координатной прямой отмечены числа \\(p, q\\) и \\(r\\). Какая из разностей отрицательна?<br>1) \\(r - p\\) &nbsp; 2) \\(p - q\\) &nbsp; 3) \\(q - r\\) &nbsp; 4) \\(p - r\\)", svg: makeLineSVG({min:0, max:4, points:[{val:1, label:'r', color:'#ea580c'}, {val:2, label:'p', color:'#7c3aed'}, {val:3, label:'q', color:'#059669'}]}), answer: "2" },
+      { text: "На координатной прямой отмечено число \\(a\\). Какое из утверждений верно?<br>1) \\(a - 3 > 0\\) &nbsp; 2) \\(a - 2 < 0\\) &nbsp; 3) \\(a - 2 > 0\\) &nbsp; 4) \\(3 - a < 0\\)", svg: makeLineSVG({min:1, max:4, points:[{val:2.8, label:'a', color:'#e11d48'}]}), answer: "3" },
+      { text: "Какое из следующих чисел заключено между числами \\(\\frac{1}{3}\\) и \\(\\frac{1}{2}\\)?<br>1) 0,2 &nbsp; 2) 0,3 &nbsp; 3) 0,4 &nbsp; 4) 0,6", answer: "3" },
+      { text: "Какому из данных промежутков принадлежит число \\(\\frac{7}{8}\\)?<br>1) [0,6; 0,7] &nbsp; 2) [0,7; 0,8] &nbsp; 3) [0,8; 0,9] &nbsp; 4) [0,9; 1,0]", answer: "3" },
+      { text: "Какому промежутку принадлежит число \\(\\sqrt{67}\\)?<br>1) [6;7] &nbsp; 2) [7;8] &nbsp; 3) [8;9] &nbsp; 4) [9;10]", answer: "3" },
+      { text: "Какое из данных чисел принадлежит промежутку [8; 9]?<br>1) \\(\\sqrt{64}\\) &nbsp; 2) \\(\\sqrt{72}\\) &nbsp; 3) \\(\\sqrt{81}\\) &nbsp; 4) \\(\\sqrt{90}\\)", answer: "2" },
+      { text: "Какое из данных чисел принадлежит отрезку [5; 6]?<br>1) \\(\\frac{95}{19}\\) &nbsp; 2) \\(\\frac{102}{19}\\) &nbsp; 3) \\(\\frac{115}{19}\\) &nbsp; 4) \\(\\frac{120}{19}\\)", answer: "2" },
+      { text: "Одно из чисел \\(\\sqrt{7}, \\sqrt{10}, \\sqrt{13}, \\sqrt{17}\\) отмечено на прямой точкой A. Какое это число?", svg: makeLineSVG({min:3, max:5, points:[{val:3.6, label:'A', color:'#e11d48'}]}), answer: "13" },
+      { text: "На координатной прямой отмечены точки A, B, C и D. Одна из них соответствует числу \\(\\sqrt{95}\\). Какая это точка?", svg: makeLineSVG({min:9, max:10, points:[{val:9.2, label:'A', color:'#e11d48'}, {val:9.6, label:'B', color:'#2563eb'}, {val:9.8, label:'C', color:'#059669'}, {val:9.9, label:'D', color:'#ea580c'}]}), answer: "B" },
+      { text: "Запишите 3 числа, которые больше \\(5,2\\), но меньше \\(5,4\\). В ответ запишите среднее из них.", answer: "5.3" }
+    ],
+    // Вариант 4
+    [
+      { text: "На координатной прямой отмечено число \\(a\\). Какое из утверждений относительно этого числа является верным?<br>1) \\(a > -1\\) &nbsp; 2) \\(a < -2\\) &nbsp; 3) \\(-a > 1\\) &nbsp; 4) \\(a + 2 < 0\\)", svg: makeLineSVG({min:-3, max:0, points:[{val:-1.7, label:'a', color:'#e11d48'}]}), answer: "3" },
+      { text: "На координатной прямой отмечены числа \\(a\\) и \\(b\\). Какое из приведенных утверждений неверно?<br>1) \\(ab > 0\\) &nbsp; 2) \\(b - a > 0\\) &nbsp; 3) \\(ab < 0\\) &nbsp; 4) \\(a + b = 0\\)", svg: makeLineSVG({min:-3, max:4, points:[{val:-2, label:'a', color:'#e11d48'}, {val:2, label:'b', color:'#2563eb'}]}), answer: "1" },
+      { text: "На координатной прямой отмечены числа \\(p, q\\) и \\(r\\). Какая из разностей отрицательна?<br>1) \\(p - q\\) &nbsp; 2) \\(q - r\\) &nbsp; 3) \\(r - p\\) &nbsp; 4) \\(q - p\\)", svg: makeLineSVG({min:0, max:4, points:[{val:1, label:'p', color:'#ea580c'}, {val:2, label:'r', color:'#7c3aed'}, {val:3, label:'q', color:'#059669'}]}), answer: "1" },
+      { text: "На координатной прямой отмечено число \\(a\\). Какое из утверждений верно?<br>1) \\(a - 1 > 0\\) &nbsp; 2) \\(a - 2 > 0\\) &nbsp; 3) \\(2 - a < 0\\) &nbsp; 4) \\(a + 1 < 0\\)", svg: makeLineSVG({min:0, max:3, points:[{val:1.2, label:'a', color:'#e11d48'}]}), answer: "1" },
+      { text: "Какое из следующих чисел заключено между числами \\(\\frac{1}{4}\\) и \\(\\frac{1}{2}\\)?<br>1) 0,1 &nbsp; 2) 0,2 &nbsp; 3) 0,3 &nbsp; 4) 0,6", answer: "3" },
+      { text: "Какому из данных промежутков принадлежит число \\(\\frac{9}{11}\\)?<br>1) [0,6; 0,7] &nbsp; 2) [0,7; 0,8] &nbsp; 3) [0,8; 0,9] &nbsp; 4) [0,9; 1,0]", answer: "3" },
+      { text: "Какому промежутку принадлежит число \\(\\sqrt{30}\\)?<br>1) [4;5] &nbsp; 2) [5;6] &nbsp; 3) [6;7] &nbsp; 4) [7;8]", answer: "2" },
+      { text: "Какое из данных чисел принадлежит промежутку [4; 5]?<br>1) \\(\\sqrt{14}\\) &nbsp; 2) \\(\\sqrt{18}\\) &nbsp; 3) \\(\\sqrt{25}\\) &nbsp; 4) \\(\\sqrt{28}\\)", answer: "2" },
+      { text: "Какое из данных чисел принадлежит отрезку [6; 7]?<br>1) \\(\\frac{110}{19}\\) &nbsp; 2) \\(\\frac{120}{19}\\) &nbsp; 3) \\(\\frac{135}{19}\\) &nbsp; 4) \\(\\frac{140}{19}\\)", answer: "2" },
+      { text: "Одно из чисел \\(\\sqrt{3}, \\sqrt{6}, \\sqrt{9}, \\sqrt{12}\\) отмечено на прямой точкой A. Какое это число?", svg: makeLineSVG({min:1, max:3, points:[{val:2.4, label:'A', color:'#e11d48'}]}), answer: "6" },
+      { text: "На координатной прямой отмечены точки A, B, C и D. Одна из них соответствует числу \\(\\sqrt{80}\\). Какая это точка?", svg: makeLineSVG({min:8, max:9, points:[{val:8.7, label:'A', color:'#e11d48'}, {val:8.8, label:'B', color:'#2563eb'}, {val:8.9, label:'C', color:'#059669'}, {val:9.0, label:'D', color:'#ea580c'}]}), answer: "C" },
+      { text: "Запишите 3 числа, которые больше \\(6,1\\), но меньше \\(6,3\\). В ответ запишите наименьшее из них.", answer: "6.15" }
+    ],
+    // Вариант 5
+    [
+      { text: "На координатной прямой отмечено число \\(a\\). Какое из утверждений относительно этого числа является верным?<br>1) \\(a < 2\\) &nbsp; 2) \\(a > 3\\) &nbsp; 3) \\(-a < -2\\) &nbsp; 4) \\(a - 2 > 0\\)", svg: makeLineSVG({min:1, max:4, points:[{val:2.4, label:'a', color:'#e11d48'}]}), answer: "4" },
+      { text: "На координатной прямой отмечены числа \\(a\\) и \\(b\\). Какое из приведенных утверждений неверно?<br>1) \\(ab > 0\\) &nbsp; 2) \\(b - a > 0\\) &nbsp; 3) \\(ab < 0\\) &nbsp; 4) \\(a + b > 0\\)", svg: makeLineSVG({min:-1, max:4, points:[{val:1, label:'a', color:'#e11d48'}, {val:3, label:'b', color:'#2563eb'}]}), answer: "3" },
+      { text: "На координатной прямой отмечены числа \\(p, q\\) и \\(r\\). Какая из разностей отрицательна?<br>1) \\(r - p\\) &nbsp; 2) \\(q - p\\) &nbsp; 3) \\(r - q\\) &nbsp; 4) \\(p - r\\)", svg: makeLineSVG({min:0, max:4, points:[{val:1, label:'p', color:'#ea580c'}, {val:2, label:'q', color:'#7c3aed'}, {val:3, label:'r', color:'#059669'}]}), answer: "4" },
+      { text: "На координатной прямой отмечено число \\(a\\). Какое из утверждений верно?<br>1) \\(a - 1 > 0\\) &nbsp; 2) \\(a + 1 > 0\\) &nbsp; 3) \\(-a < 0\\) &nbsp; 4) \\(a + 0,5 < 0\\)", svg: makeLineSVG({min:-2, max:1, points:[{val:-0.5, label:'a', color:'#e11d48'}]}), answer: "2" },
+      { text: "Какое из следующих чисел заключено между числами \\(\\frac{1}{5}\\) и \\(\\frac{1}{2}\\)?<br>1) 0,1 &nbsp; 2) 0,3 &nbsp; 3) 0,6 &nbsp; 4) 0,7", answer: "2" },
+      { text: "Какому из данных промежутков принадлежит число \\(\\frac{5}{6}\\)?<br>1) [0,6; 0,7] &nbsp; 2) [0,7; 0,8] &nbsp; 3) [0,8; 0,9] &nbsp; 4) [0,9; 1,0]", answer: "3" },
+      { text: "Какому промежутку принадлежит число \\(\\sqrt{76}\\)?<br>1) [7;8] &nbsp; 2) [8;9] &nbsp; 3) [9;10] &nbsp; 4) [10;11]", answer: "2" },
+      { text: "Какое из данных чисел принадлежит промежутку [10; 11]?<br>1) \\(\\sqrt{99}\\) &nbsp; 2) \\(\\sqrt{105}\\) &nbsp; 3) \\(\\sqrt{121}\\) &nbsp; 4) \\(\\sqrt{125}\\)", answer: "2" },
+      { text: "Какое из данных чисел принадлежит отрезку [7; 8]?<br>1) \\(\\frac{140}{19}\\) &nbsp; 2) \\(\\frac{150}{19}\\) &nbsp; 3) \\(\\frac{165}{19}\\) &nbsp; 4) \\(\\frac{170}{19}\\)", answer: "2" },
+      { text: "Одно из чисел \\(\\sqrt{2}, \\sqrt{5}, \\sqrt{8}, \\sqrt{11}\\) отмечено на прямой точкой A. Какое это число?", svg: makeLineSVG({min:2, max:4, points:[{val:2.8, label:'A', color:'#e11d48'}]}), answer: "8" },
+      { text: "На координатной прямой отмечены точки A, B, C и D. Одна из них соответствует числу \\(\\sqrt{70}\\). Какая это точка?", svg: makeLineSVG({min:8, max:9, points:[{val:8.1, label:'A', color:'#e11d48'}, {val:8.2, label:'B', color:'#2563eb'}, {val:8.3, label:'C', color:'#059669'}, {val:8.4, label:'D', color:'#ea580c'}]}), answer: "D" },
+      { text: "Запишите 3 числа, которые больше \\(7,0\\), но меньше \\(7,2\\). В ответ запишите среднее из них.", answer: "7.1" }
+    ]
+  ];
+
+  // === ГЕНЕРАЦИЯ HTML ===
+  const container = document.getElementById('variants-container');
+
+  variantsData.forEach((variantTasks, vIndex) => {
+    const vNum = vIndex + 1;
+    let tasksHTML = '';
+
+    variantTasks.forEach((task, tIndex) => {
+      // Если у задачи есть SVG, вставляем его после текста
+      const svgBlock = task.svg ? task.svg : '';
+      
+      tasksHTML += `
+        <div class="task">
+          <div class="task-title">Задача ${tIndex + 1}</div>
+          <div class="task-text">${task.text}</div>
+          ${svgBlock}
+          <div class="answer-row">
+            <input type="text" class="answer-input" id="input-${vNum}-${tIndex}" placeholder="Ответ..." oninput="saveAnswer(${vNum}, ${tIndex})">
+            <button class="check-btn" onclick="checkAnswer(${vNum}, ${tIndex}, '${task.answer}')">Проверить</button>
+            <span class="result-icon" id="result-${vNum}-${tIndex}"></span>
+          </div>
+        </div>
+      `;
+    });
+
+    const variantHTML = `
+      <div class="card variant-content" id="variant-${vNum}">
+        <h2>Вариант ${vNum}</h2>
+        ${tasksHTML}
+      </div>
+    `;
+    container.innerHTML += variantHTML;
+  });
+
+  // === ЛОГИКА РАБОТЫ ===
+  
+  function switchTab(vNum) {
+    document.querySelectorAll('.variant-btn').forEach(btn => btn.classList.remove('active'));
+    document.querySelectorAll('.variant-content').forEach(content => content.classList.remove('active'));
+    
+    document.querySelectorAll('.variant-btn')[vNum - 1].classList.add('active');
+    document.getElementById(`variant-${vNum}`).classList.add('active');
+    
+    if (window.MathJax) {
+      MathJax.typesetPromise();
+    }
+  }
+
+  function saveAnswer(vNum, tIndex) {
+    const input = document.getElementById(`input-${vNum}-${tIndex}`);
+    localStorage.setItem(`alg7_v${vNum}_t${tIndex}`, input.value);
+    
+    const icon = document.getElementById(`result-${vNum}-${tIndex}`);
+    input.classList.remove('correct', 'incorrect');
+    icon.className = 'result-icon';
+  }
+
+  function checkAnswer(vNum, tIndex, correctAnswer) {
+    const input = document.getElementById(`input-${vNum}-${tIndex}`);
+    const icon = document.getElementById(`result-${vNum}-${tIndex}`);
+    
+    let userAnswer = input.value.trim().toLowerCase().replace(',', '.');
+    if (userAnswer === '') return; 
+
+    const isCorrect = (parseFloat(userAnswer) === parseFloat(correctAnswer)) || (userAnswer === correctAnswer.toLowerCase());
+
+    if (isCorrect) {
+      input.classList.add('correct');
+      input.classList.remove('incorrect');
+      icon.textContent = '✓';
+      icon.className = 'result-icon correct';
+    } else {
+      input.classList.add('incorrect');
+      input.classList.remove('correct');
+      icon.textContent = '✗';
+      icon.className = 'result-icon incorrect';
+    }
+  }
+
+  function loadAnswers() {
+    variantsData.forEach((variantTasks, vIndex) => {
+      const vNum = vIndex + 1;
+      variantTasks.forEach((task, tIndex) => {
+        const savedValue = localStorage.getItem(`alg7_v${vNum}_t${tIndex}`);
+        if (savedValue) {
+          document.getElementById(`input-${vNum}-${tIndex}`).value = savedValue;
+        }
+      });
+    });
+  }
+
+  // Инициализация
+  switchTab(1);
+  loadAnswers();
+  setTimeout(() => { if(window.MathJax) MathJax.typesetPromise(); }, 500);
+
+</script>
+
+  <script src="supabase-config.js"></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <script src="auth.js" defer></script>
+
+  <script src="practice-system.js" defer></script>
+</body>
+</html>

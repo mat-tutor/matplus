@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Задание 8. Степени и корни | Мат+</title>
+
+  <!-- Подключаем MathJax для красивых формул и корней -->
+  <script>
+    MathJax = {
+      tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] },
+      svg: { fontCache: 'global' }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+
+  <style>
+
+        /* Стили для таблички-перехода */
+    .practice-banner { 
+      display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap; 
+      background: var(--dark); color: var(--cream); border-radius: 16px; padding: 22px; margin-top: 26px; 
+    }
+    .practice-banner p { margin: 5px 0 0; color: #e0e8e4; font-size: 14px; }
+    .practice-button { 
+      display: inline-block; text-decoration: none; background: var(--paper); color: var(--dark); 
+      border-radius: 11px; padding: 11px 17px; font-weight: 800; white-space: nowrap; transition: 0.2s; 
+    }
+    .practice-button:hover { background: #f2dba8; transform: translateY(-2px); }
+
+    :root {
+      --paper: #F7E5C1;
+      --gold: #B8A85D;
+      --dark: #1C393F;
+      --cream: #FFF9ED;
+      --sage: #78918A;
+      --border: #E1D3B2;
+      --blue: #2563eb;
+      --red: #e11d48;
+      --green: #059669;
+      --purple: #7c3aed;
+      --orange: #ea580c;
+      --font: "Segoe UI", Roboto, Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--cream);
+      color: var(--dark);
+      font-family: var(--font);
+      line-height: 1.7;
+    }
+
+    a { color: inherit; }
+    a:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; border-radius: 6px; }
+
+    .topbar { background: var(--dark); color: var(--cream); padding: 14px 5%; }
+    .topbar-inner { max-width: 1050px; margin: auto; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    .brand { font-weight: 800; font-size: 17px; }
+    .top-link { text-decoration: none; color: var(--cream); border: 1px solid rgba(255,255,255,.35); border-radius: 10px; padding: 7px 13px; font-size: 14px; }
+    .top-link:hover { background: rgba(255,255,255,.12); }
+
+    .container { width: min(1000px, 92%); margin: 32px auto 70px; }
+    .breadcrumbs { color: var(--sage); font-size: 14px; margin-bottom: 14px; }
+    .breadcrumbs a { text-decoration: none; }
+    .breadcrumbs a:hover { text-decoration: underline; }
+
+    h1 { font-size: clamp(30px, 5vw, 42px); line-height: 1.2; margin: 0 0 12px; }
+    h2 { font-size: clamp(21px, 3vw, 26px); line-height: 1.3; margin: 0 0 18px; display: flex; align-items: center; gap: 11px; }
+    h2::before { content: ""; flex: 0 0 5px; height: 27px; border-radius: 5px; background: var(--gold); }
+    h3 { font-size: 18px; margin: 24px 0 12px; color: var(--dark); }
+    p { margin: 10px 0; }
+
+    .subtitle { color: #536a68; font-size: 17px; margin: 0 0 25px; }
+
+    /* Навигация по заданиям */
+    .task-nav { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 22px; }
+    .task-nav span, .task-nav a {
+      padding: 8px 15px; border-radius: 10px; font-size: 14px; text-decoration: none;
+      border: 1px solid var(--border); background: #fff; color: var(--dark); transition: 0.2s;
+    }
+    .task-nav span { background: var(--dark); color: var(--cream); border-color: var(--dark); font-weight: bold; }
+    .task-nav a:hover { border-color: var(--gold); transform: translateY(-2px); }
+
+    .card {
+      background: #fff; border: 1px solid var(--border); border-radius: 18px;
+      padding: clamp(18px, 4vw, 30px); margin-bottom: 22px;
+      box-shadow: 0 4px 16px rgba(28,57,63,.045); min-width: 0;
+    }
+
+    .definition { background: var(--cream); border-left: 4px solid var(--gold); padding: 15px 18px; border-radius: 0 12px 12px 0; font-size: 16px; margin-bottom: 16px; }
+
+    /* --- Блоки для правил --- */
+    .rule-box { background: #fff; border: 1px solid #eee5d2; border-radius: 14px; padding: 16px; margin-bottom: 14px; }
+    .rule-title { font-weight: 700; color: var(--orange); margin-bottom: 8px; display: block; font-size: 18px; }
+    .highlight { color: var(--red); font-weight: bold; }
+    .step-num { font-weight: bold; color: var(--blue); margin-right: 5px; }
+
+    /* Примеры */
+    .task { padding: 0 0 30px; margin: 0 0 30px; border-bottom: 1px solid var(--border); }
+    .task:last-child { padding-bottom: 0; margin-bottom: 0; border-bottom: none; }
+    .task-title { font-weight: 800; color: var(--orange); font-size: 16px; }
+    .solution-steps { background: var(--cream); border-radius: 12px; padding: 16px; min-width: 0; margin-top: 12px; }
+    .answer { display: inline-block; background: #dcfce7; color: #166534; border: 1px solid #86d7a2; border-radius: 9px; padding: 5px 12px; font-weight: 800; margin-top: 10px; }
+
+    /* Таблица квадратов */
+    .table-wrap { overflow-x: auto; margin-top: 14px; max-height: 500px; overflow-y: auto; border-radius: 12px; border: 1px solid var(--border); }
+    table.squares { width: 100%; border-collapse: collapse; text-align: center; font-size: 14px; background: #fff; }
+    .squares th, .squares td { border: 1px solid var(--border); padding: 8px; }
+    .squares th { background: var(--paper); color: var(--dark); position: sticky; top: 0; z-index: 10; }
+    .squares td:first-child { background: var(--cream); font-weight: bold; position: sticky; left: 0; z-index: 5; }
+    .squares th:first-child { z-index: 15; }
+
+    /* Стили для MathJax */
+    mjx-container { font-size: 110% !important; }
+
+    .footer { text-align: center; color: var(--sage); font-size: 13px; margin-top: 28px; }
+  </style>
+</head>
+
+<body data-access-type="topic" data-access-key="algebra-task-8">
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">Мат+ · ОГЭ</div>
+    <a class="top-link" href="algebra.html">← К алгебре</a>
+  </div>
+</header>
+
+<main class="container">
+  <div class="breadcrumbs">
+    <a href="../index.html">Главная</a> /
+    <a href="algebra.html">Алгебра</a> /
+    Задание 8
+  </div>
+
+  <h1>Задание 8. Степени и корни</h1>
+  <p class="subtitle">Свойства степеней, квадратные корни, формулы сокращённого умножения</p>
+
+  <!-- ПАНЕЛЬ ПЕРЕХОДОВ МЕЖДУ ЗАДАНИЯМИ -->
+  <div class="task-nav">
+    <a href="algebra-task-6.html">Задание 6</a>
+    <a href="algebra-task-7.html">Задание 7</a>
+    <span>Задание 8</span> <!-- Текущая страница (подсвечена) -->
+    <a href="algebra-task-9.html">Задание 9</a>
+    <a href="algebra-task-11.html">Задание 11</a>
+  </div>
+
+  <!-- БЛОК 1: СТЕПЕНИ -->
+  <section class="card">
+    <h2>Степени</h2>
+    <div class="definition">
+      <strong>Степень</strong> — это произведение нескольких одинаковых множителей. Записывается как \(a^n\), где <em>a</em> — основание (что умножаем), а <em>n</em> — показатель (сколько раз умножаем).
+      <br>Например: \(2^3 = 2 \cdot 2 \cdot 2 = 8\).
+    </div>
+
+    <div class="rule-box">
+      <span class="rule-title">Свойства степеней</span>
+      <ul>
+        <li><strong>Умножение:</strong> \(a^m \cdot a^n = a^{m+n}\)</li>
+        <li><strong>Деление:</strong> \(a^m : a^n = a^{m-n}\)</li>
+        <li><strong>Возведение степени в степень:</strong> \((a^m)^n = a^{m \cdot n}\)</li>
+        <li><strong>Степень произведения:</strong> \((a \cdot b)^n = a^n \cdot b^n\)</li>
+        <li><strong>Степень дроби:</strong> \(\left(\frac{a}{b}\right)^n = \frac{a^n}{b^n}\)</li>
+        <li><strong>Нулевая степень:</strong> \(a^0 = 1\) (любое число, кроме 0)</li>
+        <li><strong>Единица в любой степени:</strong> \(1^n = 1\)</li>
+        <li><strong>Ноль в положительной степени:</strong> \(0^n = 0\) (при \(n > 0\)). \(0^0\) не существует.</li>
+        <li><strong>Отрицательная степень:</strong> \(a^{-n} = \frac{1}{a^n}\)</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- БЛОК 2: КОРНИ -->
+  <section class="card">
+    <h2>Квадратные корни</h2>
+    <div class="definition">
+      <strong>Арифметический квадратный корень</strong> из числа \(a\) — это такое неотрицательное число, квадрат которого равен \(a\). Записывается как \(\sqrt{a}\).
+      <br>Например: \(\sqrt{9} = 3\), потому что \(3^2 = 9\).
+    </div>
+
+    <div class="rule-box">
+      <span class="rule-title">Свойства корней</span>
+      <ul>
+        <li><strong>Корень из произведения:</strong> \(\sqrt{a \cdot b} = \sqrt{a} \cdot \sqrt{b}\)</li>
+        <li><strong>Корень из дроби:</strong> \(\sqrt{\frac{a}{b}} = \frac{\sqrt{a}}{\sqrt{b}}\)</li>
+        <li><strong>Квадрат корня:</strong> \((\sqrt{a})^2 = a\) (квадрат «съедает» корень).</li>
+        <li><strong>Корень из квадрата:</strong> \(\sqrt{a^2} = |a|\) (модуль!).</li>
+        <li><strong>Сложение/вычитание:</strong> \(\sqrt{a} + \sqrt{a} = 2\sqrt{a}\) (складывать можно только одинаковые корни).</li>
+        <li><strong>Умножение одинаковых корней:</strong> \(\sqrt{a} \cdot \sqrt{a} = a\). То есть корни «самоуничтожаются».</li>
+      </ul>
+    </div>
+
+    <h3>Таблица квадратов (от 1 до 40)</h3>
+    <div class="table-wrap">
+      <table class="squares">
+        <tr>
+          <th>a</th>
+          <th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th>
+          <th>11</th><th>12</th><th>13</th><th>14</th><th>15</th><th>16</th><th>17</th><th>18</th><th>19</th><th>20</th>
+          <th>21</th><th>22</th><th>23</th><th>24</th><th>25</th><th>26</th><th>27</th><th>28</th><th>29</th><th>30</th>
+          <th>31</th><th>32</th><th>33</th><th>34</th><th>35</th><th>36</th><th>37</th><th>38</th><th>39</th><th>40</th>
+        </tr>
+        <tr>
+          <td>a²</td>
+          <td>1</td><td>4</td><td>9</td><td>16</td><td>25</td><td>36</td><td>49</td><td>64</td><td>81</td><td>100</td>
+          <td>121</td><td>144</td><td>169</td><td>196</td><td>225</td><td>256</td><td>289</td><td>324</td><td>361</td><td>400</td>
+          <td>441</td><td>484</td><td>529</td><td>576</td><td>625</td><td>676</td><td>729</td><td>784</td><td>841</td><td>900</td>
+          <td>961</td><td>1024</td><td>1089</td><td>1156</td><td>1225</td><td>1296</td><td>1369</td><td>1444</td><td>1521</td><td>1600</td>
+        </tr>
+      </table>
+    </div>
+  </section>
+
+  <!-- БЛОК 3: ФОРМУЛЫ СОКРАЩЁННОГО УМНОЖЕНИЯ -->
+  <section class="card">
+    <h2>Формулы сокращённого умножения (ФСУ)</h2>
+    <p>Эти формулы нужно знать наизусть, они часто встречаются в преобразованиях.</p>
+
+    <div class="rule-box">
+      <ul>
+        <li><strong>Квадрат суммы:</strong> \((a + b)^2 = a^2 + 2ab + b^2\)</li>
+        <li><strong>Квадрат разности:</strong> \((a - b)^2 = a^2 - 2ab + b^2\)</li>
+        <li><strong>Разность квадратов:</strong> \(a^2 - b^2 = (a - b)(a + b)\)</li>
+        <li><strong>Куб суммы:</strong> \((a + b)^3 = a^3 + 3a^2b + 3ab^2 + b^3\)</li>
+        <li><strong>Куб разности:</strong> \((a - b)^3 = a^3 - 3a^2b + 3ab^2 - b^3\)</li>
+        <li><strong>Сумма кубов:</strong> \(a^3 + b^3 = (a + b)(a^2 - ab + b^2)\)</li>
+        <li><strong>Разность кубов:</strong> \(a^3 - b^3 = (a - b)(a^2 + ab + b^2)\)</li>
+      </ul>
+    </div>
+    
+    <div class="rule-box">
+      <span class="rule-title">Свойства умножения</span>
+      <ul>
+        <li><strong>Переместительное:</strong> \(a \cdot b = b \cdot a\)</li>
+        <li><strong>Сочетательное:</strong> \((a \cdot b) \cdot c = a \cdot (b \cdot c)\)</li>
+        <li><strong>Распределительное:</strong> \(a \cdot (b + c) = ab + ac\)</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- БЛОК 4: ПРИМЕРЫ ИЗ ЧЕРНОГО ФАЙЛА -->
+  <section class="card">
+    <h2>Примеры решения задач</h2>
+    
+    <!-- Пример 1 -->
+    <div class="task">
+      <p class="task-title">Пример 1. Сложение и вычитание с корнями</p>
+      <p>Вычислите: \(\frac{3^2}{2} + \frac{\sqrt{64}}{4} - \frac{5}{2}\).</p>
+      <div class="solution-steps">
+        <p><span class="step-num">1.</span> \(3^2 = 9\). Получаем \(\frac{9}{2}\).</p>
+        <p><span class="step-num">2.</span> \(\sqrt{64} = 8\). Получаем \(\frac{8}{4} = 2\).</p>
+        <p><span class="step-num">3.</span> \(\frac{9}{2} + 2 - \frac{5}{2} = 4,5 + 2 - 2,5 = 4\).</p>
+        <div class="answer">Ответ: 4</div>
+      </div>
+    </div>
+
+    <!-- Пример 2 -->
+    <div class="task">
+      <p class="task-title">Пример 2. Отрицательная степень и корни</p>
+      <p>Вычислите: \(\frac{2^3 - \sqrt{49}}{3} + \left(\frac{1}{2}\right)^{-2}\).</p>
+      <div class="solution-steps">
+        <p><span class="step-num">1.</span> \(2^3 = 8\), \(\sqrt{49} = 7\). Числитель: \(8 - 7 = 1\). Дробь равна \(\frac{1}{3}\).</p>
+        <p><span class="step-num">2.</span> \(\left(\frac{1}{2}\right)^{-2} = 2^2 = 4\).</p>
+        <p><span class="step-num">3.</span> \(\frac{1}{3} + 4 = 4\frac{1}{3}\).</p>
+        <div class="answer">Ответ: \(4\frac{1}{3}\) (или 13/3)</div>
+      </div>
+    </div>
+
+    <!-- Пример 3 -->
+    <div class="task">
+      <p class="task-title">Пример 3. Многоэтажная дробь с корнем</p>
+      <p>Вычислите: \(\frac{\sqrt{75} - \sqrt{12}}{\sqrt{3}} + \left(\frac{2}{3}\right)^{-2}\).</p>
+      <div class="solution-steps">
+        <p><span class="step-num">1.</span> \(\sqrt{75} = \sqrt{25 \cdot 3} = 5\sqrt{3}\); \(\sqrt{12} = \sqrt{4 \cdot 3} = 2\sqrt{3}\).</p>
+        <p><span class="step-num">2.</span> Числитель: \(5\sqrt{3} - 2\sqrt{3} = 3\sqrt{3}\).</p>
+        <p><span class="step-num">3.</span> Деление: \(\frac{3\sqrt{3}}{\sqrt{3}} = 3\) (корни самоуничтожились!).</p>
+        <p><span class="step-num">4.</span> \(\left(\frac{2}{3}\right)^{-2} = \left(\frac{3}{2}\right)^2 = \frac{9}{4} = 2,25\).</p>
+        <p><span class="step-num">5.</span> \(3 + 2,25 = 5,25\).</p>
+        <div class="answer">Ответ: 5,25</div>
+      </div>
+    </div>
+
+    <!-- Пример 4 -->
+    <div class="task">
+      <p class="task-title">Пример 4. Квадрат разности с корнями (ФСУ)</p>
+      <p>Вычислите: \(\frac{(\sqrt{18} - \sqrt{8})^2}{2^{-1}} + \frac{3^{-2}}{\frac{1}{27}}\).</p>
+      <div class="solution-steps">
+        <p><span class="step-num">1.</span> Квадрат разности: \((\sqrt{18} - \sqrt{8})^2 = 18 - 2\sqrt{18 \cdot 8} + 8 = 26 - 2\sqrt{144} = 26 - 24 = 2\).</p>
+        <p><span class="step-num">2.</span> Знаменатель: \(2^{-1} = \frac{1}{2}\).</p>
+        <p><span class="step-num">3.</span> Первая дробь: \(2 : \frac{1}{2} = 4\).</p>
+        <p><span class="step-num">4.</span> Вторая часть: \(3^{-2} = \frac{1}{9}\). \(\frac{1}{9} : \frac{1}{27} = \frac{1}{9} \cdot 27 = 3\).</p>
+        <p><span class="step-num">5.</span> \(4 + 3 = 7\).</p>
+        <div class="answer">Ответ: 7</div>
+      </div>
+    </div>
+
+    <!-- Пример 5 -->
+    <div class="task">
+      <p class="task-title">Пример 5. Свойства степеней и корней</p>
+      <p>Вычислите: \(\frac{\sqrt{144} - 2^3}{\frac{3}{2}} + \left(\frac{2}{3}\right)^2\).</p>
+      <div class="solution-steps">
+        <p><span class="step-num">1.</span> \(\sqrt{144} = 12\), \(2^3 = 8\). Числитель: \(12 - 8 = 4\).</p>
+        <p><span class="step-num">2.</span> Деление на \(\frac{3}{2}\): \(4 : \frac{3}{2} = 4 \cdot \frac{2}{3} = \frac{8}{3}\).</p>
+        <p><span class="step-num">3.</span> Квадрат дроби: \(\left(\frac{2}{3}\right)^2 = \frac{4}{9}\).</p>
+        <p><span class="step-num">4.</span> Сложение: \(\frac{8}{3} + \frac{4}{9} = \frac{24}{9} + \frac{4}{9} = \frac{28}{9} = 3\frac{1}{9}\).</p>
+        <div class="answer">Ответ: \(\frac{28}{9}\) (или \(3\frac{1}{9}\))</div>
+      </div>
+    </div>
+
+    <!-- Пример 6 -->
+    <div class="task">
+      <p class="task-title">Пример 6. Сложная многоэтажная дробь</p>
+      <p>Вычислите: \(\frac{3^{-2} + \frac{1}{6}}{\frac{5}{18}} + \sqrt{49}\).</p>
+      <div class="solution-steps">
+        <p><span class="step-num">1.</span> \(3^{-2} = \frac{1}{9}\). \(\frac{1}{9} + \frac{1}{6} = \frac{2}{18} + \frac{3}{18} = \frac{5}{18}\).</p>
+        <p><span class="step-num">2.</span> Деление: \(\frac{\frac{5}{18}}{\frac{5}{18}} = 1\).</p>
+        <p><span class="step-num">3.</span> \(\sqrt{49} = 7\).</p>
+        <p><span class="step-num">4.</span> \(1 + 7 = 8\).</p>
+        <div class="answer">Ответ: 8</div>
+      </div>
+    </div>
+    
+  </section>
+
+<!-- ПЕРЕХОД К ПРАКТИКЕ -->
+  <section class="practice-banner">
+    <div>
+      <strong>Пора проверить себя?</strong>
+      <p>Перейди к самостоятельной работе по произвольным треугольникам.</p>
+    </div>
+    <a class="practice-button" href="algebra-task-8-practice.html">К практике →</a>
+  </section>
+
+  <div class="footer">Мат+ · Подготовка к ОГЭ</div>
+</main>
+
+  <script src="supabase-config.js"></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <script src="auth.js" defer></script>
+</body>
+</html>

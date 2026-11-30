@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Практикум: Графики функций | Мат+</title>
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%231C393F'/><text x='50' y='55' font-family='Segoe UI, Arial, sans-serif' font-size='55' font-weight='bold' fill='%23F7E5C1' text-anchor='middle' dominant-baseline='central'>М+</text></svg>" />
+
+  <style>
+    :root {
+      --paper: #F7E5C1; --gold: #B8A85D; --dark: #1C393F; --cream: #FFF9ED; --sage: #78918A; --border: #E1D3B2;
+      --blue: #2563eb; --red: #e11d48; --green: #059669; --purple: #7c3aed; --orange: #ea580c;
+      --font: "Segoe UI", Roboto, Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; }
+    html { scroll-behavior: smooth; }
+    
+    body {
+      background: var(--cream);
+      color: var(--dark);
+      font: 16px/1.7 var(--font);
+      line-height: 1.7;
+    }
+    
+    a { color: inherit; text-decoration: none; }
+    a:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; border-radius: 6px; }
+
+    /* Шапка сайта */
+    .topbar { background: var(--dark); color: var(--cream); padding: 14px 5%; }
+    .topbar-inner { max-width: 1050px; margin: auto; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    .brand { font-weight: 800; font-size: 17px; }
+    .top-link { color: var(--cream); border: 1px solid rgba(255,255,255,.35); border-radius: 10px; padding: 7px 13px; font-size: 14px; transition: 0.2s; }
+    .top-link:hover { background: rgba(255,255,255,.12); }
+
+    .container { width: min(1000px, 92%); margin: 32px auto 70px; }
+    .breadcrumbs { color: var(--sage); font-size: 14px; margin-bottom: 14px; }
+    .breadcrumbs a:hover { text-decoration: underline; }
+
+    h1 { font-size: clamp(30px, 5vw, 42px); line-height: 1.2; margin: 0 0 12px; }
+    .subtitle { color: #536a68; font-size: 17px; margin: 0 0 25px; }
+
+    /* Общие стили для кнопок и селектов */
+    button, select, input[type=number] {
+      font: inherit; color: inherit; background: #fff; border: 2px solid var(--border);
+      border-radius: 10px; padding: 8px 14px; cursor: pointer; transition: 0.2s;
+      font-weight: 600;
+    }
+    button:hover, select:hover { border-color: var(--gold); }
+    button.p { background: var(--dark); border-color: var(--dark); color: var(--cream); }
+    button.p:hover { background: #111; border-color: #111; }
+    button:disabled { opacity: .5; cursor: not-allowed; }
+
+    /* Панель управления */
+    .controls { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 20px; align-items: center; }
+
+    /* Навигация по заданиям */
+    #nv { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 20px; }
+    #nv button { width: 40px; padding: 6px 0; text-align: center; border-radius: 8px; border: 2px solid var(--border); background: #fff; font-weight: bold; }
+    #nv button.y { background: #eff6ff; border-color: var(--blue); color: var(--blue); }
+    #nv button.g1 { background: #f0fdf4; border-color: var(--green); color: var(--green); }
+    #nv button.g0 { background: #fff1f2; border-color: var(--red); color: var(--red); }
+    #nv button.on { box-shadow: 0 0 0 3px var(--gold); }
+
+    /* Карточки */
+    .card {
+      background: #fff; border: 1px solid var(--border); border-radius: 18px;
+      padding: clamp(18px, 4vw, 30px); margin-bottom: 22px;
+      box-shadow: 0 4px 16px rgba(28,57,63,.045);
+    }
+    .hd { font-weight: 800; font-size: 20px; margin-bottom: 12px; color: var(--dark); }
+
+    /* Сетка графиков */
+    .gs { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 15px; margin: 20px 0; }
+    .gs > div { text-align: center; font-weight: bold; font-size: 18px; color: var(--gold); }
+    .gs svg {
+      width: 100%; max-width: 240px; display: block; margin: 10px auto;
+      background: #fff; border: 1px solid var(--border); border-radius: 12px;
+    }
+
+    /* Радиокнопки (выбор соответствия) */
+    .ar { display: flex; gap: 10px; align-items: center; margin: 12px 0; flex-wrap: wrap; }
+    .ar b { font-size: 18px; color: var(--gold); width: 20px; }
+    .ar label {
+      padding: 6px 14px; border: 2px solid var(--border); border-radius: 8px; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px; background: #fff;
+      font-weight: 600; transition: 0.2s;
+    }
+    .ar label:hover { border-color: var(--gold); }
+    .ar input[type="radio"] { accent-color: var(--blue); width: 16px; height: 16px; margin: 0; }
+
+    /* Нижняя панель кнопок */
+    .row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 20px; align-items: center; }
+
+    /* Результаты */
+    .f1 { color: var(--green); font-weight: bold; }
+    .f0 { color: var(--red); font-weight: bold; }
+    .sol { color: var(--sage); font-size: 14px; line-height: 1.5; margin-top: 8px; }
+    
+    .t {
+      border: 2px dashed var(--gold); background: #fffdf7;
+      border-radius: 12px; padding: 16px; margin-top: 16px;
+    }
+    details { margin: 12px 0; background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 12px; }
+    details summary { cursor: pointer; font-weight: bold; outline: none; }
+    details summary::-webkit-details-marker { color: var(--gold); }
+
+    .footer { text-align: center; color: var(--sage); font-size: 13px; margin-top: 28px; }
+  </style>
+</head>
+
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">Мат+ · Практикум</div>
+    <a class="top-link" href="algebra-task-11.html">← К теории</a>
+  </div>
+</header>
+
+<main class="container">
+  <div class="breadcrumbs">
+    <a href="../index.html">Главная</a> /
+    <a href="algebra.html">Алгебра</a> /
+    <a href="algebra-task-11.html">Задание 11</a> /
+    Практика
+  </div>
+
+  <h1>Тренажёр: Графики функций</h1>
+  <p class="subtitle">Авторские задания в формате ОГЭ. Установи соответствие между графиками и формулами.</p>
+
+  <div class="controls">
+    <button onclick="T=[];draw()">Сброс / Меню</button>
+  </div>
+
+  <div id="nv"></div>
+  <div id="tk"></div>
+
+  <div class="footer">Мат+ · Подготовка к ОГЭ</div>
+</main>
+
+<script>
+const $=s=>document.querySelector(s),LT='АБВ';
+let R,T=[],A=[],C=[],i=0,msg='';
+
+const rng=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const pick=a=>a[Math.floor(R()*a.length)],shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const mn=v=>v<0?'−':'',ab=Math.abs,nf=v=>String(v).replace('.',','),cf=v=>ab(v)==1?'':nf(ab(v)),sg=v=>v>0?'> 0':'< 0';
+
+const F={
+  lin:{y:(o,x)=>o.k*x+o.b,tx:o=>`y = ${mn(o.k)}${cf(o.k)}x ${o.b<0?'−':'+'} ${ab(o.b)}`,cd:o=>`k ${sg(o.k)}, b ${sg(o.b)}`,
+    rs:o=>`k ${sg(o.k)}: прямая ${o.k>0?'возрастает':'убывает'}; b ${sg(o.b)}: пересекает ось Y ${o.b>0?'выше':'ниже'} нуля`},
+  par:{y:(o,x)=>o.a*x*x+o.b*x+o.c,tx:o=>`y = ${mn(o.a)}${cf(o.a)}x²${o.b?(o.b<0?' − ':' + ')+(ab(o.b)==1?'':ab(o.b))+'x':''} ${o.c<0?'−':'+'} ${ab(o.c)}`,cd:o=>`a ${sg(o.a)}, c ${sg(o.c)}`,
+    rs:o=>`a ${sg(o.a)}: ветви ${o.a>0?'вверх':'вниз'}; c ${sg(o.c)}: пересекает ось Y ${o.c>0?'выше':'ниже'} нуля`},
+  hyp:{y:(o,x)=>o.k/x,tx:o=>`y = ${mn(o.k)}${ab(o.k)}/x`,rs:o=>`k ${sg(o.k)}: ветви гиперболы в ${o.k>0?'I и III':'II и IV'} четвертях`},
+  sqrt:{y:(o,x)=>o.k*Math.sqrt(x),tx:o=>`y = ${mn(o.k)}${cf(o.k)}√x`,rs:o=>`k ${sg(o.k)}: ветвь корня в ${o.k>0?'I':'IV'} четверти, ${o.k>0?'растёт вверх':'уходит вниз'}`}
+};
+
+const S2=()=>R()<.5?1:-1;
+
+const G={
+  lin:s=>({f:'lin',k:s*pick([.5,1,2,3]),b:S2()*pick([1,2,3,4])}),
+  par:(sa,sc)=>{sc=sc||S2();for(;;){const a=sa*pick([.5,1,2]),b=pick([-4,-2,0,0,2,4]),c=sc*pick([1,2,3,4]),x0=-b/(2*a),y0=c-b*b/(4*a);if(ab(x0)<=4&&ab(y0)<=5)return{f:'par',a,b,c}}},
+  hyp:s=>({f:'hyp',k:s*pick([1,2,3,4,6])}),
+  sqrt:s=>({f:'sqrt',k:s*pick([.5,1,2,3])})
+};
+
+const tri=()=>shuf([[1,1],[1,-1],[-1,1],[-1,-1]]).slice(0,3);
+
+function gen(m){
+  if(m=='all')m=pick(['lin','par','mix','hs','sig']);
+  const sig=m=='sig',fam=sig?pick(['lin','par']):m;let fs;
+  
+  if(fam=='lin')fs=tri().map(([s,b])=>({f:'lin',k:s*pick([.5,1,2,3]),b:b*pick([1,2,3,4])}));
+  else if(fam=='par')fs=tri().map(([a,c])=>G.par(a,c));
+  else if(fam=='hs'){const w=pick(['hyp','sqrt']),o=w=='hyp'?'sqrt':'hyp';fs=[G[w](1),G[w](-1),pick([()=>G.lin(S2()),()=>G.par(S2()),()=>G[o](S2())])()]}
+  else fs=shuf(['lin','par','hyp','sqrt']).slice(0,3).map(f=>G[f](S2()));
+  
+  fs=shuf(fs);const od=shuf([0,1,2]);
+  return{
+    fs,o:od.map(j=>sig?F[fs[j].f].cd(fs[j]):F[fs[j].f].tx(fs[j])),
+    ans:fs.map((_,j)=>od.indexOf(j)),
+    q:sig?`Установите соответствие между графиками функций и знаками коэффициентов ${fam=='lin'?'k и b':'a и c'} в формуле ${fam=='lin'?'y = kx + b':'y = ax² + bx + c'}.`:'Установите соответствие между графиками функций и формулами, которые их задают.'
+  }
+}
+
+function svg(o){
+  const u=14,P=x=>90+x*u,Q=y=>90-y*u;let s='<svg viewBox="0 0 180 180">';
+  // Сетка
+  for(let k=-6;k<=6;k++)s+=`<path d="M${P(k)} 0V180M0 ${Q(k)}H180" stroke="#E1D3B2" stroke-width=".8"/>`;
+  // Оси
+  s+=`<path d="M0 90H177M90 180V3" stroke="#1C393F" stroke-width="1.5"/><path d="M178 90l-5-3v6zM90 2l-3 5h6z" fill="#1C393F"/>`;
+  // Подписи осей
+  s+=`<g font-size="10" font-weight="bold" fill="#1C393F"><text x="170" y="105">x</text><text x="96" y="12">y</text><text x="${P(1)-2}" y="105">1</text><text x="78" y="${Q(1)+4}">1</text><text x="81" y="105">0</text></g>`;
+  
+  // Сама функция
+  let d='',pen=0;
+  for(let x=o.f=='sqrt'?0:-6.4;x<=6.4;x+=.025){
+    const y=F[o.f].y(o,x);
+    if(isFinite(y)&&ab(y)<12&&!(o.f=='hyp'&&ab(x)<.02)){
+      d+=(pen?'L':'M')+P(x).toFixed(1)+' '+Q(y).toFixed(1);pen=1
+    }else pen=0
+  }
+  return s+`<path d="${d}" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/></svg>`
+}
+
+const ok=k=>T[k].ans.every((a,j)=>A[k][j]==a);
+const ra=t=>t.ans.map((a,j)=>LT[j]+'–'+(a+1)).join(', ');
+
+function nav(){
+  $('#nv').innerHTML=T.map((_,k)=>`<button class="${k==i?'on ':''}${C[k]?'g'+(ok(k)?1:0):A[k].some(x=>x>=0)?'y':''}" onclick="i=${k};msg='';draw()">${k+1}</button>`).join('')
+}
+
+function ex(t){return t.fs.map((f,j)=>`${LT[j]} → ${t.ans[j]+1}) ${t.o[t.ans[j]]}. ${F[f.f].rs(f)}`).join('<br>')}
+
+function draw(){
+  if(!T.length){
+    $('#nv').innerHTML='';
+    $('#tk').innerHTML=`
+    <div class="card">
+      <div class="hd">Настройка тренировки</div>
+      <p>Тип заданий: 
+        <select id="md" style="width:100%; max-width:300px;">
+          <option value="all">Все типы вперемешку</option>
+          <option value="lin">Прямые y = kx + b</option>
+          <option value="par">Параболы</option>
+          <option value="mix">Разные функции</option>
+          <option value="hs">Гипербола и корень</option>
+          <option value="sig">Знаки коэффициентов</option>
+        </select>
+      </p>
+      <p>Количество заданий: 
+        <select id="cn">
+          <option>10</option>
+          <option selected>15</option>
+          <option>20</option>
+          <option>30</option>
+          <option>50</option>
+        </select>
+      </p>
+      <p>Вариант №: 
+        <input type="number" id="sd" value="1" min="1" style="width:90px"> 
+        <button onclick="$('#sd').value=1+Math.floor(Math.random()*9999)">🎲 случайный</button>
+      </p>
+      <button class="p" onclick="go()" style="margin-top:10px;">Начать тренировку</button>
+      
+      <details>
+        <summary>Памятка по теории</summary>
+        <div class="sol" style="margin-top: 10px;">
+          <p><b>y = kx + b:</b> k > 0 — возрастает, k < 0 — убывает; b — точка пересечения с осью Y.</p>
+          <p><b>y = ax² + bx + c:</b> a > 0 — ветви вверх, a < 0 — вниз; c — пересечение с осью Y; вершина x₀ = −b/2a.</p>
+          <p><b>y = k/x:</b> k > 0 — I и III четверти, k < 0 — II и IV; чем больше |k|, тем дальше ветви от центра.</p>
+          <p><b>y = k√x:</b> k > 0 — I четверть, k < 0 — IV; чем больше |k|, тем круче.</p>
+        </div>
+      </details>
+    </div>`;
+    return
+  }
+
+  const t=T[i],d=C[i];
+  let h=`<div class="card"><div class="hd">Задание ${i+1} из ${T.length}</div><p>${t.q}</p>
+  <div class="gs">${t.fs.map((f,j)=>`<div><b>${LT[j]})</b>${svg(f)}</div>`).join('')}</div>
+  <p>${t.o.map((o,j)=>`<b>${j+1})</b> ${o}`).join('<br>')}</p>`+
+  t.fs.map((_,j)=>`<div class="ar"><b>${LT[j]}</b>${[0,1,2].map(l=>`<label><input type="radio" name="r${j}" value="${l}" ${A[i][j]===l?'checked':''} ${d?'disabled':''}> ${l+1}</label>`).join('')}</div>`).join('')+
+  `<div class="row"><button onclick="i--;draw()" ${i?'':'disabled'}>← Назад</button>${d?'':'<button class="p" onclick="chk()">Проверить</button>'}<button onclick="${i<T.length-1?'i++;draw()':'fin()'}">${i<T.length-1?'Далее →':'Завершить'}</button></div><div class="f0">${msg}</div>`;
+  
+  if(d)h+=`<div class="t"><b class="f${ok(i)?1:0}">${ok(i)?'✓ Верно!':'✗ Неверно. Правильный ответ: '+ra(t)}</b><br><span class="sol">${ex(t)}</span></div>`;
+  
+  $('#tk').innerHTML=h+'</div>';
+  nav()
+}
+
+function go(){
+  const m=$('#md').value,n=+$('#cn').value,s=+$('#sd').value||1;
+  T=[];
+  for(let k=0;k<n;k++){R=rng(s*1000+k+1);T.push(gen(m))}
+  A=T.map(()=>[-1,-1,-1]);
+  C=T.map(()=>0);
+  i=0;msg='';draw()
+}
+
+function chk(){
+  if(A[i].some(x=>x<0)){msg='Выбери номер формулы для каждого графика.';draw();return}
+  msg='';C[i]=1;draw()
+}
+
+function fin(){
+  const s=T.filter((_,k)=>ok(k)).length;
+  $('#nv').innerHTML='';
+  $('#tk').innerHTML=`<div class="card"><div class="hd">Результат: ${s} из ${T.length} · ${Math.round(s/T.length*100)} %</div><p>Ошибки или пропуски: ${T.map((_,k)=>k+1).filter(k=>!ok(k-1)).join(', ')||'нет'}.</p><button class="p" onclick="T=[];draw()">Новая тренировка</button></div>`+
+  T.map((t,k)=>`<details ${ok(k)?'':'open'}><summary>${ok(k)?'✅':'❌'} Задание ${k+1}</summary><div class="gs">${t.fs.map((f,j)=>`<div><b>${LT[j]})</b>${svg(f)}</div>`).join('')}</div><p>${t.o.map((o,j)=>`<b>${j+1})</b> ${o}`).join('<br>')}</p><p>Твой ответ: <b>${A[k].map((a,j)=>LT[j]+'–'+(a<0?'?':a+1)).join(', ')}</b> · Верно: <b>${ra(t)}</b></p><p class="sol">${ex(t)}</p></details>`).join('')
+}
+
+document.addEventListener('change',e=>{
+  if(e.target.type=='radio'&&T.length){A[i][+e.target.name.slice(1)]=+e.target.value;nav()}
+});
+
+draw();
+</script>
+</body>
+</html>

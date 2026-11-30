@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Равнобедренный и равносторонний треугольники | Мат+</title>
+
+  <style>
+    :root {
+      --paper: #F7E5C1;
+      --gold: #B8A85D;
+      --dark: #1C393F;
+      --cream: #FFF9ED;
+      --sage: #78918A;
+      --border: #E1D3B2;
+      --blue: #2563eb;
+      --red: #e11d48;
+      --green: #059669;
+      --purple: #7c3aed;
+      --orange: #ea580c;
+      --pink: #db2777;
+      --font: "Segoe UI", Roboto, Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--cream);
+      color: var(--dark);
+      font-family: var(--font);
+      line-height: 1.7;
+    }
+
+    a { color: inherit; }
+    a:focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 3px;
+      border-radius: 6px;
+    }
+
+    .topbar {
+      background: var(--dark);
+      color: var(--cream);
+      padding: 14px 5%;
+    }
+
+    .topbar-inner {
+      max-width: 1050px;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand { font-weight: 800; font-size: 17px; }
+
+    .top-link {
+      text-decoration: none;
+      color: var(--cream);
+      border: 1px solid rgba(255,255,255,.35);
+      border-radius: 10px;
+      padding: 7px 13px;
+      font-size: 14px;
+    }
+
+    .top-link:hover { background: rgba(255,255,255,.12); }
+
+    .container {
+      width: min(1000px, 92%);
+      margin: 32px auto 70px;
+    }
+
+    .breadcrumbs {
+      color: var(--sage);
+      font-size: 14px;
+      margin-bottom: 14px;
+    }
+
+    .breadcrumbs a { text-decoration: none; }
+    .breadcrumbs a:hover { text-decoration: underline; }
+
+    h1 {
+      font-size: clamp(30px, 5vw, 42px);
+      line-height: 1.2;
+      margin: 0 0 12px;
+    }
+
+    h2 {
+      font-size: clamp(21px, 3vw, 26px);
+      line-height: 1.3;
+      margin: 0 0 18px;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    h2::before {
+      content: "";
+      flex: 0 0 5px;
+      height: 27px;
+      border-radius: 5px;
+      background: var(--gold);
+    }
+
+    h3 { font-size: 17px; margin: 5px 0 12px; }
+    p { margin: 10px 0; }
+
+    .subtitle {
+      color: #536a68;
+      font-size: 17px;
+      margin: 0 0 25px;
+    }
+
+    .card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: clamp(18px, 4vw, 30px);
+      margin-bottom: 22px;
+      box-shadow: 0 4px 16px rgba(28,57,63,.045);
+      min-width: 0;
+    }
+
+    .definition {
+      background: var(--cream);
+      border-left: 4px solid var(--gold);
+      padding: 15px 18px;
+      border-radius: 0 12px 12px 0;
+      font-size: 16px;
+    }
+
+    .blue { color: var(--blue); font-weight: 700; }
+    .red { color: var(--red); font-weight: 700; }
+    .green { color: var(--green); font-weight: 700; }
+    .purple { color: var(--purple); font-weight: 700; }
+    .orange { color: var(--orange); font-weight: 700; }
+    .pink { color: var(--pink); font-weight: 700; }
+
+    .diagram {
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 14px;
+      min-width: 0;
+      text-align: center;
+    }
+
+    .diagram svg {
+      display: block;
+      width: 100%;
+      max-width: 430px;
+      height: auto;
+      margin: auto;
+      overflow: visible;
+    }
+
+    .caption {
+      margin-top: 8px;
+      font-size: 14px;
+      color: #536a68;
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      margin-top: 18px;
+      padding: 14px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+    }
+
+    .swatch {
+      width: 23px;
+      height: 5px;
+      border-radius: 5px;
+      flex-shrink: 0;
+    }
+
+    .properties {
+      list-style: none;
+      padding: 0;
+      margin: 20px 0 0;
+      display: grid;
+      gap: 12px;
+    }
+
+    .properties li {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      padding: 13px 15px;
+      border-radius: 12px;
+      background: #fff;
+      border: 1px solid #eee5d2;
+    }
+
+    .number {
+      display: flex;
+      flex: 0 0 29px;
+      width: 29px;
+      height: 29px;
+      align-items: center;
+      justify-content: center;
+      border-radius: 9px;
+      background: var(--paper);
+      font-weight: 800;
+    }
+
+    .diagram-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 18px;
+    }
+
+    .diagram-grid .diagram:last-child:nth-child(odd) { grid-column: 1 / -1; }
+
+    .formula {
+      display: inline-block;
+      margin: 12px 0 4px;
+      padding: 10px 14px;
+      border: 2px solid var(--green);
+      background: #f0fdf4;
+      border-radius: 11px;
+      font-size: clamp(17px, 3vw, 22px);
+      font-weight: 800;
+      color: var(--dark);
+      max-width: 100%;
+      overflow-wrap: anywhere;
+    }
+
+    .blue-formula {
+      border-color: var(--blue);
+      background: #eff6ff;
+    }
+
+    .purple-formula {
+      border-color: var(--purple);
+      background: #f5f3ff;
+    }
+
+    .fraction {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 4px;
+      line-height: 1.15;
+    }
+    .fraction span:first-child { border-bottom: 2px solid currentColor; padding: 0 3px 2px; }
+    .fraction span:last-child { padding-top: 2px; }
+
+    .note {
+      background: #f5f3ff;
+      border-left: 4px solid var(--purple);
+      padding: 13px 16px;
+      border-radius: 0 11px 11px 0;
+      margin-top: 16px;
+    }
+
+    .task {
+      padding: 0 0 25px;
+      margin: 0 0 25px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .task:last-child {
+      padding-bottom: 0;
+      margin-bottom: 0;
+      border-bottom: none;
+    }
+
+    .task-title { font-weight: 800; color: var(--orange); }
+
+    .solution {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr);
+      align-items: center;
+      gap: 18px;
+      margin-top: 12px;
+    }
+
+    .solution-steps {
+      background: var(--cream);
+      border-radius: 12px;
+      padding: 16px;
+      min-width: 0;
+    }
+
+    .solution-steps p { margin: 5px 0; }
+
+    .answer {
+      display: inline-block;
+      background: #dcfce7;
+      color: #166534;
+      border: 1px solid #86d7a2;
+      border-radius: 9px;
+      padding: 5px 12px;
+      font-weight: 800;
+      margin-top: 10px;
+    }
+
+    .practice-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+      background: var(--dark);
+      color: var(--cream);
+      border-radius: 16px;
+      padding: 22px;
+      margin-top: 26px;
+    }
+
+    .practice-banner p {
+      margin: 5px 0 0;
+      color: #e0e8e4;
+      font-size: 14px;
+    }
+
+    .practice-button {
+      display: inline-block;
+      text-decoration: none;
+      background: var(--paper);
+      color: var(--dark);
+      border-radius: 11px;
+      padding: 11px 17px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .practice-button:hover { background: #f2dba8; }
+
+    .footer {
+      text-align: center;
+      color: var(--sage);
+      font-size: 13px;
+      margin-top: 28px;
+    }
+
+    @media (max-width: 680px) {
+      .container { margin-top: 22px; }
+      .diagram-grid,
+      .solution { grid-template-columns: 1fr; }
+      .solution .diagram { order: -1; }
+      .topbar-inner { align-items: flex-start; }
+    }
+
+    .sqrt { display: inline-block; border-top: 2px solid currentColor; padding: 0 4px; margin-left: 1px; }
+    .link-note a { font-weight: 700; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+
+  </style>
+</head>
+
+<body data-access-type="topic" data-access-key="triangles-isosceles">
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">Мат+ · ОГЭ</div>
+    <a class="top-link" href="geometry.html">← К геометрии</a>
+  </div>
+</header>
+
+<main class="container">
+  <div class="breadcrumbs">
+    <a href="../index.html">Главная</a> /
+    <a href="geometry.html">Геометрия</a> /
+    <a href="triangles-general.html">Треугольники</a> /
+    Равнобедренный и равносторонний
+  </div>
+
+  <h1>Равнобедренный и равносторонний треугольники</h1>
+  <p class="subtitle">Определения, свойства, признаки, высота и площадь, разобранные задачи</p>
+
+  <div class="note link-note" style="margin-top:0; margin-bottom:22px;">
+    Общие свойства и формулы для <em>любых</em> треугольников (медианы, биссектрисы, площадь, теоремы синусов и косинусов, признаки равенства)
+    собраны на странице <a href="triangles-general.html">«Произвольный треугольник»</a>, а подобие — на странице
+    <a href="triangles-similar.html">«Подобные треугольники»</a>.
+  </div>
+
+  <!-- ОПРЕДЕЛЕНИЯ -->
+  <section class="card">
+    <h2>Определения</h2>
+    <div class="definition">
+      <span class="blue">Равнобедренный треугольник</span> — треугольник, у которого две стороны равны.
+      Равные стороны называют боковыми, а третью — основанием.
+    </div>
+    <div class="definition" style="margin-top:12px;">
+      <span class="green">Равносторонний треугольник</span> — треугольник, у которого все три стороны равны.
+    </div>
+
+    <div class="diagram-grid">
+      <div class="diagram">
+        <h3>Равнобедренный</h3>
+        <svg viewBox="0 0 300 190" role="img" aria-label="Равнобедренный треугольник">
+<polygon points="60,165 240,165 150,45" fill="#fff" stroke="#1C393F" stroke-width="2.5" stroke-linejoin="round"/><line x1="109.8" y1="108.6" x2="100.2" y2="101.4" stroke="#059669" stroke-width="2.5" stroke-linecap="round"/><line x1="199.8" y1="101.4" x2="190.2" y2="108.6" stroke="#059669" stroke-width="2.5" stroke-linecap="round"/><path d="M84 165 A24 24 0 0 0 74.4 145.8" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round"/><path d="M216 165 A24 24 0 0 1 225.6 145.8" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round"/><text x="93" y="96" fill="#059669" font-size="12" font-weight="700" text-anchor="middle" dominant-baseline="central" transform="rotate(-53.1 93 96)">боковая</text><text x="207" y="96" fill="#059669" font-size="12" font-weight="700" text-anchor="middle" dominant-baseline="central" transform="rotate(53.1 207 96)">боковая</text><text x="150" y="183" fill="#2563eb" font-size="12" font-weight="700" text-anchor="middle" dominant-baseline="central">основание</text><text x="45.4" y="171.5" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">A</text>
+<text x="254.6" y="171.5" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">C</text>
+<text x="150" y="29" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">B</text>
+</svg>
+        <div class="caption">AB = BC, ∠A = ∠C.</div>
+      </div>
+      <div class="diagram">
+        <h3>Равносторонний</h3>
+        <svg viewBox="0 0 300 190" role="img" aria-label="Равносторонний треугольник">
+<polygon points="70,170 230,170 150,31.4" fill="#fff" stroke="#1C393F" stroke-width="2.5" stroke-linejoin="round"/><line x1="115.2" y1="103.7" x2="104.8" y2="97.7" stroke="#e11d48" stroke-width="2.5" stroke-linecap="round"/><line x1="184.8" y1="103.7" x2="195.2" y2="97.7" stroke="#e11d48" stroke-width="2.5" stroke-linecap="round"/><line x1="150" y1="176" x2="150" y2="164" stroke="#e11d48" stroke-width="2.5" stroke-linecap="round"/><path d="M92 170 A22 22 0 0 0 81 150.9" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round"/><path d="M208 170 A22 22 0 0 1 219 150.9" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round"/><path d="M139 50.5 A22 22 0 0 0 161 50.5" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round"/><text x="56.1" y="178" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">A</text>
+<text x="243.9" y="178" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">C</text>
+<text x="150" y="15.4" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">B</text>
+</svg>
+        <div class="caption">AB = BC = AC, ∠A = ∠B = ∠C = 60°.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- РАВНОБЕДРЕННЫЙ -->
+  <section class="card">
+    <h2>Равнобедренный треугольник</h2>
+
+    <div class="diagram" style="margin-bottom:18px;">
+      <svg viewBox="0 0 300 190" role="img" aria-label="Медиана, высота и биссектриса равнобедренного треугольника">
+<polygon points="60,165 240,165 150,45" fill="#fff" stroke="#1C393F" stroke-width="2.5" stroke-linejoin="round"/><line x1="150" y1="45" x2="150" y2="165" stroke="#7c3aed" stroke-width="2.4" stroke-linecap="round"/><path d="M150 154 L161 154 L161 165" fill="none" stroke="#e11d48" stroke-width="2" stroke-linejoin="round"/><line x1="103" y1="171" x2="103" y2="159" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round"/><line x1="107" y1="171" x2="107" y2="159" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round"/><line x1="193" y1="171" x2="193" y2="159" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round"/><line x1="197" y1="171" x2="197" y2="159" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round"/><path d="M134.4 65.8 A26 26 0 0 0 150 71" fill="none" stroke="#ea580c" stroke-width="2.5" stroke-linecap="round"/><path d="M150 71 A26 26 0 0 0 165.6 65.8" fill="none" stroke="#ea580c" stroke-width="2.5" stroke-linecap="round"/><path d="M84 165 A24 24 0 0 0 74.4 145.8" fill="none" stroke="#059669" stroke-width="2.5" stroke-linecap="round"/><path d="M216 165 A24 24 0 0 1 225.6 145.8" fill="none" stroke="#059669" stroke-width="2.5" stroke-linecap="round"/><text x="150" y="181" fill="#1C393F" font-size="14" font-weight="700" text-anchor="middle" dominant-baseline="central">H</text><text x="45.4" y="171.5" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">A</text>
+<text x="254.6" y="171.5" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">C</text>
+<text x="150" y="29" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">B</text>
+</svg>
+      <div class="caption">BH — медиана, высота и биссектриса: AH = HC, BH ⟂ AC, ∠ABH = ∠HBC.</div>
+    </div>
+
+    <h3>Свойства</h3>
+    <ul class="properties" style="margin-top:0;">
+      <li><span class="number">1</span><div><strong>Боковые стороны равны.</strong><br><span class="green">AB = BC</span>.</div></li>
+      <li><span class="number">2</span><div><strong>Углы при основании равны.</strong><br><span class="blue">∠A = ∠C</span>.</div></li>
+      <li><span class="number">3</span><div><strong>Медиана, проведённая к основанию, является также высотой и биссектрисой.</strong></div></li>
+    </ul>
+
+    <h3 style="margin-top:24px;">Признаки</h3>
+    <ul class="properties" style="margin-top:0;">
+      <li><span class="number">1</span><div>Если два угла треугольника равны, то он равнобедренный. Равные стороны лежат напротив равных углов.</div></li>
+      <li><span class="number">2</span><div>Если медиана треугольника является его высотой или биссектрисой, то он равнобедренный.</div></li>
+    </ul>
+
+    <div class="note link-note">
+      Высоту к основанию находят по теореме Пифагора: h = √(b² − (a/2)²), где a — основание, b — боковая сторона.
+      Например, при b = 5 и a = 6 получаем h = √(25 − 9) = 4. Про серединный перпендикуляр, медианы и биссектрисы любого треугольника — на странице <a href="triangles-general.html">«Произвольный треугольник»</a>.
+    </div>
+  </section>
+
+  <!-- РАВНОСТОРОННИЙ -->
+  <section class="card">
+    <h2>Равносторонний треугольник</h2>
+
+    <div class="diagram" style="margin-bottom:18px;">
+      <svg viewBox="0 0 300 190" role="img" aria-label="Равносторонний треугольник с медианой BH">
+<polygon points="70,170 230,170 150,31.4" fill="#fff" stroke="#1C393F" stroke-width="2.5" stroke-linejoin="round"/><line x1="150" y1="31.4" x2="150" y2="170" stroke="#7c3aed" stroke-width="2.4" stroke-linecap="round"/><path d="M150 159 L161 159 L161 170" fill="none" stroke="#e11d48" stroke-width="2" stroke-linejoin="round"/><path d="M94 170 A24 24 0 0 0 82 149.2" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round"/><text x="109.8" y="147" fill="#2563eb" font-size="12" font-weight="700" text-anchor="middle" dominant-baseline="central">60°</text><path d="M206 170 A24 24 0 0 1 218 149.2" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round"/><text x="190.2" y="147" fill="#2563eb" font-size="12" font-weight="700" text-anchor="middle" dominant-baseline="central">60°</text><path d="M137 54 A26 26 0 0 0 150 57.4" fill="none" stroke="#ea580c" stroke-width="2.5" stroke-linecap="round"/><path d="M150 57.4 A26 26 0 0 0 163 54" fill="none" stroke="#ea580c" stroke-width="2.5" stroke-linecap="round"/><text x="136" y="83.6" fill="#ea580c" font-size="11" font-weight="700" text-anchor="middle" dominant-baseline="central">30°</text><text x="164" y="83.6" fill="#ea580c" font-size="11" font-weight="700" text-anchor="middle" dominant-baseline="central">30°</text><text x="56.1" y="178" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">A</text>
+<text x="243.9" y="178" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">C</text>
+<text x="150" y="15.4" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">B</text>
+</svg>
+      <div class="caption">Любая медиана — ещё и высота и биссектриса: BH ⟂ AC, ∠ABH = ∠HBC = 30°.</div>
+    </div>
+
+    <h3>Свойства</h3>
+    <ul class="properties" style="margin-top:0;">
+      <li><span class="number">1</span><div><strong>Все стороны равны.</strong></div></li>
+      <li><span class="number">2</span><div><strong>Все углы равны 60°.</strong></div></li>
+      <li><span class="number">3</span><div><strong>Любая медиана является также биссектрисой и высотой.</strong></div></li>
+    </ul>
+
+    <h3 style="margin-top:24px;">Признаки</h3>
+    <ul class="properties" style="margin-top:0;">
+      <li><span class="number">1</span><div>Если все три угла треугольника равны, то он равносторонний.</div></li>
+      <li><span class="number">2</span><div>Если равнобедренный треугольник имеет угол 60°, то он равносторонний.</div></li>
+    </ul>
+
+    <h3 style="margin-top:24px;">Высота и площадь</h3>
+    <p><strong>Высота (она же медиана) равностороннего треугольника со стороной a:</strong></p>
+    <div class="formula">h = <span class="fraction"><span>a · √3</span><span>2</span></span></div>
+
+    <p style="margin-top:18px;"><strong>Площадь равностороннего треугольника:</strong></p>
+    <div class="formula purple-formula">S = <span class="fraction"><span>a² · √3</span><span>4</span></span></div>
+
+    <div class="diagram" style="margin-top:18px;">
+      <svg viewBox="0 0 300 190" role="img" aria-label="Площадь равностороннего треугольника">
+<polygon points="70,170 230,170 150,31.4" fill="#fff" stroke="#1C393F" stroke-width="2.5" stroke-linejoin="round"/><line x1="150" y1="31.4" x2="150" y2="170" stroke="#7c3aed" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="5 4"/><path d="M150 159 L161 159 L161 170" fill="none" stroke="#e11d48" stroke-width="2" stroke-linejoin="round"/><line x1="115.2" y1="103.7" x2="104.8" y2="97.7" stroke="#e11d48" stroke-width="2.5" stroke-linecap="round"/><line x1="184.8" y1="103.7" x2="195.2" y2="97.7" stroke="#e11d48" stroke-width="2.5" stroke-linecap="round"/><line x1="150" y1="176" x2="150" y2="164" stroke="#e11d48" stroke-width="2.5" stroke-linecap="round"/><text x="97" y="93.2" fill="#2563eb" font-size="16" font-weight="700" text-anchor="middle" dominant-baseline="central">a</text><text x="160" y="112" fill="#7c3aed" font-size="16" font-weight="700" text-anchor="middle" dominant-baseline="central">h</text><text x="56.1" y="178" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">A</text>
+<text x="243.9" y="178" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">C</text>
+<text x="150" y="15.4" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">B</text>
+</svg>
+      <div class="caption">Подставьте h = a√3/2 в S = a · h / 2.</div>
+    </div>
+
+    <div class="note">
+      Вывод: h² = a² − (a/2)² = ¾·a², то есть h = a√3/2. Формула площади с √3 годится <strong>только</strong>
+      для равностороннего треугольника.
+    </div>
+  </section>
+
+  <!-- ЗАДАЧИ -->
+  <section class="card">
+    <h2>Примеры решения задач</h2>
+
+    <div class="task">
+      <p class="task-title">Задача 1.</p>
+      <p>В равнобедренном треугольнике ABC с основанием AC внешний угол при вершине C равен 123°. Найдите величину угла ABC. Ответ дайте в градусах.</p>
+      <div class="solution">
+        <div class="solution-steps">
+          <p>Внутренний ∠ACB и внешний угол при C — смежные: ∠ACB = 180° − 123° = 57°.</p>
+          <p>Углы при основании равны: ∠BAC = ∠ACB = 57°.</p>
+          <p>Сумма углов треугольника 180°: ∠ABC = 180° − (57° + 57°) = 66°.</p>
+          <div class="answer">Ответ: 66</div>
+        </div>
+        <div class="diagram">
+          <svg viewBox="0 0 320 190" role="img" aria-label="Равнобедренный треугольник и внешний угол при вершине C">
+<polygon points="80,150 220,150 150,42.2" fill="#fff" stroke="#1C393F" stroke-width="2.5" stroke-linejoin="round"/><line x1="220" y1="150" x2="290" y2="150" stroke="#1C393F" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="5 4"/><line x1="120" y1="99.4" x2="110" y2="92.8" stroke="#059669" stroke-width="2.5" stroke-linecap="round"/><line x1="190" y1="92.8" x2="180" y2="99.4" stroke="#059669" stroke-width="2.5" stroke-linecap="round"/><path d="M206.9 129.9 A24 24 0 0 1 244 150" fill="none" stroke="#ea580c" stroke-width="2.5" stroke-linecap="round"/><text x="243.9" y="106.1" fill="#ea580c" font-size="13" font-weight="700" text-anchor="middle" dominant-baseline="central">123°</text><path d="M136.9 62.3 A24 24 0 0 0 163.1 62.3" fill="none" stroke="#059669" stroke-width="2.5" stroke-linecap="round"/><text x="150" y="84.2" fill="#059669" font-size="16" font-weight="700" text-anchor="middle" dominant-baseline="central">?</text><text x="68" y="163" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">A</text><text x="150" y="28.2" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">B</text><text x="216" y="166" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">C</text>
+</svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="task">
+      <p class="task-title">Задача 2.</p>
+      <p>В треугольнике ABC известно, что AB = BC, ∠ABC = 108°. Найдите угол BCA. Ответ дайте в градусах.</p>
+      <div class="solution">
+        <div class="solution-steps">
+          <p>AB = BC, значит, треугольник равнобедренный с основанием AC и ∠BAC = ∠BCA.</p>
+          <p>На два угла при основании приходится 180° − 108° = 72°.</p>
+          <p>∠BCA = 72° ÷ 2 = 36°.</p>
+          <div class="answer">Ответ: 36</div>
+        </div>
+        <div class="diagram">
+          <svg viewBox="0 0 320 190" role="img" aria-label="Равнобедренный треугольник с углом 108° при вершине">
+<polygon points="70,150 250,150 160,84.6" fill="#fff" stroke="#1C393F" stroke-width="2.5" stroke-linejoin="round"/><line x1="118.5" y1="122.2" x2="111.5" y2="112.5" stroke="#059669" stroke-width="2.5" stroke-linecap="round"/><line x1="208.5" y1="112.5" x2="201.5" y2="122.2" stroke="#059669" stroke-width="2.5" stroke-linecap="round"/><path d="M140.6 98.7 A24 24 0 0 0 179.4 98.7" fill="none" stroke="#ea580c" stroke-width="2.5" stroke-linecap="round"/><text x="160" y="130.6" fill="#ea580c" font-size="13" font-weight="700" text-anchor="middle" dominant-baseline="central">108°</text><path d="M224 150 A26 26 0 0 1 229 134.7" fill="none" stroke="#059669" stroke-width="2.5" stroke-linecap="round"/><text x="206.3" y="135.8" fill="#059669" font-size="16" font-weight="700" text-anchor="middle" dominant-baseline="central">?</text><text x="54.4" y="153.8" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">A</text>
+<text x="265.6" y="153.8" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">C</text>
+<text x="160" y="68.6" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">B</text>
+</svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="task">
+      <p class="task-title">Задача 3.</p>
+      <p>Сторона равностороннего треугольника равна 16√3. Найдите медиану этого треугольника.</p>
+      <div class="solution">
+        <div class="solution-steps">
+          <p>В равностороннем треугольнике медиана BM — ещё и высота, а M — середина AC: AM = 8√3.</p>
+          <p>Из прямоугольного △ABM: BM² = AB² − AM² = (16√3)² − (8√3)² = 768 − 192 = 576.</p>
+          <p>BM = √576 = 24.</p>
+          <p>Проверка по формуле h = a√3 ÷ 2 = 16√3 · √3 ÷ 2 = 16 · 3 ÷ 2 = 24.</p>
+          <div class="answer">Ответ: 24</div>
+        </div>
+        <div class="diagram">
+          <svg viewBox="0 0 320 190" role="img" aria-label="Равносторонний треугольник и его медиана BM">
+<polygon points="75,165 245,165 160,17.8" fill="#fff" stroke="#1C393F" stroke-width="2.5" stroke-linejoin="round"/><line x1="122.7" y1="94.4" x2="112.3" y2="88.4" stroke="#e11d48" stroke-width="2.5" stroke-linecap="round"/><line x1="197.3" y1="94.4" x2="207.7" y2="88.4" stroke="#e11d48" stroke-width="2.5" stroke-linecap="round"/><line x1="160" y1="171" x2="160" y2="159" stroke="#e11d48" stroke-width="2.5" stroke-linecap="round"/><line x1="160" y1="17.8" x2="160" y2="165" stroke="#7c3aed" stroke-width="2.5" stroke-linecap="round"/><path d="M160 154 L171 154 L171 165" fill="none" stroke="#e11d48" stroke-width="2" stroke-linejoin="round"/><text x="96.7" y="79.4" fill="#2563eb" font-size="14" font-weight="700" text-anchor="middle" dominant-baseline="central">16√3</text><text x="172" y="112" fill="#7c3aed" font-size="17" font-weight="700" text-anchor="middle" dominant-baseline="central">?</text><text x="160" y="181" fill="#1C393F" font-size="13" font-weight="700" text-anchor="middle" dominant-baseline="central">M</text><text x="62" y="172.5" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">A</text>
+<text x="258" y="172.5" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">C</text>
+<text x="160" y="2.8" fill="#1C393F" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="central">B</text>
+</svg>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ПЕРЕХОД К ПРАКТИКЕ -->
+  <section class="practice-banner">
+    <div>
+      <strong>Пора проверить себя?</strong>
+      <p>Перейди к самостоятельной работе по треугольникам.</p>
+    </div>
+    <a class="practice-button" href="triangles-isosceles-practice.html">К практике →</a>
+  </section>
+
+  <div class="footer">Мат+ · Подготовка к ОГЭ</div>
+</main>
+
+  <script src="supabase-config.js"></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <script src="auth.js" defer></script>
+</body>
+</html>
