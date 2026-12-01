@@ -10,25 +10,14 @@
 
   <!-- MathJax для красивых формул -->
   <script>
-    MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] }, svg: { fontCache: 'global' } };
+    MathJax = { 
+      tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']] }, 
+      svg: { fontCache: 'global' } 
+    };
   </script>
   <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
 
   <style>
-
-        /* Стили для таблички-перехода */
-    .practice-banner { 
-      display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap; 
-      background: var(--dark); color: var(--cream); border-radius: 16px; padding: 22px; margin-top: 26px; 
-    }
-    .practice-banner p { margin: 5px 0 0; color: #e0e8e4; font-size: 14px; }
-    .practice-button { 
-      display: inline-block; text-decoration: none; background: var(--paper); color: var(--dark); 
-      border-radius: 11px; padding: 11px 17px; font-weight: 800; white-space: nowrap; transition: 0.2s; 
-    }
-    .practice-button:hover { background: #f2dba8; transform: translateY(-2px); }
-
-
     :root {
       --paper: #F7E5C1; --gold: #B8A85D; --dark: #1C393F; --cream: #FFF9ED; --sage: #78918A; --border: #E1D3B2;
       --blue: #2563eb; --red: #e11d48; --green: #059669; --purple: #7c3aed; --orange: #ea580c;
@@ -41,12 +30,14 @@
     a { color: inherit; }
     a:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; border-radius: 6px; }
 
+    /* Шапка */
     .topbar { background: var(--dark); color: var(--cream); padding: 14px 5%; }
     .topbar-inner { max-width: 1050px; margin: auto; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
     .brand { font-weight: 800; font-size: 17px; }
-    .top-link { text-decoration: none; color: var(--cream); border: 1px solid rgba(255,255,255,.35); border-radius: 10px; padding: 7px 13px; font-size: 14px; }
+    .top-link { text-decoration: none; color: var(--cream); border: 1px solid rgba(255,255,255,.35); border-radius: 10px; padding: 7px 13px; font-size: 14px; transition: background 0.2s; }
     .top-link:hover { background: rgba(255,255,255,.12); }
 
+    /* Контейнер и типографика */
     .container { width: min(1000px, 92%); margin: 32px auto 70px; }
     .breadcrumbs { color: var(--sage); font-size: 14px; margin-bottom: 14px; }
     .breadcrumbs a { text-decoration: none; }
@@ -57,7 +48,6 @@
     h2::before { content: ""; flex: 0 0 5px; height: 27px; border-radius: 5px; background: var(--gold); }
     h3 { font-size: 18px; margin: 24px 0 12px; color: var(--dark); }
     p { margin: 10px 0; }
-
     .subtitle { color: #536a68; font-size: 17px; margin: 0 0 25px; }
 
     /* Навигация */
@@ -66,8 +56,8 @@
     .task-nav span { background: var(--dark); color: var(--cream); border-color: var(--dark); font-weight: bold; }
     .task-nav a:hover { border-color: var(--gold); transform: translateY(-2px); }
 
+    /* Карточки */
     .card { background: #fff; border: 1px solid var(--border); border-radius: 18px; padding: clamp(18px, 4vw, 30px); margin-bottom: 22px; box-shadow: 0 4px 16px rgba(28,57,63,.045); min-width: 0; }
-
     .definition { background: var(--cream); border-left: 4px solid var(--gold); padding: 15px 18px; border-radius: 0 12px 12px 0; font-size: 16px; margin-bottom: 16px; }
 
     /* Блоки правил */
@@ -84,19 +74,50 @@
     .bar-part:last-child { border-right: none; }
     .bar-part.filled { background: var(--sage); }
 
-    /* Примеры */
+    /* Примеры и решения */
     .task { padding: 0 0 30px; margin: 0 0 30px; border-bottom: 1px solid var(--border); }
     .task:last-child { padding-bottom: 0; margin-bottom: 0; border-bottom: none; }
     .task-title { font-weight: 800; color: var(--orange); font-size: 16px; }
     .solution-steps { background: var(--cream); border-radius: 12px; padding: 16px; min-width: 0; margin-top: 12px; }
     .answer { display: inline-block; background: #dcfce7; color: #166534; border: 1px solid #86d7a2; border-radius: 9px; padding: 5px 12px; font-weight: 800; margin-top: 10px; }
 
-    /* Визуализация прямой */
+    /* Прямая (SVG) */
     .line-diagram { text-align: center; margin: 15px 0; background: #fff; padding: 10px; border-radius: 10px; border: 1px solid #eee5d2; }
-    .line-diagram svg { max-width: 100%; height: auto; }
+    .line-diagram svg { max-width: 100%; height: auto; display: block; margin: 0 auto; }
     
-    mjx-container { font-size: 110% !important; }
+    /* Баннер перехода */
+    .practice-banner { display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap; background: var(--dark); color: var(--cream); border-radius: 16px; padding: 22px; margin-top: 26px; }
+    .practice-banner p { margin: 5px 0 0; color: #e0e8e4; font-size: 14px; }
+    .practice-button { display: inline-block; text-decoration: none; background: var(--paper); color: var(--dark); border-radius: 11px; padding: 11px 17px; font-weight: 800; white-space: nowrap; transition: 0.2s; }
+    .practice-button:hover { background: #f2dba8; transform: translateY(-2px); }
+
     .footer { text-align: center; color: var(--sage); font-size: 13px; margin-top: 28px; }
+
+    /* --- ФИКСЫ ДЛЯ МОБИЛЬНЫХ И ФОРМУЛ --- */
+    .container, .card, .task, .rule-box, .definition, .solution-steps, .task-nav, .practice-banner, .practice-banner > div {
+      min-width: 0;
+      max-width: 100%;
+    }
+    h1, h2, h3, .task-title, .practice-banner p, .practice-banner strong {
+      overflow-wrap: anywhere;
+    }
+    p, li, .card *, .task *, .rule-box *, .definition *, .solution-steps * { 
+      max-width: 100%; 
+      overflow-wrap: anywhere; 
+      word-break: normal; 
+    }
+    
+    mjx-container { font-size: 110% !important; max-width: 100% !important; }
+    mjx-container:not([display="true"]) { display: inline-block; overflow-x: auto; overflow-y: hidden; vertical-align: middle; }
+    mjx-container[display="true"] { display: block; overflow-x: auto; overflow-y: hidden; padding-bottom: 4px; }
+
+    @media (max-width: 600px) {
+      .container { width: calc(100% - 24px); margin: 20px auto 48px; }
+      .card { padding: 16px; border-radius: 14px; }
+      .rule-box, .definition, .solution-steps { padding: 12px; }
+      .practice-banner { padding: 16px; }
+      .practice-button { white-space: normal; text-align: center; width: 100%; }
+    }
   </style>
 </head>
 
@@ -130,11 +151,10 @@
   <section class="card">
     <h2>Координатная прямая</h2>
     <div class="definition">
-      <strong>Координатная прямая</strong> — это прямая с началом отсчёта (нулём), направлением и единичным отрезком. 
+      <strong>Координатная прямая</strong> – это прямая с началом отсчёта (нулём), направлением и единичным отрезком. 
     </div>
 
     <div class="line-diagram">
-      <!-- Идеально ровная прямая. Шаг = 50px -->
       <svg viewBox="0 0 500 100" width="100%" height="100">
         <line x1="30" y1="60" x2="470" y2="60" stroke="#1C393F" stroke-width="2.5"/>
         <polygon points="470,60 460,55 460,65" fill="#1C393F"/>
@@ -164,7 +184,7 @@
     <div class="rule-box">
       <span class="rule-title">1. Десятичные дроби</span>
       <p>Сравниваем по разрядам. Если количество знаков после запятой разное, нужно <strong>уравнять</strong> их (приписать нули).</p>
-      <p><strong>Пример из тетради:</strong> \(0,3\) и \(0,30\) — это равные числа.</p>
+      <p><strong>Пример:</strong> \(0,3\) и \(0,30\) – равные числа.</p>
       <p><strong>Пример:</strong> \(4,56 > 2,94\) так как целая часть \(4 > 2\).</p>
       <p><strong>Пример:</strong> \(2,55 > 2,43\) так как целые равны, а сотые \(55 > 43\).</p>
       <p><strong>Пример:</strong> \(7,5\) и \(7,47\). Припишем ноль: \(7,50 > 7,47\), так как \(50 > 47\).</p>
@@ -230,7 +250,6 @@
           <line x1="120" y1="35" x2="120" y2="45" stroke="#1C393F" stroke-width="1.5"/><text x="120" y="55" font-size="12" text-anchor="middle">-2</text>
           <line x1="180" y1="35" x2="180" y2="45" stroke="#1C393F" stroke-width="1.5"/><text x="180" y="55" font-size="12" text-anchor="middle">-1</text>
           <line x1="240" y1="30" x2="240" y2="50" stroke="#1C393F" stroke-width="2"/><text x="240" y="55" font-size="12" text-anchor="middle" font-weight="bold">0</text>
-          <!-- a is around -2.3, so 120 to 180, a bit closer to 120 -->
           <circle cx="138" cy="40" r="4" fill="#e11d48"/>
           <text x="138" y="25" font-size="14" font-weight="bold" fill="#e11d48" text-anchor="middle">a</text>
         </svg>
@@ -283,11 +302,11 @@
         </svg>
       </div>
       <div class="solution-steps">
-        <p>На прямой видно: \(q < r < p\). Возьмем пример: \(q=2, r=3, p=4\).</p>
+        <p>На прямой видно, что числа расположены в порядке возрастания: \(q < r < p\). Возьмем пример: \(q=2, r=3, p=4\).</p>
         <p>1) \(p - r = 4 - 3 = 1\) (положительно)</p>
         <p>2) \(p - q = 4 - 2 = 2\) (положительно)</p>
         <p>3) \(q - p = 2 - 4 = -2\) (<strong>отрицательно</strong>)</p>
-        <div class="answer">Ответ: 1 (или 3, зависит от вариантов, на фото ответ 1, значит \(p-r\)). <br><em>Примечание: если вариант 3) \(q-p\), то он тоже отрицательный, но на фото выбран 1.</em></div>
+        <div class="answer">Ответ: 3</div>
       </div>
     </div>
 
@@ -308,7 +327,7 @@
       <div class="solution-steps">
         <p>Число \(a\) находится между 4 и 5, ближе к середине (примерно 4,5).</p>
         <p>1) \(a - 8 > 0 \Rightarrow 4,5 - 8 > 0\) (неверно, будет -3,5)</p>
-        <p>2) \(a - 7 < 0 \Rightarrow 4,5 - 7 < 0\) (верно, будет -2,5) -- <em>на фото этот вариант зачеркнут</em></p>
+        <p>2) \(a - 7 < 0 \Rightarrow 4,5 - 7 < 0\) (верно, будет -2,5)</p>
         <p>3) \(2a - 3 > 0 \Rightarrow 2(4,5) - 3 = 9 - 3 = 6 > 0\) (<strong>верно!</strong>)</p>
         <p>4) \(2 - a > 0 \Rightarrow 2 - 4,5 = -2,5 > 0\) (неверно)</p>
         <div class="answer">Ответ: 3</div>
@@ -359,9 +378,11 @@
       <p>1) \(\sqrt{42}\) &nbsp;&nbsp; 2) \(\sqrt{36}\) &nbsp;&nbsp; 3) \(\sqrt{49}\) &nbsp;&nbsp; 4) \(\sqrt{64}\)</p>
       <div class="solution-steps">
         <p>Границы в квадрате: \(6^2 = 36\), \(7^2 = 49\). Нам нужен корень из числа от 36 до 49.</p>
-        <p>1) \(\sqrt{42}\) — подходит (36 < 42 < 49).</p>
-        <p>2) \(\sqrt{36} = 6\) — это граница, обычно не включается (скобка круглая) или включается, но на фото ответ 4.</p>
-        <div class="answer">Ответ: 4 (если это \(\sqrt{42}\), на фото обведено 4)</div>
+        <p>1) \(\sqrt{42}\) – подходит (36 < 42 < 49).</p>
+        <p>2) \(\sqrt{36} = 6\) – это граница.</p>
+        <p>3) \(\sqrt{49} = 7\) – это граница.</p>
+        <p>4) \(\sqrt{64} = 8\) – больше 7.</p>
+        <div class="answer">Ответ: 1</div>
       </div>
     </div>
 
@@ -374,7 +395,7 @@
         <p>Делим числитель на знаменатель столбиком (или выделяем целую часть):</p>
         <p>1) \(45 : 19 = 2\) (ост. 7) \(\Rightarrow 2\frac{7}{19}\) (меньше 3)</p>
         <p>2) \(52 : 19 = 2\) (ост. 14) \(\Rightarrow 2\frac{14}{19}\) (меньше 3)</p>
-        <p>3) \(68 : 19 = 3\) (ост. 11) \(\Rightarrow 3\frac{11}{19}\) (между 3 и 4) — подходит!</p>
+        <p>3) \(68 : 19 = 3\) (ост. 11) \(\Rightarrow 3\frac{11}{19}\) (между 3 и 4) – подходит!</p>
         <p>4) \(77 : 19 = 4\) (ост. 1) \(\Rightarrow 4\frac{1}{19}\) (больше 4)</p>
         <div class="answer">Ответ: 3</div>
       </div>
@@ -396,8 +417,8 @@
       </div>
       <div class="solution-steps">
         <p>Возводим границы в квадрат: \(2^2 = 4\), \(3^2 = 9\). Точка A находится между 2 и 3, значит число под корнем от 4 до 9.</p>
-        <p>Проверяем: \(\sqrt{5}\) (подходит), \(\sqrt{7}\) (подходит). Но на фото ответ \(\sqrt{7}\).</p>
-        <div class="answer">Ответ: \(\sqrt{7}\) (так как A ближе к 3)</div>
+        <p>Проверяем: \(\sqrt{5}\) и \(\sqrt{7}\) подходят. Но точка A визуально расположена ближе к 3, чем к 2. \(\sqrt{7} \approx 2,64\) (ближе к 3).</p>
+        <div class="answer">Ответ: \(\sqrt{7}\)</div>
       </div>
     </div>
 
@@ -420,29 +441,18 @@
       </div>
       <div class="solution-steps">
         <p>Оценим корень: \(9^2 = 81\), \(10^2 = 100\). Значит, \(\sqrt{85}\) находится между 9 и 10 (но ближе к 9).</p>
-        <p>На прямой между 9 и 10 находятся точки A и B. Ближе к 9 — точка B.</p>
+        <p>На прямой между 9 и 10 находятся точки A и B. Ближе к 9 – точка B.</p>
         <div class="answer">Ответ: B</div>
       </div>
     </div>
 
-    <!-- 12 (Из тетради) -->
-    <div class="task">
-      <p class="task-title">Пример 12. Числа в промежутке (из тетради)</p>
-      <p>1) Запиши 3 числа, которые больше \(3,4\), но меньше \(3,6\).</p>
-      <p>2) Запиши все натуральные числа \(x\), при которых \(4,95 < x < 7,002\).</p>
-      <div class="solution-steps">
-        <p>1) Уравняем нулями: \(3,40 < x < 3,60\). Подойдут, например: \(3,45; 3,50; 3,55\).</p>
-        <p>2) Натуральные числа — это целые (1, 2, 3...). Между 4,95 и 7,002 лежат: 5, 6, 7.</p>
-        <div class="answer">Ответ: 1) 3,45; 3,50; 3,55. &nbsp; 2) 5, 6, 7.</div>
-      </div>
-    </div>
-
   </section>
-<!-- ПЕРЕХОД К ПРАКТИКЕ -->
+
+  <!-- ПЕРЕХОД К ПРАКТИКЕ -->
   <section class="practice-banner">
     <div>
       <strong>Пора проверить себя?</strong>
-      <p>Перейди к самостоятельной работе по произвольным треугольникам.</p>
+      <p>Перейди к самостоятельной работе по числам на координатной прямой.</p>
     </div>
     <a class="practice-button" href="algebra-task-7-practice.html">К практике →</a>
   </section>
@@ -451,9 +461,7 @@
 </main>
 
   <script src="supabase-config.js"></script>
-
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
   <script src="auth.js" defer></script>
 </body>
 </html>
