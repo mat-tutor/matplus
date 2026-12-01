@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Практикум: Прогрессии | Мат+</title>
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%231C393F'/><text x='50' y='55' font-family='Segoe UI, Arial, sans-serif' font-size='55' font-weight='bold' fill='%23F7E5C1' text-anchor='middle' dominant-baseline='central'>М+</text></svg>" />
+
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        processEscapes: true
+      },
+      svg: { fontCache: 'global' }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+  <style>
+    :root {
+      --paper: #F7E5C1; --gold: #B8A85D; --dark: #1C393F; --cream: #FFF9ED; --sage: #78918A; --border: #E1D3B2;
+      --blue: #2563eb; --red: #e11d48; --green: #059669; --purple: #7c3aed; --orange: #ea580c;
+      --font: "Segoe UI", Roboto, Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--cream); color: var(--dark); font-family: var(--font); line-height: 1.7; }
+    a { color: inherit; text-decoration: none; }
+    
+    .topbar { background: var(--dark); color: var(--cream); padding: 14px 5%; }
+    .topbar-inner { max-width: 1050px; margin: auto; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    .brand { font-weight: 800; font-size: 17px; }
+    .top-link { color: var(--cream); border: 1px solid rgba(255,255,255,.35); border-radius: 10px; padding: 7px 13px; font-size: 14px; }
+    .top-link:hover { background: rgba(255,255,255,.12); }
+
+    .container { width: min(1000px, 92%); margin: 32px auto 70px; }
+    .breadcrumbs { color: var(--sage); font-size: 14px; margin-bottom: 14px; }
+    .breadcrumbs a:hover { text-decoration: underline; }
+
+    h1 { font-size: clamp(30px, 5vw, 42px); line-height: 1.2; margin: 0 0 12px; }
+    .subtitle { color: #536a68; font-size: 17px; margin: 0 0 25px; }
+
+    /* Вкладки вариантов */
+    .variants-nav { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 25px; }
+    .variant-btn {
+      background: #fff; border: 2px solid var(--border); color: var(--dark);
+      padding: 10px 20px; border-radius: 12px; font-size: 15px; font-weight: bold;
+      cursor: pointer; transition: 0.2s;
+    }
+    .variant-btn:hover { border-color: var(--gold); }
+    .variant-btn.active { background: var(--dark); color: var(--cream); border-color: var(--dark); }
+
+    /* Контейнеры вариантов */
+    .variant-content { display: none; }
+    .variant-content.active { display: block; animation: fadeIn 0.3s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+
+    .card { background: #fff; border: 1px solid var(--border); border-radius: 18px; padding: clamp(18px, 4vw, 30px); margin-bottom: 22px; box-shadow: 0 4px 16px rgba(28,57,63,.045); }
+    
+    /* Задачи */
+    .task { margin-bottom: 25px; padding-bottom: 20px; border-bottom: 1px dashed var(--border); }
+    .task:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+    
+    /* Заголовок задачи золотистого цвета */
+    .task-title { 
+      font-weight: 800; 
+      color: var(--gold); 
+      margin-bottom: 8px; 
+      font-size: 18px; 
+    }
+    
+    .task-text { margin-bottom: 15px; font-size: 17px; }
+    
+    /* Поле ввода */
+    .answer-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .answer-input {
+      width: 200px; padding: 8px 12px; border: 2px solid var(--border);
+      border-radius: 8px; font-size: 16px; font-family: var(--font);
+      outline: none; transition: border-color 0.2s;
+    }
+    .answer-input:focus { border-color: var(--blue); }
+    .answer-input.correct { border-color: var(--green); background: #f0fdf4; }
+    .answer-input.incorrect { border-color: var(--red); background: #fff1f2; }
+    
+    .check-btn {
+      background: var(--dark); color: #fff; border: none;
+      padding: 8px 16px; border-radius: 8px; font-weight: bold; cursor: pointer;
+      transition: 0.2s;
+    }
+    .check-btn:hover { background: #111; }
+    
+    .result-icon { font-size: 20px; font-weight: bold; display: none; }
+    .result-icon.correct { display: inline-block; color: var(--green); }
+    .result-icon.incorrect { display: inline-block; color: var(--red); }
+
+    /* Стили для таблички-перехода */
+    .practice-banner { 
+      display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap; 
+      background: var(--dark); color: var(--cream); border-radius: 16px; padding: 22px; margin-top: 26px; 
+    }
+    .practice-banner p { margin: 5px 0 0; color: #e0e8e4; font-size: 14px; }
+    .practice-button { 
+      display: inline-block; text-decoration: none; background: var(--paper); color: var(--dark); 
+      border-radius: 11px; padding: 11px 17px; font-weight: 800; white-space: nowrap; transition: 0.2s; 
+    }
+    .practice-button:hover { background: #f2dba8; transform: translateY(-2px); }
+
+    .footer { text-align: center; color: var(--sage); font-size: 13px; margin-top: 28px; }
+  </style>
+</head>
+
+<body data-access-type="topic" data-access-key="algebra-task-14">
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">Мат+ · Практикум</div>
+    <a class="top-link" href="algebra-task-14.html">← К теории</a>
+  </div>
+</header>
+
+<main class="container">
+  <div class="breadcrumbs">
+    <a href="../index.html">Главная</a> /
+    <a href="algebra.html">Алгебра</a> /
+    <a href="algebra-task-14.html">Задание 14</a> /
+    Практика
+  </div>
+
+  <h1>Практикум: Прогрессии</h1>
+  <p class="subtitle">Выбери тип задачи и реши 10 примеров. В ответ записывай число (целое или десятичную дробь).</p>
+
+  <!-- Кнопки типов задач -->
+  <div class="variants-nav">
+    <button class="variant-btn active" onclick="switchTab(1)">1. Ряды</button>
+    <button class="variant-btn" onclick="switchTab(2)">2. Охлаждение</button>
+    <button class="variant-btn" onclick="switchTab(3)">3. Торможение</button>
+    <button class="variant-btn" onclick="switchTab(4)">4. Падение</button>
+    <button class="variant-btn" onclick="switchTab(5)">5. Бактерии</button>
+    <button class="variant-btn" onclick="switchTab(6)">6. Изотопы</button>
+    <button class="variant-btn" onclick="switchTab(7)">7. Мячик</button>
+  </div>
+
+  <!-- Сюда скрипт вставит все варианты -->
+  <div id="variants-container"></div>
+
+  <!-- ТАБЛИЧКА ВНИЗУ -->
+  <section class="practice-banner">
+    <div>
+      <strong>Хочешь повторить теорию?</strong>
+      <p>Вернись к странице с правилами, алгоритмами и разобранными примерами.</p>
+    </div>
+    <a class="practice-button" href="algebra-task-14.html">К теории →</a>
+  </section>
+
+  <div class="footer">Мат+ · Подготовка к ОГЭ</div>
+</main>
+
+<script>
+  // === БАЗА ЗАДАЧ (7 типов по 10 задач) ===
+  const variantsData = [
+    // Тип 1: Амфитеатр и ряды
+    [
+      { text: "В амфитеатре 14 рядов. В первом ряду 20 мест, а в каждом следующем на 3 места больше, чем в предыдущем. Сколько мест в десятом ряду амфитеатра?", answer: "47" },
+      { text: "В первом ряду кинозала 15 мест, а в каждом следующем на 2 места больше. Сколько мест в восьмом ряду?", answer: "29" },
+      { text: "В первом ряду амфитеатра 30 мест, а в каждом следующем на 2 места меньше, чем в предыдущем. Сколько мест в двенадцатом ряду?", answer: "8" },
+      { text: "В первом ряду зала 10 мест, а в каждом следующем на 4 места больше. Сколько мест в пятнадцатом ряду?", answer: "66" },
+      { text: "В первом ряду 5 мест, а в каждом следующем на 3 места больше. Сколько мест в двадцатом ряду?", answer: "62" },
+      { text: "В первом ряду 40 мест, а в каждом следующем на 3 места меньше. Сколько мест в десятом ряду?", answer: "13" },
+      { text: "В первом ряду 12 мест, а в каждом следующем на 5 мест больше. Сколько мест в седьмом ряду?", answer: "42" },
+      { text: "В первом ряду 25 мест, а в каждом следующем на 2 места больше. Сколько мест в восемнадцатом ряду?", answer: "59" },
+      { text: "В первом ряду 8 мест, а в каждом следующем на 4 места больше. Сколько мест в одиннадцатом ряду?", answer: "48" },
+      { text: "В первом ряду кинозала 50 мест, а в каждом следующем на 4 места меньше. Сколько мест в пятнадцатом ряду?", answer: "-6" }
+    ],
+    // Тип 2: Охлаждение и нагревание
+    [
+      { text: "При проведении опыта вещество равномерно охлаждали. Каждую минуту температура понижалась на 2°C. Начальная температура составляла -10°C. Найдите температуру вещества через 5 минут после начала опыта.", answer: "-20" },
+      { text: "Вещество равномерно нагревают. Каждую минуту температура повышается на 3°C. Начальная температура была -5°C. Какой станет температура через 4 минуты?", answer: "7" },
+      { text: "Температура вещества понижается на 4°C в минуту. Начальная температура составляла 15°C. Найдите температуру через 6 минут.", answer: "-9" },
+      { text: "Температура воздуха повышается на 5°C каждую минуту. Начальная температура 0°C. Найдите температуру через 8 минут.", answer: "40" },
+      { text: "В ходе эксперимента вещество нагревается на 2°C в минуту. Начальная температура была -20°C. Найдите температуру через 10 минут.", answer: "0" },
+      { text: "Температура воды падает на 3°C каждую минуту. Начальная температура 25°C. Найдите температуру через 5 минут.", answer: "10" },
+      { text: "Вещество нагревается на 4°C в минуту. Начальная температура составляла -15°C. Найдите температуру через 7 минут.", answer: "13" },
+      { text: "Температура смеси падает на 1,5°C в минуту. Начальная температура 10°C. Найдите температуру через 4 минуты.", answer: "4" },
+      { text: "Вещество нагревается на 5°C в минуту. Начальная температура -8°C. Найдите температуру через 5 минут.", answer: "17" },
+      { text: "Температура жидкости падает на 5°C в минуту. Начальная температура 40°C. Найдите температуру через 8 минут.", answer: "0" }
+    ],
+    // Тип 3: Торможение автомобиля
+    [
+      { text: "Водитель начал торможение. За первую секунду автомобиль проехал 20 м, а за каждую следующую проезжал на 4 м меньше, чем за предыдущую. Сколько метров автомобиль прошел до полной остановки?", answer: "60" },
+      { text: "За первую секунду торможения автомобиль проехал 15 м, а за каждую следующую на 3 м меньше. Сколько метров он проехал за первые 4 секунды?", answer: "42" },
+      { text: "За первую секунду торможения машина проехала 30 м, а за каждую следующую на 5 м меньше. Какой путь она прошла до полной остановки?", answer: "105" },
+      { text: "За первую секунду после начала торможения автомобиль проехал 10 м, а за каждую следующую на 2 м меньше. Сколько метров он проехал за первые 5 секунд?", answer: "30" },
+      { text: "Водитель начал тормозить. За первую секунду автомобиль проехал 40 м, а за каждую следующую на 8 м меньше. Сколько метров автомобиль прошел до полной остановки?", answer: "120" },
+      { text: "За первую секунду торможения автомобиль проехал 18 м, а за каждую следующую на 2 м меньше. Сколько метров он проехал за первые 6 секунд?", answer: "78" },
+      { text: "За первую секунду торможения машина проехала 25 м, а за каждую следующую на 5 м меньше. Какой путь она прошла до полной остановки?", answer: "75" },
+      { text: "За первую секунду после начала торможения автомобиль проехал 12 м, а за каждую следующую на 1 м меньше. Сколько метров он проехал за первые 3 секунды?", answer: "33" },
+      { text: "Водитель начал тормозить. За первую секунду автомобиль проехал 16 м, а за каждую следующую на 4 м меньше. Сколько метров автомобиль прошел до полной остановки?", answer: "40" },
+      { text: "За первую секунду торможения машина проехала 50 м, а за каждую следующую на 10 м меньше. Какой путь она прошла до полной остановки?", answer: "150" }
+    ],
+    // Тип 4: Свободное падение
+    [
+      { text: "При свободном падении камень в первую секунду пролетает 5 м, а в каждую следующую на 10 м больше. Сколько метров камень пролетит за четвертую секунду?", answer: "35" },
+      { text: "При свободном падении камень в первую секунду пролетает 4,9 м, а в каждую следующую на 9,8 м больше. Какой путь он пройдет за первые 4 секунды?", answer: "78.4" },
+      { text: "В первую секунду свободного падения камень пролетает 6 м, а в каждую следующую на 12 м больше. Сколько метров камень пролетит за третью секунду?", answer: "30" },
+      { text: "В первую секунду свободного падения тело пролетает 3 м, а в каждую следующую на 4 м больше. Какой путь оно пройдет за первые 5 секунд?", answer: "55" },
+      { text: "При свободном падении камень в первую секунду пролетает 4,9 м, а в каждую следующую на 9,8 м больше. Какой путь он пройдет за первые 3 секунды?", answer: "44.1" },
+      { text: "В первую секунду свободного падения тело пролетает 10 м, а в каждую следующую на 5 м больше. Сколько метров оно пролетит за шестую секунду?", answer: "35" },
+      { text: "При свободном падении камень в первую секунду пролетает 2 м, а в каждую следующую на 8 м больше. Сколько метров он пролетит за пятую секунду?", answer: "34" },
+      { text: "В первую секунду свободного падения тело пролетает 5 м, а в каждую следующую на 3 м больше. Какой путь оно пройдет за первые 6 секунд?", answer: "75" },
+      { text: "При свободном падении камень в первую секунду пролетает 4,9 м, а в каждую следующую на 9,8 м больше. Какой путь он пройдет за первые 2 секунды?", answer: "19.6" },
+      { text: "В первую секунду свободного падения тело пролетает 8 м, а в каждую следующую на 6 м больше. Сколько метров оно пролетит за четвертую секунду?", answer: "26" }
+    ],
+    // Тип 5: Микроорганизмы
+    [
+      { text: "В чашку Петри поместили колонию микроорганизмов массой 5 мг. За каждые 20 минут масса увеличивается в 2 раза. Найдите массу колонии через 60 минут после начала эксперимента.", answer: "40" },
+      { text: "Масса колонии микроорганизмов составляет 10 мг. Каждые 30 минут она увеличивается в 3 раза. Какая масса будет через 90 минут?", answer: "270" },
+      { text: "В чашку Петри поместили бактерии массой 2 мг. Каждые 15 минут масса увеличивается в 4 раза. Найдите массу через 45 минут.", answer: "128" },
+      { text: "Начальная масса микроорганизмов 1 мг. Каждые 10 минут масса увеличивается в 5 раз. Найдите массу через 40 минут.", answer: "625" },
+      { text: "В питательную среду поместили колонию массой 6 мг. Каждые 40 минут масса увеличивается в 2 раза. Найдите массу через 120 минут.", answer: "48" },
+      { text: "Масса колонии 3 мг. Каждые 12 минут она увеличивается в 3 раза. Найдите массу через 36 минут.", answer: "81" },
+      { text: "Начальная масса бактерий 15 мг. Каждые 5 минут масса увеличивается в 2 раза. Найдите массу через 20 минут.", answer: "240" },
+      { text: "Масса колонии микроорганизмов 20 мг. Каждый час она увеличивается в 3 раза. Найдите массу через 3 часа.", answer: "540" },
+      { text: "В чашку Петри поместили 4 мг бактерий. Каждую минуту масса увеличивается в 10 раз. Найдите массу через 3 минуты.", answer: "4000" },
+      { text: "Начальная масса колонии 8 мг. Каждые 20 минут масса увеличивается в 2 раза. Найдите массу через 80 минут.", answer: "128" }
+    ],
+    // Тип 6: Радиоактивный распад
+    [
+      { text: "В ходе распада радиоактивного изотопа его масса уменьшается. Каждые 5 минут распадается половина вещества. Начальная масса составляла 100 мг. Сколько миллиграммов распадется за 15 минут?", answer: "87.5" },
+      { text: "Начальная масса изотопа 64 мг. Каждые 10 минут половина его атомов превращается в стабильный изотоп. Найдите массу образовавшегося стабильного изотопа через 40 минут.", answer: "60" },
+      { text: "Масса радиоактивного вещества 200 мг. Каждые 8 минут распадается половина. Сколько миллиграммов останется через 32 минуты?", answer: "12.5" },
+      { text: "В начальный момент масса изотопа составляла 80 мг. Каждые 12 минут половина превращается в стабильный изотоп. Найдите массу образовавшегося изотопа через 36 минут.", answer: "70" },
+      { text: "Масса изотопа 120 мг. Каждые 4 минуты распадается половина. Сколько миллиграммов распадется за 20 минут?", answer: "116.25" },
+      { text: "Начальная масса вещества 500 мг. Каждые 6 минут половина превращается в другой изотоп. Найдите массу образовавшегося изотопа через 24 минуты.", answer: "468.75" },
+      { text: "Масса изотопа 160 мг. Каждые 3 минуты распадается половина. Сколько миллиграммов останется через 15 минут?", answer: "5" },
+      { text: "В начальный момент масса изотопа 320 мг. Каждые 7 минут половина превращается в стабильный элемент. Найдите массу образовавшегося элемента через 28 минут.", answer: "300" },
+      { text: "Масса радиоактивного изотопа 128 мг. Каждые 9 минут распадается половина. Сколько миллиграммов распадется за 45 минут?", answer: "124" },
+      { text: "Начальная масса изотопа 240 мг. Каждые 2 минуты распадается половина. Сколько миллиграммов останется через 10 минут?", answer: "7.5" }
+    ],
+    // Тип 7: Мячик и отскоки
+    [
+      { text: "У Тани есть теннисный мячик. После первого отскока он подлетел на высоту 360 см, а после каждого следующего подлетал в 3 раза ниже. После какого по счету отскока высота станет меньше 15 см?", answer: "4" },
+      { text: "После первого отскока мяч подлетел на высоту 800 см, а после каждого следующего в 2 раза ниже. После какого по счету отскока высота станет меньше 40 см?", answer: "6" },
+      { text: "Высота первого отскока мяча составила 270 см. Каждый следующий отскок в 3 раза ниже предыдущего. После какого отскока высота станет меньше 15 см?", answer: "4" },
+      { text: "После первого удара об асфальт мяч подлетел на 1000 см. Каждый следующий отскок в 2 раза ниже. После какого по счету отскока высота станет меньше 150 см?", answer: "4" },
+      { text: "Высота первого отскока мяча 810 см. Каждый следующий в 3 раза меньше. После какого отскока высота станет меньше 40 см?", answer: "4" },
+      { text: "После первого отскока мяч подлетел на 500 см. Каждый следующий в 2 раза ниже. После какого отскока высота станет меньше 60 см?", answer: "4" },
+      { text: "Первый отскок мяча составил 640 см. Каждый следующий в 4 раза ниже предыдущего. После какого отскока высота станет меньше 15 см?", answer: "4" },
+      { text: "После первого отскока мяч подлетел на 400 см. Каждый следующий в 2 раза ниже. После какого отскока высота станет меньше 60 см?", answer: "4" },
+      { text: "Высота первого отскока 900 см. Каждый следующий в 3 раза меньше. После какого отскока высота станет меньше 35 см?", answer: "4" },
+      { text: "После первого отскока мяч подлетел на 1200 см. Каждый следующий в 2 раза ниже. После какого отскока высота станет меньше 200 см?", answer: "4" }
+    ]
+  ];
+
+  // === ГЕНЕРАЦИЯ HTML ===
+  const container = document.getElementById('variants-container');
+
+  variantsData.forEach((variantTasks, vIndex) => {
+    const vNum = vIndex + 1;
+    let tasksHTML = '';
+
+    variantTasks.forEach((task, tIndex) => {
+      tasksHTML += `
+        <div class="task">
+          <div class="task-title">Задача ${tIndex + 1}</div>
+          <div class="task-text">${task.text}</div>
+          <div class="answer-row">
+            <input type="text" class="answer-input" id="input-${vNum}-${tIndex}" placeholder="Ответ..." oninput="saveAnswer(${vNum}, ${tIndex})">
+            <button class="check-btn" onclick="checkAnswer(${vNum}, ${tIndex}, '${task.answer}')">Проверить</button>
+            <span class="result-icon" id="result-${vNum}-${tIndex}"></span>
+          </div>
+        </div>
+      `;
+    });
+
+    const variantHTML = `
+      <div class="card variant-content" id="variant-${vNum}">
+        <h2>Тип ${vNum}</h2>
+        ${tasksHTML}
+      </div>
+    `;
+    container.innerHTML += variantHTML;
+  });
+
+  // === ЛОГИКА РАБОТЫ ===
+  
+  function switchTab(vNum) {
+    document.querySelectorAll('.variant-btn').forEach(btn => btn.classList.remove('active'));
+    document.querySelectorAll('.variant-content').forEach(content => content.classList.remove('active'));
+    
+    document.querySelectorAll('.variant-btn')[vNum - 1].classList.add('active');
+    document.getElementById(`variant-${vNum}`).classList.add('active');
+    
+    if (window.MathJax) {
+      MathJax.typesetPromise();
+    }
+  }
+
+  function saveAnswer(vNum, tIndex) {
+    const input = document.getElementById(`input-${vNum}-${tIndex}`);
+    localStorage.setItem(`alg14_v${vNum}_t${tIndex}`, input.value);
+    
+    const icon = document.getElementById(`result-${vNum}-${tIndex}`);
+    input.classList.remove('correct', 'incorrect');
+    icon.className = 'result-icon';
+  }
+
+  function checkAnswer(vNum, tIndex, correctAnswer) {
+    const input = document.getElementById(`input-${vNum}-${tIndex}`);
+    const icon = document.getElementById(`result-${vNum}-${tIndex}`);
+    
+    let userAnswer = input.value.trim().toLowerCase().replace(/,/g, '.').replace(/\s+/g, '');
+    if (userAnswer === '') return; 
+
+    const isCorrect = (parseFloat(userAnswer) === parseFloat(correctAnswer)) || (userAnswer === correctAnswer.toLowerCase());
+
+    if (isCorrect) {
+      input.classList.add('correct');
+      input.classList.remove('incorrect');
+      icon.textContent = '✓';
+      icon.className = 'result-icon correct';
+    } else {
+      input.classList.add('incorrect');
+      input.classList.remove('correct');
+      icon.textContent = '✗';
+      icon.className = 'result-icon incorrect';
+    }
+  }
+
+  function loadAnswers() {
+    variantsData.forEach((variantTasks, vIndex) => {
+      const vNum = vIndex + 1;
+      variantTasks.forEach((task, tIndex) => {
+        const savedValue = localStorage.getItem(`alg14_v${vNum}_t${tIndex}`);
+        if (savedValue) {
+          document.getElementById(`input-${vNum}-${tIndex}`).value = savedValue;
+        }
+      });
+    });
+  }
+
+  // Инициализация
+  switchTab(1);
+  loadAnswers();
+  setTimeout(() => { if(window.MathJax) MathJax.typesetPromise(); }, 500);
+
+</script>
+
+  <script src="supabase-config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="auth.js" defer></script>
+  <script src="practice-system.js" defer></script>
+</body>
+</html>

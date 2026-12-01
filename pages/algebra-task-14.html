@@ -34,396 +34,120 @@
     }
 
     * { box-sizing: border-box; }
-
     html { scroll-behavior: smooth; }
-
-    body {
-      margin: 0;
-      background: var(--cream);
-      color: var(--dark);
-      font-family: var(--font);
-      line-height: 1.7;
-      -webkit-font-smoothing: antialiased;
-    }
-
+    body { margin: 0; background: var(--cream); color: var(--dark); font-family: var(--font); line-height: 1.7; -webkit-font-smoothing: antialiased; }
     a { color: inherit; }
 
     /* Шапка */
-    .topbar {
-      background: var(--dark);
-      color: var(--cream);
-      padding: 14px 5%;
-    }
-
-    .topbar-inner {
-      max-width: 1050px;
-      margin: auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-
+    .topbar { background: var(--dark); color: var(--cream); padding: 14px 5%; }
+    .topbar-inner { max-width: 1050px; margin: auto; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
     .brand { font-weight: 800; font-size: 17px; letter-spacing: 0.5px; }
-
-    .top-link {
-      text-decoration: none;
-      color: var(--cream);
-      border: 1px solid rgba(255,255,255,.35);
-      border-radius: 10px;
-      padding: 7px 13px;
-      font-size: 14px;
-      transition: background 0.2s ease;
-    }
-
+    .top-link { text-decoration: none; color: var(--cream); border: 1px solid rgba(255,255,255,.35); border-radius: 10px; padding: 7px 13px; font-size: 14px; transition: background 0.2s ease; }
     .top-link:hover { background: rgba(255,255,255,.12); }
 
     /* Контейнер */
-    .container {
-      width: min(1000px, 92%);
-      margin: 32px auto 70px;
-    }
-
-    /* Хлебные крошки */
-    .breadcrumbs {
-      color: var(--sage);
-      font-size: 14px;
-      margin-bottom: 14px;
-    }
-
+    .container { width: min(1000px, 92%); margin: 32px auto 70px; }
+    .breadcrumbs { color: var(--sage); font-size: 14px; margin-bottom: 14px; }
     .breadcrumbs a { text-decoration: none; transition: color 0.2s; }
     .breadcrumbs a:hover { text-decoration: underline; color: var(--dark); }
 
     /* Типографика */
-    h1 {
-      font-size: clamp(30px, 5vw, 42px);
-      line-height: 1.2;
-      margin: 0 0 12px;
-    }
-
-    h2 {
-      font-size: clamp(21px, 3vw, 26px);
-      line-height: 1.3;
-      margin: 0 0 18px;
-      display: flex;
-      align-items: center;
-      gap: 11px;
-    }
-
-    h2::before {
-      content: "";
-      flex: 0 0 5px;
-      height: 27px;
-      border-radius: 5px;
-      background: var(--gold);
-    }
-
-    h3 {
-      font-size: 18px;
-      margin: 22px 0 10px;
-      color: #2a4d54;
-    }
-
+    h1 { font-size: clamp(30px, 5vw, 42px); line-height: 1.2; margin: 0 0 12px; }
+    h2 { font-size: clamp(21px, 3vw, 26px); line-height: 1.3; margin: 0 0 18px; display: flex; align-items: center; gap: 11px; }
+    h2::before { content: ""; flex: 0 0 5px; height: 27px; border-radius: 5px; background: var(--gold); }
+    h3 { font-size: 18px; margin: 22px 0 10px; color: #2a4d54; }
     p { margin: 10px 0; }
+    .subtitle { color: #536a68; font-size: 17px; margin: 0 0 25px; }
 
-    .subtitle {
-      color: #536a68;
-      font-size: 17px;
-      margin: 0 0 25px;
-    }
-
-    /* Навигация по заданиям */
-    .task-nav {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 22px;
-    }
-
-    .task-nav span,
-    .task-nav a {
-      padding: 8px 15px;
-      border-radius: 10px;
-      font-size: 14px;
-      text-decoration: none;
-      border: 1px solid var(--border);
-      background: #fff;
-      color: var(--dark);
-      transition: all 0.2s ease;
-    }
-
-    .task-nav span {
-      background: var(--dark);
-      color: var(--cream);
-      border-color: var(--dark);
-      font-weight: bold;
-    }
-
-    .task-nav a:hover {
-      border-color: var(--gold);
-      transform: translateY(-2px);
-      box-shadow: 0 4px 12px rgba(184,168,93,0.15);
-    }
+    /* Навигация */
+    .task-nav { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 22px; }
+    .task-nav span, .task-nav a { padding: 8px 15px; border-radius: 10px; font-size: 14px; text-decoration: none; border: 1px solid var(--border); background: #fff; color: var(--dark); transition: all 0.2s ease; }
+    .task-nav span { background: var(--dark); color: var(--cream); border-color: var(--dark); font-weight: bold; }
+    .task-nav a:hover { border-color: var(--gold); transform: translateY(-2px); box-shadow: 0 4px 12px rgba(184,168,93,0.15); }
 
     /* Карточки */
-    .card {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: clamp(18px, 4vw, 30px);
-      margin-bottom: 22px;
-      box-shadow: 0 4px 16px rgba(28,57,63,.045);
-      min-width: 0;
-      transition: box-shadow 0.3s ease;
-    }
+    .card { background: #fff; border: 1px solid var(--border); border-radius: 18px; padding: clamp(18px, 4vw, 30px); margin-bottom: 22px; box-shadow: 0 4px 16px rgba(28,57,63,.045); min-width: 0; transition: box-shadow 0.3s ease; }
+    .card:hover { box-shadow: 0 6px 20px rgba(28,57,63,.08); }
 
-    .card:hover {
-      box-shadow: 0 6px 20px rgba(28,57,63,.08);
-    }
-
-    /* Блоки с определениями и правилами */
-    .definition {
-      background: var(--cream);
-      border-left: 4px solid var(--gold);
-      padding: 15px 18px;
-      border-radius: 0 12px 12px 0;
-      font-size: 16px;
-      margin: 16px 0;
-    }
-
-    .note {
-      background: #f5f3ff;
-      border-left: 4px solid var(--purple);
-      padding: 14px 17px;
-      border-radius: 0 11px 11px 0;
-      margin: 16px 0;
-    }
-
-    .warning {
-      background: #fff1f2;
-      border-left: 4px solid var(--red);
-      padding: 14px 17px;
-      border-radius: 0 11px 11px 0;
-      margin: 16px 0;
-    }
-
-    .success {
-      background: #f0fdf4;
-      border-left: 4px solid var(--green);
-      padding: 14px 17px;
-      border-radius: 0 11px 11px 0;
-      margin: 16px 0;
-    }
+    /* Блоки */
+    .definition { background: var(--cream); border-left: 4px solid var(--gold); padding: 15px 18px; border-radius: 0 12px 12px 0; font-size: 16px; margin: 16px 0; }
+    .note { background: #f5f3ff; border-left: 4px solid var(--purple); padding: 14px 17px; border-radius: 0 11px 11px 0; margin: 16px 0; }
+    .warning { background: #fff1f2; border-left: 4px solid var(--red); padding: 14px 17px; border-radius: 0 11px 11px 0; margin: 16px 0; }
+    .success { background: #f0fdf4; border-left: 4px solid var(--green); padding: 14px 17px; border-radius: 0 11px 11px 0; margin: 16px 0; }
 
     /* Формулы */
-    .formula {
-      display: block;
-      width: fit-content;
-      max-width: 100%;
-      margin: 15px auto;
-      padding: 13px 20px;
-      border: 2px solid var(--green);
-      background: #f0fdf4;
-      border-radius: 12px;
-      font-size: clamp(18px, 3vw, 23px);
-      font-weight: 800;
-      color: var(--dark);
-      text-align: center;
-      overflow-x: auto;
-    }
-
+    .formula { display: block; width: fit-content; max-width: 100%; margin: 15px auto; padding: 13px 20px; border: 2px solid var(--green); background: #f0fdf4; border-radius: 12px; font-size: clamp(18px, 3vw, 23px); font-weight: 800; color: var(--dark); text-align: center; overflow-x: auto; }
     .formula.purple-formula { border-color: var(--purple); background: #f5f3ff; }
     .formula.gold-formula { border-color: var(--gold); background: #fffaf0; }
     .formula.red-formula { border-color: var(--red); background: #fff1f2; }
+    .formula-label { text-align: center; color: #536a68; font-size: 14px; margin-top: -7px; margin-bottom: 15px; }
 
-    .formula-label {
-      text-align: center;
-      color: #536a68;
-      font-size: 14px;
-      margin-top: -7px;
-      margin-bottom: 15px;
-    }
-
-    .rule-box {
-      background: #fff;
-      border: 1px solid #eee5d2;
-      border-radius: 14px;
-      padding: 18px;
-      margin: 18px 0;
-    }
-
-    .rule-title {
-      display: block;
-      color: var(--orange);
-      font-weight: 800;
-      margin-bottom: 10px;
-      font-size: 17px;
-    }
+    /* Блоки правил */
+    .rule-box { background: #fff; border: 1px solid #eee5d2; border-radius: 14px; padding: 18px; margin: 18px 0; }
+    .rule-title { display: block; color: var(--orange); font-weight: 800; margin-bottom: 10px; font-size: 17px; }
 
     /* Списки */
-    .properties {
-      list-style: none;
-      padding: 0;
-      margin: 18px 0;
-      display: grid;
-      gap: 12px;
-    }
-
-    .properties li {
-      display: flex;
-      gap: 12px;
-      align-items: flex-start;
-      padding: 13px 15px;
-      border-radius: 12px;
-      background: #fff;
-      border: 1px solid #eee5d2;
-    }
-
-    .number {
-      display: flex;
-      flex: 0 0 29px;
-      width: 29px;
-      height: 29px;
-      align-items: center;
-      justify-content: center;
-      border-radius: 9px;
-      background: var(--paper);
-      font-weight: 800;
-      color: var(--dark);
-    }
-
-    .check-list {
-      list-style: none;
-      padding: 0;
-    }
-
-    .check-list li {
-      padding: 9px 0 9px 30px;
-      position: relative;
-    }
-
-    .check-list li::before {
-      content: "✓";
-      position: absolute;
-      left: 3px;
-      color: var(--green);
-      font-weight: 900;
-      font-size: 18px;
-    }
+    .properties { list-style: none; padding: 0; margin: 18px 0; display: grid; gap: 12px; }
+    .properties li { display: flex; gap: 12px; align-items: flex-start; padding: 13px 15px; border-radius: 12px; background: #fff; border: 1px solid #eee5d2; }
+    .number { display: flex; flex: 0 0 29px; width: 29px; height: 29px; align-items: center; justify-content: center; border-radius: 9px; background: var(--paper); font-weight: 800; color: var(--dark); }
+    .check-list { list-style: none; padding: 0; }
+    .check-list li { padding: 9px 0 9px 30px; position: relative; }
+    .check-list li::before { content: "✓"; position: absolute; left: 3px; color: var(--green); font-weight: 900; font-size: 18px; }
 
     /* Последовательности */
-    .sequence {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      background: var(--cream);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 18px;
-      margin: 18px 0;
-      font-size: clamp(18px, 3vw, 24px);
-      font-weight: 800;
-    }
-
+    .sequence { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 10px; background: var(--cream); border: 1px solid var(--border); border-radius: 14px; padding: 18px; margin: 18px 0; font-size: clamp(18px, 3vw, 24px); font-weight: 800; }
     .sequence .arrow { color: var(--gold); font-size: 18px; }
 
     /* Примеры */
-    .example {
-      padding: 0 0 25px;
-      margin: 0 0 25px;
-      border-bottom: 1px solid var(--border);
-    }
-
+    .example { padding: 0 0 25px; margin: 0 0 25px; border-bottom: 1px solid var(--border); }
     .example:last-child { padding-bottom: 0; margin-bottom: 0; border-bottom: none; }
     .example-title { font-weight: 800; color: var(--orange); font-size: 16px; }
-
-    .condition {
-      background: var(--cream);
-      border-radius: 12px;
-      padding: 15px;
-      text-align: center;
-      font-size: 18px;
-      font-weight: 700;
-      margin: 14px 0;
-    }
-
-    .solution {
-      background: var(--cream);
-      border-radius: 12px;
-      padding: 17px;
-      margin-top: 14px;
-    }
-
+    
+    .condition { background: var(--cream); border-radius: 12px; padding: 15px; text-align: center; font-size: 18px; font-weight: 700; margin: 14px 0; }
+    .solution { background: var(--cream); border-radius: 12px; padding: 17px; margin-top: 14px; }
     .solution p { margin: 8px 0; }
+    
+    .step { display: flex; gap: 10px; align-items: flex-start; margin: 12px 0; }
+    .step-number { flex: 0 0 27px; width: 27px; height: 27px; display: flex; align-items: center; justify-content: center; background: var(--paper); border-radius: 8px; font-weight: 800; color: var(--dark); }
+    
+    .answer { display: inline-block; background: #dcfce7; color: #166534; border: 1px solid #86d7a2; border-radius: 9px; padding: 5px 12px; font-weight: 800; margin-top: 10px; }
 
-    .step {
-      display: flex;
-      gap: 10px;
-      align-items: flex-start;
-      margin: 12px 0;
-    }
-
-    .step-number {
-      flex: 0 0 27px;
-      width: 27px;
-      height: 27px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: var(--paper);
-      border-radius: 8px;
-      font-weight: 800;
-      color: var(--dark);
-    }
-
-    .answer {
+    /* Ссылки на алгоритмы */
+    .algo-link {
       display: inline-block;
-      background: #dcfce7;
-      color: #166534;
-      border: 1px solid #86d7a2;
-      border-radius: 9px;
-      padding: 5px 12px;
-      font-weight: 800;
-      margin-top: 10px;
+      background: #e0e7ff;
+      color: #3730a3;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 14px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.2s;
+      margin-bottom: 10px;
     }
+    .algo-link:hover { background: #c7d2fe; }
 
     /* Таблицы */
     .table-wrap { overflow-x: auto; border-radius: 12px; }
-
-    .comparison {
-      width: 100%;
-      border-collapse: collapse;
-      margin: 18px 0;
-      font-size: 15px;
-    }
-
-    .comparison th, .comparison td {
-      border: 1px solid var(--border);
-      padding: 12px;
-      text-align: center;
-      vertical-align: middle;
-    }
-
+    .comparison { width: 100%; border-collapse: collapse; margin: 18px 0; font-size: 15px; }
+    .comparison th, .comparison td { border: 1px solid var(--border); padding: 12px; text-align: center; vertical-align: middle; }
     .comparison th { background: var(--dark); color: var(--cream); }
     .comparison tr:nth-child(even) td { background: var(--cream); }
 
-    /* Цвета текста */
+    /* Баннер перехода */
+    .practice-banner { display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap; background: var(--dark); color: var(--cream); border-radius: 16px; padding: 22px; margin-top: 26px; }
+    .practice-banner p { margin: 5px 0 0; color: #e0e8e4; font-size: 14px; }
+    .practice-button { display: inline-block; text-decoration: none; background: var(--paper); color: var(--dark); border-radius: 11px; padding: 11px 17px; font-weight: 800; white-space: nowrap; transition: 0.2s; }
+    .practice-button:hover { background: #f2dba8; transform: translateY(-2px); }
+
+    .footer { text-align: center; color: var(--sage); font-size: 13px; margin-top: 28px; }
+
+    /* Цвета */
     .blue { color: var(--blue); font-weight: 700; }
     .red { color: var(--red); font-weight: 700; }
     .green { color: var(--green); font-weight: 700; }
     .purple { color: var(--purple); font-weight: 700; }
     .orange { color: var(--orange); font-weight: 700; }
-
-    /* Футер */
-    .footer {
-      text-align: center;
-      color: var(--sage);
-      font-size: 13px;
-      margin-top: 28px;
-    }
 
     /* Адаптивность */
     @media (max-width: 680px) {
@@ -463,7 +187,6 @@
   </div>
 
   <!-- ВВЕДЕНИЕ -->
-
   <section class="card">
     <h2>Что такое прогрессия?</h2>
     <p>В математике встречаются последовательности чисел, которые образуются по определённому правилу. Например:</p>
@@ -489,7 +212,6 @@
   </section>
 
   <!-- АРИФМЕТИЧЕСКАЯ ПРОГРЕССИЯ -->
-
   <section class="card">
     <h2>1. Арифметическая прогрессия</h2>
     <div class="definition">
@@ -555,7 +277,6 @@
   </section>
 
   <!-- СУММА АРИФМЕТИЧЕСКОЙ -->
-
   <section class="card">
     <h2>2. Сумма n первых членов арифметической прогрессии</h2>
     <p>Иногда в задаче требуется найти не отдельный член последовательности, а сумму нескольких первых членов. Например, дана последовательность:</p>
@@ -600,7 +321,6 @@
   </section>
 
   <!-- ГЕОМЕТРИЧЕСКАЯ ПРОГРЕССИЯ -->
-
   <section class="card">
     <h2>3. Геометрическая прогрессия</h2>
     <div class="definition">
@@ -642,7 +362,6 @@
   </section>
 
   <!-- СУММА ГЕОМЕТРИЧЕСКОЙ -->
-
   <section class="card">
     <h2>4. Сумма n первых членов геометрической прогрессии</h2>
     <p>Как и в арифметической прогрессии, можно найти сумму нескольких первых членов геометрической прогрессии. Для этого используется формула:</p>
@@ -682,7 +401,7 @@
       </ul>
     </div>
 
-    <div class="rule-box">
+    <div class="rule-box" id="algo-1">
       <span class="rule-title">1. Амфитеатр и ряды</span>
       <p><strong>Слова:</strong> «в каждом следующем ряду на ... больше», «в N-м ряду».</p>
       <ol>
@@ -694,7 +413,7 @@
       <div class="note">Время не учитывается. Номер ряда уже является номером члена прогрессии.</div>
     </div>
 
-    <div class="rule-box">
+    <div class="rule-box" id="algo-2">
       <span class="rule-title">2. Охлаждение и нагревание</span>
       <p><strong>Слова:</strong> «каждую минуту уменьшается / увеличивается на ...», «начальная температура», «через N минут».</p>
       <ol>
@@ -706,7 +425,7 @@
       <div class="warning"><strong>Важно:</strong> начальная температура соответствует a₁. Через 1 минуту – a₂, через 5 минут – a₆.</div>
     </div>
 
-    <div class="rule-box">
+    <div class="rule-box" id="algo-3">
       <span class="rule-title">3. Торможение автомобиля</span>
       <p><strong>Слова:</strong> «за первую секунду проехал», «за каждую следующую секунду на ... меньше», «до полной остановки», «за первые N секунд».</p>
       <ol>
@@ -722,7 +441,7 @@
       <div class="note">Здесь n = N. Путь за первую секунду уже является a₁, поэтому единицу дополнительно не прибавляем.</div>
     </div>
 
-    <div class="rule-box">
+    <div class="rule-box" id="algo-4">
       <span class="rule-title">4. Свободное падение камня</span>
       <p><strong>Слова:</strong> «за первую секунду пролетает», «в каждую следующую секунду на ... больше».</p>
       <ol>
@@ -739,7 +458,7 @@
       <div class="formula">\(S_n=\dfrac{a_1+a_n}{2}\cdot n\)</div>
     </div>
 
-    <div class="rule-box">
+    <div class="rule-box" id="algo-5">
       <span class="rule-title">5. Микроорганизмы и чашка Петри</span>
       <p><strong>Слова:</strong> «каждые N минут увеличивается в ... раз», «начальная масса», «через ... минут».</p>
       <ol>
@@ -751,7 +470,7 @@
       <div class="note">Начальная масса соответствует b₁. Например, если масса увеличивается каждые 30 минут, а прошло 90 минут, то n = 90 / 30 + 1 = 4.</div>
     </div>
 
-    <div class="rule-box">
+    <div class="rule-box" id="algo-6">
       <span class="rule-title">6. Радиоактивный распад</span>
       <p><strong>Слова:</strong> «каждые N минут остаётся половина», «начальный момент», «сколько вещества распалось / образовалось».</p>
       <ol>
@@ -764,7 +483,7 @@
       <div class="formula">\(m_{\text{распавшегося}}=m_{\text{начальное}}-m_{\text{оставшееся}}\)</div>
     </div>
 
-    <div class="rule-box">
+    <div class="rule-box" id="algo-7">
       <span class="rule-title">7. Мячик и отскоки</span>
       <p><strong>Слова:</strong> «после первого отскока», «в ... раз меньше предыдущей высоты», «после какого по счёту отскока».</p>
       <ol>
@@ -776,6 +495,170 @@
       <p>Например: 360 → 120 → 40 → 13,3...</p>
       <div class="warning"><strong>Важно:</strong> первый отскок – это b₁. Номер отскока соответствует номеру члена прогрессии.</div>
     </div>
+  </section>
+
+  <!-- ПРИМЕРЫ РЕШЕНИЯ ЗАДАЧ -->
+  <section class="card" id="examples">
+    <h2>7. Примеры решения задач по алгоритмам</h2>
+    <p>Разберем конкретные задачи с экрана. Каждая задача снабжена ссылкой на соответствующий алгоритм.</p>
+
+    <!-- Задача 1: Садовник -->
+    <div class="example">
+      <div class="example-title">Пример 1. Садовник и бочка</div>
+      <a href="#algo-3" class="algo-link">Перейти к алгоритму 3 (Торможение)</a>
+      <p><strong>Условие:</strong> Садовник начал поливать грядки из бочки. За первую минуту вытекло 35 литров, а за каждую следующую на 5 литров меньше, чем за предыдущую, пока вода не закончилась. Сколько литров воды было в бочке изначально?</p>
+      <div class="solution">
+        <p><strong>Решение:</strong> Задача на убывающую арифметическую прогрессию (каждый раз минус 5). Вода закончилась, значит последний член прогрессии равен нулю (\(a_n = 0\)).</p>
+        <p>1. Записываем дано: \(a_1 = 35\), \(d = -5\), \(a_n = 0\).</p>
+        <p>2. Находим, сколько минут шёл полив (время до остановки):</p>
+        <div class="formula">\(0 = 35 + (-5)(n - 1) \Rightarrow 5(n - 1) = 35 \Rightarrow n - 1 = 7 \Rightarrow n = 8\)</div>
+        <p>3. Находим общий объем воды (сумму):</p>
+        <div class="formula">\(S_8 = \dfrac{35 + 0}{2} \cdot 8 = 17,5 \cdot 8 = 140\)</div>
+        <div class="answer">Ответ: 140.</div>
+      </div>
+    </div>
+
+    <!-- Задача 2: Амфитеатр -->
+    <div class="example">
+      <div class="example-title">Пример 2. Амфитеатр</div>
+      <a href="#algo-1" class="algo-link">Перейти к алгоритму 1 (Ряды)</a>
+      <p><strong>Условие:</strong> В амфитеатре 14 рядов. В первом ряду 20 мест, а в каждом следующем на 3 места больше, чем в предыдущем. Сколько мест в десятом ряду?</p>
+      <div class="solution">
+        <p><strong>Решение:</strong> Классическая задача на возрастающую арифметическую прогрессию. Время не учитывается.</p>
+        <p>1. Записываем дано: \(a_1 = 20\), \(d = 3\), \(n = 10\) (ищем 10-й член).</p>
+        <p>2. Используем формулу \(n\)-го члена:</p>
+        <div class="formula">\(a_{10} = 20 + 3(10 - 1) = 20 + 3 \cdot 9 = 20 + 27 = 47\)</div>
+        <div class="answer">Ответ: 47.</div>
+      </div>
+    </div>
+
+    <!-- Задача 3: Охлаждение -->
+    <div class="example">
+      <div class="example-title">Пример 3. Охлаждение вещества</div>
+      <a href="#algo-2" class="algo-link">Перейти к алгоритму 2 (Охлаждение)</a>
+      <p><strong>Условие:</strong> Вещество равномерно охлаждали. Каждую минуту температура уменьшалась на 6°C. Начальная температура -7°C. Найдите температуру через 5 минут.</p>
+      <div class="solution">
+        <p><strong>Решение:</strong> Задача на убывающую прогрессию. Здесь работает ловушка времени: начальная температура — это \(t=0\), то есть \(a_1\). Через 5 минут пройдёт 5 шагов, значит нам нужен \(a_6\) (\(n = 5 + 1 = 6\)).</p>
+        <p>1. Записываем дано: \(a_1 = -7\), \(d = -6\), \(n = 6\).</p>
+        <p>2. Используем формулу:</p>
+        <div class="formula">\(a_6 = -7 + (-6)(6 - 1) = -7 - 30 = -37\)</div>
+        <div class="answer">Ответ: -37.</div>
+      </div>
+    </div>
+
+    <!-- Задача 4: Машина до остановки -->
+    <div class="example">
+      <div class="example-title">Пример 4. Торможение автомобиля (до остановки)</div>
+      <a href="#algo-3" class="algo-link">Перейти к алгоритму 3 (Торможение)</a>
+      <p><strong>Условие:</strong> За первую секунду торможения автомобиль проехал 24 м, а за каждую следующую — на 8 м меньше. Сколько метров автомобиль прошел до полной остановки?</p>
+      <div class="solution">
+        <p><strong>Решение:</strong> Путь за секунды — это убывающая арифметическая прогрессия. При полной остановке путь за последнюю секунду равен нулю.</p>
+        <p>1. Записываем дано: \(a_1 = 24\), \(d = -8\), \(a_n = 0\).</p>
+        <p>2. Находим время до остановки (количество секунд):</p>
+        <div class="formula">\(0 = 24 - 8(n - 1) \Rightarrow 8(n - 1) = 24 \Rightarrow n - 1 = 3 \Rightarrow n = 4\)</div>
+        <p>3. Находим общий путь:</p>
+        <div class="formula">\(S_4 = \dfrac{24 + 0}{2} \cdot 4 = 12 \cdot 4 = 48\)</div>
+        <div class="answer">Ответ: 48.</div>
+      </div>
+    </div>
+
+    <!-- Задача 5: Машина за первые N секунд -->
+    <div class="example">
+      <div class="example-title">Пример 5. Торможение автомобиля (за первые 5 секунд)</div>
+      <a href="#algo-3" class="algo-link">Перейти к алгоритму 3 (Торможение)</a>
+      <p><strong>Условие:</strong> За первую секунду торможения автомобиль проехал 30 м, а за каждую следующую — на 4 м меньше. Сколько метров автомобиль проехал за первые 5 секунд?</p>
+      <div class="solution">
+        <p><strong>Решение:</strong> Здесь не нужно искать остановку, просто находим сумму первых 5 членов.</p>
+        <p>1. Записываем дано: \(a_1 = 30\), \(d = -4\), \(n = 5\).</p>
+        <p>2. Используем вторую формулу суммы:</p>
+        <div class="formula">\(S_5 = \dfrac{2 \cdot 30 + (-4)(5 - 1)}{2} \cdot 5\)</div>
+        <div class="formula">\(S_5 = \dfrac{60 - 16}{2} \cdot 5 = \dfrac{44}{2} \cdot 5 = 22 \cdot 5 = 110\)</div>
+        <div class="answer">Ответ: 110.</div>
+      </div>
+    </div>
+
+    <!-- Задача 6: Камень за 5-ю секунду -->
+    <div class="example">
+      <div class="example-title">Пример 6. Падение камня (путь за 5-ю секунду)</div>
+      <a href="#algo-4" class="algo-link">Перейти к алгоритму 4 (Падение)</a>
+      <p><strong>Условие:</strong> При свободном падении камень в первую секунду пролетает 4,9 м, а в каждую следующую — на 9,8 м больше. Сколько метров камень пролетит за пятую секунду?</p>
+      <div class="solution">
+        <p><strong>Решение:</strong> Здесь нужно найти не сумму, а конкретный член прогрессии (путь именно за 5-ю секунду).</p>
+        <p>1. Записываем дано: \(a_1 = 4,9\), \(d = 9,8\), \(n = 5\).</p>
+        <p>2. Используем формулу \(n\)-го члена:</p>
+        <div class="formula">\(a_5 = 4,9 + 9,8(5 - 1) = 4,9 + 9,8 \cdot 4 = 4,9 + 39,2 = 44,1\)</div>
+        <div class="answer">Ответ: 44,1.</div>
+      </div>
+    </div>
+
+    <!-- Задача 7: Камень за первые 5 секунд -->
+    <div class="example">
+      <div class="example-title">Пример 7. Падение камня (путь за первые 5 секунд)</div>
+      <a href="#algo-4" class="algo-link">Перейти к алгоритму 4 (Падение)</a>
+      <p><strong>Условие:</strong> При свободном падении камень в первую секунду пролетает 4,9 м, а в каждую следующую — на 9,8 м больше. Какой путь пройдет камень за первые 5 секунд?</p>
+      <div class="solution">
+        <p><strong>Решение:</strong> Здесь нужно найти сумму. Но для формулы суммы нужен последний член (\(a_5\)), который мы уже нашли в предыдущей задаче (он равен 44,1).</p>
+        <p>1. Записываем дано: \(a_1 = 4,9\), \(a_5 = 44,1\), \(n = 5\).</p>
+        <p>2. Используем первую формулу суммы:</p>
+        <div class="formula">\(S_5 = \dfrac{4,9 + 44,1}{2} \cdot 5 = \dfrac{49}{2} \cdot 5 = 24,5 \cdot 5 = 122,5\)</div>
+        <div class="answer">Ответ: 122,5.</div>
+      </div>
+    </div>
+
+    <!-- Задача 8: Микроорганизмы -->
+    <div class="example">
+      <div class="example-title">Пример 8. Чашка Петри</div>
+      <a href="#algo-5" class="algo-link">Перейти к алгоритму 5 (Микроорганизмы)</a>
+      <p><strong>Условие:</strong> В чашку Петри поместили колонию микроорганизмов массой 13 мг. За каждые 30 минут масса увеличивается в 3 раза. Найдите массу колонии через 90 минут.</p>
+      <div class="solution">
+        <p><strong>Решение:</strong> Это геометрическая прогрессия. Считаем количество шагов: 90 минут / 30 минут = 3 изменения. Но так как начальная масса — это \(t=0\) (первый член), то \(n = 3 + 1 = 4\).</p>
+        <p>1. Записываем дано: \(b_1 = 13\), \(q = 3\), \(n = 4\).</p>
+        <p>2. Используем формулу \(n\)-го члена:</p>
+        <div class="formula">\(b_4 = 13 \cdot 3^{4 - 1} = 13 \cdot 3^3 = 13 \cdot 27 = 351\)</div>
+        <div class="answer">Ответ: 351.</div>
+      </div>
+    </div>
+
+    <!-- Задача 9: Радиоактивный распад -->
+    <div class="example">
+      <div class="example-title">Пример 9. Радиоактивный распад</div>
+      <a href="#algo-6" class="algo-link">Перейти к алгоритму 6 (Распад)</a>
+      <p><strong>Условие:</strong> Каждые 8 минут половина атомов изотопа А превращается в изотоп Б. Начальная масса А составляла 160 мг. Найдите массу образовавшегося изотопа Б через 40 минут.</p>
+      <div class="solution">
+        <p><strong>Решение:</strong> Геометрическая прогрессия с \(q = 1/2\). Ищем, сколько осталось изотопа А, а потом вычитаем из начальной массы.</p>
+        <p>1. Записываем дано: \(b_1 = 160\), \(q = 1/2\). Считаем шаги: \(40 / 8 = 5\). Значит \(n = 5 + 1 = 6\).</p>
+        <p>2. Находим остаток изотопа А:</p>
+        <div class="formula">\(b_6 = 160 \cdot \left(\dfrac{1}{2}\right)^{6-1} = 160 \cdot \left(\dfrac{1}{2}\right)^5 = 160 \cdot \dfrac{1}{32} = 5\)</div>
+        <p>3. Находим массу образовавшегося Б:</p>
+        <div class="formula">\(m_Б = 160 - 5 = 155\)</div>
+        <div class="answer">Ответ: 155.</div>
+      </div>
+    </div>
+
+    <!-- Задача 10: Мячик -->
+    <div class="example">
+      <div class="example-title">Пример 10. Отскок мячика</div>
+      <a href="#algo-7" class="algo-link">Перейти к алгоритму 7 (Мячик)</a>
+      <p><strong>Условие:</strong> После первого отскока мячик подлетел на высоту 360 см, а после каждого следующего — в три раза меньше. После какого по счету отскока высота станет меньше 15 см?</p>
+      <div class="solution">
+        <p><strong>Решение:</strong> Это геометрическая прогрессия с \(q = 1/3\). Здесь лучше не мучить формулы со степенями, а просто посчитать вручную.</p>
+        <p>1-й отскок: 360 см.</p>
+        <p>2-й отскок: \(360 : 3 = 120\) см.</p>
+        <p>3-й отскок: \(120 : 3 = 40\) см.</p>
+        <p>4-й отскок: \(40 : 3 \approx 13,3\) см. Это число уже меньше 15.</p>
+        <div class="answer">Ответ: 4.</div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ПЕРЕХОД К ПРАКТИКЕ -->
+  <section class="practice-banner">
+    <div>
+      <strong>Пора проверить себя?</strong>
+      <p>Перейди к самостоятельной работе по прогрессиям.</p>
+    </div>
+    <a class="practice-button" href="algebra-task-14-practice.html">К практике →</a>
   </section>
 
   <div class="footer">
