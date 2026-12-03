@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Задание 18. Геометрия на клетчатой бумаге | Мат+</title>
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%231C393F'/><text x='50' y='55' font-family='Segoe UI, Arial, sans-serif' font-size='55' font-weight='bold' fill='%23F7E5C1' text-anchor='middle' dominant-baseline='central'>М+</text></svg>">
+
+  <script>
+    MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      },
+      svg: { fontCache: 'global' }
+    };
+  </script>
+  <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+
+  <style>
+    :root {
+      --paper: #F7E5C1; --gold: #B8A85D; --dark: #1C393F; --cream: #FFF9ED; --sage: #78918A; --border: #E1D3B2;
+      --blue: #2563eb; --red: #e11d48; --green: #059669; --purple: #7c3aed; --orange: #ea580c; --font: "Segoe UI", Roboto, Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--cream); color: var(--dark); font-family: var(--font); line-height: 1.7; }
+    a { color: inherit; }
+
+    .topbar { background: var(--dark); color: var(--cream); padding: 14px 5%; }
+    .topbar-inner { max-width: 1050px; margin: auto; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    .brand { font-weight: 800; font-size: 17px; }
+    .top-link { text-decoration: none; color: var(--cream); border: 1px solid rgba(255,255,255,.35); border-radius: 10px; padding: 7px 13px; font-size: 14px; transition: background 0.2s; }
+    .top-link:hover { background: rgba(255,255,255,.12); }
+
+    .container { width: min(1000px, 92%); margin: 32px auto 70px; }
+    .breadcrumbs { color: var(--sage); font-size: 14px; margin-bottom: 14px; }
+    .breadcrumbs a { text-decoration: none; }
+    .breadcrumbs a:hover { text-decoration: underline; }
+
+    h1 { font-size: clamp(30px, 5vw, 42px); line-height: 1.2; margin: 0 0 12px; }
+    h2 { font-size: clamp(21px, 3vw, 26px); line-height: 1.3; margin: 0 0 18px; display: flex; align-items: center; gap: 11px; }
+    h2::before { content: ""; flex: 0 0 5px; height: 27px; border-radius: 5px; background: var(--gold); }
+    h3 { font-size: 18px; margin: 26px 0 12px; color: var(--sage); }
+    p { margin: 10px 0; }
+    .subtitle { color: #536a68; font-size: 17px; margin: 0 0 20px; }
+
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 26px; }
+    .chips a { text-decoration: none; background: var(--paper); border: 1px solid var(--border); border-radius: 999px; padding: 6px 14px; font-size: 14px; font-weight: 600; transition: 0.2s; }
+    .chips a:hover { background: #f2dba8; }
+
+    .card { background: #fff; border: 1px solid var(--border); border-radius: 18px; padding: clamp(18px, 4vw, 30px); margin-bottom: 22px; box-shadow: 0 4px 16px rgba(28,57,63,.045); min-width: 0; }
+
+    .row { display: flex; gap: 22px; align-items: center; flex-wrap: wrap; }
+    .row > .txt { flex: 1.4; min-width: 250px; }
+    .diagram { background: var(--cream); border: 1px solid var(--border); border-radius: 15px; padding: 10px; text-align: center; flex: 1; min-width: 210px; max-width: 330px; }
+    .diagram svg { display: block; width: 100%; height: auto; margin: auto; }
+    .gl { stroke: #d8cdb0; stroke-width: 1; }
+
+    /* Формулы */
+    .formula { 
+      display: inline-block; 
+      margin: 8px 0; 
+      padding: 8px 14px; 
+      border: 2px solid var(--green); 
+      background: #f0fdf4; 
+      border-radius: 11px; 
+      font-size: clamp(16px, 3vw, 20px); 
+      font-weight: 800; 
+      max-width: 100%; 
+    }
+    .bl { border-color: var(--blue); background: #eff6ff; }
+    .pu { border-color: var(--purple); background: #f5f3ff; }
+
+    .note { background: #f5f3ff; border-left: 4px solid var(--purple); padding: 12px 16px; border-radius: 0 11px 11px 0; margin-top: 14px; }
+    .warn { background: #fff1f2; border-left-color: var(--red); }
+
+    .theory-link { color: var(--blue); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+    .theory-link:hover { color: var(--dark); }
+
+    table { border-collapse: collapse; width: 100%; font-size: 15px; margin: 10px 0; }
+    td, th { border: 1px solid var(--border); padding: 8px 10px; text-align: left; }
+    th { background: var(--paper); }
+
+    .task { padding: 0 0 24px; margin: 0 0 24px; border-bottom: 1px solid var(--border); }
+    .task:last-child { border: 0; margin: 0; padding: 0; }
+    .task-title { font-weight: 800; color: var(--orange); margin-bottom: 2px; }
+
+    .solution-box { display: flex; gap: 20px; background: var(--cream); border-radius: 12px; padding: 16px; margin-top: 12px; flex-wrap: wrap; align-items: center; }
+    .solution-text { flex: 1.5; min-width: 240px; }
+    .solution-text p { margin: 7px 0; }
+    .solution-box .diagram { background: #fff; }
+
+    .answer { display: inline-block; background: #dcfce7; color: #166534; border: 1px solid #86d7a2; border-radius: 9px; padding: 5px 12px; font-weight: 800; margin-top: 8px; }
+
+    .b { color: var(--blue); font-weight: 700; }
+    .r { color: var(--red); font-weight: 700; }
+    .g { color: var(--green); font-weight: 700; }
+    .p { color: var(--purple); font-weight: 700; }
+    .o { color: var(--orange); font-weight: 700; }
+
+    ol.steps { padding-left: 22px; }
+    ol.steps li { margin: 6px 0; }
+
+    /* Баннер перехода */
+    .practice-banner {
+      display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap;
+      background: var(--dark); color: var(--cream); border-radius: 16px; padding: 22px; margin-top: 26px;
+    }
+    .practice-banner p { margin: 5px 0 0; color: #e0e8e4; font-size: 14px; }
+    .practice-button {
+      display: inline-block; text-decoration: none; background: var(--paper); color: var(--dark);
+      border-radius: 11px; padding: 11px 17px; font-weight: 800; white-space: nowrap; transition: 0.2s;
+    }
+    .practice-button:hover { background: #f2dba8; transform: translateY(-2px); }
+
+    .footer { text-align: center; color: var(--sage); font-size: 13px; margin-top: 28px; }
+
+    @media (max-width: 680px) {
+      .solution-box { flex-direction: column; align-items: stretch; }
+      .solution-box .diagram { order: -1; max-width: none; }
+    }
+  </style>
+</head>
+
+<body data-access-type="topic" data-access-key="task-18">
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">Мат+ · ОГЭ</div>
+    <a class="top-link" href="geometry.html">← К геометрии</a>
+  </div>
+</header>
+
+<main class="container">
+  <div class="breadcrumbs">
+    <a href="../index.html">Главная</a> / <a href="geometry.html">Геометрия</a> / Задание 18
+  </div>
+
+  <h1>Задание 18. Геометрия на клетчатой бумаге</h1>
+  <p class="subtitle">Всё, что нужно для задания: теория со ссылками на наши темы, формула Пика и подробные разборы.</p>
+
+  <nav class="chips">
+    <a href="#t-read">Как читать клетки</a>
+    <a href="#t-area">Площади</a>
+    <a href="#t-pick">Формула Пика</a>
+    <a href="#t-mid">Средние линии</a>
+    <a href="#t-ratio">Отношения отрезков</a>
+    <a href="#t-circle">Круги</a>
+    <a href="#s-area">Разборы: площади</a>
+    <a href="#s-len">Разборы: длины</a>
+    <a href="#s-ratio">Разборы: отношения</a>
+  </nav>
+
+  <!-- ТЕОРИЯ -->
+  <section class="card" id="t-read">
+    <h2>1. Как читать клетки: расстояния и углы</h2>
+    <div class="row">
+      <div class="txt">
+        <p>Сторона клетки равна 1. Если отрезок идёт по клеткам, его длину просто считают. Если он наклонный, <b>достраивай прямоугольный треугольник</b>: катеты идут по линиям сетки, а наш отрезок – гипотенуза.</p>
+        <div class="formula bl">\(c = \sqrt{a^2 + b^2}\)</div>
+        <p>Пифагоровы тройки сильно ускоряют счёт: <b>3–4–5</b>, <b>6–8–10</b>, <b>5–12–13</b>.</p>
+        <p><span class="o">Тангенс угла</span> на клетках: дострой угол до прямоугольного треугольника, тогда \(tg\ \alpha = \frac{\text{противолежащий катет}}{\text{прилежащий катет}}\). Подробнее: <a class="theory-link" href="triangles-right.html">Прямоугольные треугольники</a>.</p>
+      </div>
+      <div class="diagram" data-fig="read"></div>
+    </div>
+  </section>
+
+  <section class="card" id="t-area">
+    <h2>2. Площади фигур</h2>
+    <table>
+      <tr><th>Фигура</th><th>Формула</th><th>Что считать по клеткам</th></tr>
+      <tr><td><a class="theory-link" href="triangles-general.html">Треугольник</a></td><td>\(S = \frac{1}{2} a h\)</td><td>сторона, лежащая на линии сетки, и высота до неё</td></tr>
+      <tr><td><a class="theory-link" href="parallelogram.html">Параллелограмм</a></td><td>\(S = a h\)</td><td>горизонтальная сторона и расстояние между горизонталями</td></tr>
+      <tr><td><a class="theory-link" href="rhombus.html">Ромб</a></td><td>\(S = \frac{1}{2} d_1 d_2\)</td><td>обе диагонали идут по клеткам</td></tr>
+      <tr><td><a class="theory-link" href="trapezoid.html">Трапеция</a></td><td>\(S = \frac{a + b}{2} h\)</td><td>два основания и высота между ними</td></tr>
+      <tr><td><a class="theory-link" href="rectangle.html">Прямоугольник</a> / <a class="theory-link" href="square.html">квадрат</a></td><td>\(S = a b\) / \(S = a^2\)</td><td>стороны по клеткам</td></tr>
+    </table>
+    <div class="note"><b>Совет:</b> если фигура «кривая» и нужной стороны на линии нет, обведи её прямоугольником по клеткам и вычти лишние уголки. Или используй формулу Пика (следующий раздел).</div>
+  </section>
+
+  <section class="card" id="t-pick">
+    <h2>3. Формула Пика</h2>
+    <div class="row">
+      <div class="txt">
+        <p>Работает для любого многоугольника, <b>все вершины которого лежат в узлах сетки</b> (на пересечениях линий).</p>
+        <div class="formula pu">\(S = B + \frac{G}{2} - 1\)</div>
+        <p><span class="g">В</span> – узлы строго <b>внутри</b> фигуры, <span class="r">Г</span> – узлы <b>на границе</b> (вершины и точки на сторонах).</p>
+      </div>
+      <div class="diagram" data-fig="pk"></div>
+    </div>
+    <p><b>Пример.</b> На рисунке <span class="g">В = 11</span> (зелёные), <span class="r">Г = 10</span> (красные). \(S = 11 + \frac{10}{2} - 1 = 11 + 5 - 1 = 15\).</p>
+    <p><b>Как быстро считать границу.</b> На стороне между двумя узлами с разностями координат dx и dy лежит НОД(dx, dy) шагов. Сторона от (1,1) до (5,1): НОД(4, 0) = 4 шага. Сторона от (5,1) до (6,3): НОД(1, 2) = 1 шаг (внутри неё узлов нет). Сумма шагов по всем сторонам и есть Г.</p>
+    <div class="note warn"><b>Когда Пика нельзя:</b> если хотя бы одна вершина не в узле (как точка M в задачах про отношение отрезков) или фигура с кривыми границами (круг).</div>
+  </section>
+
+  <section class="card" id="t-mid">
+    <h2>4. Средние линии</h2>
+    <p><b>Средняя линия</b> соединяет середины двух сторон. Больше про свойства: <a class="theory-link" href="triangles-general.html">Произвольные треугольники</a>, <a class="theory-link" href="trapezoid.html">Трапеции</a>.</p>
+    <div class="row">
+      <div class="txt">
+        <p><span class="b">Треугольник:</span> параллельна третьей стороне и равна её половине.</p>
+        <div class="formula bl">\(m = \frac{a}{2}\)</div>
+        <p><span class="o">Трапеция:</span> параллельна основаниям и равна их полусумме.</p>
+        <div class="formula">\(m = \frac{a + b}{2}\)</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" id="t-ratio">
+    <h2>5. Отношение отрезков</h2>
+    <p>Линии сетки параллельны. Поэтому они режут любую наклонную прямую на <b>пропорциональные части</b> (теорема Фалеса, см. <a class="theory-link" href="trapezoid.html">Трапеции</a>).</p>
+    <div class="note">
+      <b>Правило:</b> отношение длин отрезков на наклонной прямой равно отношению их проекций на горизонтальную (или вертикальную) линию сетки. Считай клетки между параллельными линиями, а саму наклонную мерить не нужно.
+    </div>
+  </section>
+
+  <section class="card" id="t-circle">
+    <h2>6. Круги</h2>
+    <p>Площадь круга \(S = \pi R^2\). Если нужно сравнить два круга, \(\pi\) сокращается: <b>площади относятся как квадраты радиусов</b>.</p>
+    <div class="formula pu">\(S_1 : S_2 = (R_1 : R_2)^2\)</div>
+    <p>Радиус или диаметр считай по клеткам: диаметр – это расстояние между крайними точками круга по горизонтали или вертикали. Свойства окружности: <a class="theory-link" href="circle.html">Окружность</a>.</p>
+  </section>
+
+  <section class="card">
+    <h2>План действий в любой задаче</h2>
+    <ol class="steps">
+      <li>Определи, что дано: фигура и что надо найти (площадь, длину, отношение).</li>
+      <li>Отметь узлы, в которых лежат вершины. Если не все в узлах, Пика не применяем.</li>
+      <li>Найди размеры по клеткам: основание, высоту, диагонали, катеты.</li>
+      <li>Подставь в формулу и проверь: ответ разумен? (Длина не больше размера клетчатого поля.)</li>
+    </ol>
+  </section>
+
+  <!-- РАЗБОРЫ ЗАДАЧ -->
+  <h3 id="s-area">Разборы задач: площади</h3>
+  <section class="card">
+    <div class="task">
+      <p class="task-title">Задача 1. Площадь треугольника</p>
+      <p>На клетчатой бумаге с размером клетки 1 × 1 изображён треугольник. Найдите его площадь.</p>
+      <div class="solution-box">
+        <div class="solution-text">
+          <p>Одна сторона лежит на линии сетки: основание <span class="p">a = 5</span>.</p>
+          <p>Высота к ней падает по вертикали: <span class="r">h = 4</span>.</p>
+          <p>\(S = \frac{1}{2} \cdot 5 \cdot 4 = 10\).</p>
+          <p><b>Проверка по Пику:</b> Г = 5 + 1 + 4 = 10, В = 6, \(S = 6 + \frac{10}{2} - 1 = 10\). ✓</p>
+          <div class="answer">Ответ: 10</div>
+        </div>
+        <div class="diagram" data-fig="t1"></div>
+      </div>
+    </div>
+
+    <div class="task">
+      <p class="task-title">Задача 2. Площадь параллелограмма</p>
+      <p>На клетчатой бумаге изображён параллелограмм. Найдите его площадь.</p>
+      <div class="solution-box">
+        <div class="solution-text">
+          <p>Возьми горизонтальную сторону: <span class="p">a = 7</span>.</p>
+          <p>Расстояние между горизонтальными сторонами: <span class="r">h = 2</span>.</p>
+          <p>\(S = a \cdot h = 7 \cdot 2 = 14\).</p>
+          <div class="answer">Ответ: 14</div>
+        </div>
+        <div class="diagram" data-fig="t4"></div>
+      </div>
+    </div>
+
+    <div class="task">
+      <p class="task-title">Задача 3. Площадь ромба</p>
+      <p>На клетчатой бумаге изображён ромб. Найдите его площадь.</p>
+      <div class="solution-box">
+        <div class="solution-text">
+          <p>Диагонали идут по клеткам: <span class="p">d₁ = 8</span> (горизонтальная) и <span class="r">d₂ = 4</span> (вертикальная).</p>
+          <p>\(S = \frac{1}{2} \cdot d_1 \cdot d_2 = \frac{1}{2} \cdot 8 \cdot 4 = 16\).</p>
+          <div class="answer">Ответ: 16</div>
+        </div>
+        <div class="diagram" data-fig="t6"></div>
+      </div>
+    </div>
+
+    <div class="task">
+      <p class="task-title">Задача 4. Площадь трапеции</p>
+      <p>На клетчатой бумаге изображена трапеция. Найдите её площадь.</p>
+      <div class="solution-box">
+        <div class="solution-text">
+          <p>Основания горизонтальны: <span class="p">a = 6</span> и <span class="b">b = 2</span>.</p>
+          <p>Высота между ними: <span class="r">h = 3</span>.</p>
+          <p>\(S = \frac{a + b}{2} \cdot h = \frac{6 + 2}{2} \cdot 3 = 12\).</p>
+          <p><b>Проверка по Пику:</b> Г = 6 + 3 + 2 + 1 = 12, В = 7, \(S = 7 + \frac{12}{2} - 1 = 12\). ✓</p>
+          <div class="answer">Ответ: 12</div>
+        </div>
+        <div class="diagram" data-fig="t8"></div>
+      </div>
+    </div>
+  </section>
+
+  <h3 id="s-len">Разборы задач: длины</h3>
+  <section class="card">
+    <div class="task">
+      <p class="task-title">Задача 5. Больший катет</p>
+      <p>На клетчатой бумаге изображён прямоугольный треугольник. Найдите длину его большего катета.</p>
+      <div class="solution-box">
+        <div class="solution-text">
+          <p>Катеты идут по линиям сетки: горизонтальный <span class="p">8</span> клеток, вертикальный <span class="r">6</span> клеток.</p>
+          <p>Больший – 8. (Гипотенуза 10, это тройка 6–8–10.)</p>
+          <div class="answer">Ответ: 8</div>
+        </div>
+        <div class="diagram" data-fig="t2"></div>
+      </div>
+    </div>
+
+    <div class="task">
+      <p class="task-title">Задача 6. Диагональ ромба</p>
+      <p>На клетчатой бумаге изображён ромб. Найдите длину его большей диагонали.</p>
+      <div class="solution-box">
+        <div class="solution-text">
+          <p>Вершины ромба лежат в узлах, диагонали идут по клеткам.</p>
+          <p>Горизонтальная: <span class="p">10</span> клеток. Вертикальная: <span class="r">6</span> клеток.</p>
+          <p>Большая – 10.</p>
+          <div class="answer">Ответ: 10</div>
+        </div>
+        <div class="diagram" data-fig="t5"></div>
+      </div>
+    </div>
+
+    <div class="task">
+      <p class="task-title">Задача 7. Расстояние между точками</p>
+      <p>На клетчатой бумаге изображены две точки. Найдите расстояние между ними.</p>
+      <div class="solution-box">
+        <div class="solution-text">
+          <p>Достроим прямоугольный треугольник: катеты <span class="p">6</span> (по горизонтали) и <span class="r">8</span> (по вертикали).</p>
+          <p>\(c = \sqrt{6^2 + 8^2} = \sqrt{36 + 64} = \sqrt{100} = 10\).</p>
+          <div class="answer">Ответ: 10</div>
+        </div>
+        <div class="diagram" data-fig="t9"></div>
+      </div>
+    </div>
+
+    <div class="task">
+      <p class="task-title">Задача 8. Средняя линия треугольника</p>
+      <p>Найдите длину средней линии треугольника ABC, параллельной стороне AC.</p>
+      <div class="solution-box">
+        <div class="solution-text">
+          <p>Сторона AC лежит на линии сетки: AC = 4 клетки.</p>
+          <p>Средняя линия, параллельная AC, равна её половине: \(m = \frac{4}{2} = 2\).</p>
+          <div class="answer">Ответ: 2</div>
+        </div>
+        <div class="diagram" data-fig="t3"></div>
+      </div>
+    </div>
+
+    <div class="task">
+      <p class="task-title">Задача 9. Средняя линия трапеции</p>
+      <p>На клетчатой бумаге изображена трапеция. Найдите длину её средней линии.</p>
+      <div class="solution-box">
+        <div class="solution-text">
+          <p>Основания: нижнее <span class="p">9</span>, верхнее <span class="b">5</span>.</p>
+          <p>\(m = \frac{9 + 5}{2} = 7\).</p>
+          <div class="answer">Ответ: 7</div>
+        </div>
+        <div class="diagram" data-fig="t7"></div>
+      </div>
+    </div>
+
+    <div class="task">
+      <p class="task-title">Задача 10. Отрезок AB по чертежу</p>
+      <p>На клетчатой бумаге изображена фигура. Найдите длину отрезка AB.</p>
+      <div class="solution-box">
+        <div class="solution-text">
+          <p>Точки A и B лежат на высоте ровно посередине между вершиной и основанием: до вершины 3 клетки и до основания тоже 3. Значит, это середины боковых сторон, а AB – <b>средняя линия</b>.</p>
+          <p>Основание равно <span class="p">6</span> клеток, поэтому \(AB = \frac{6}{2} = 3\).</p>
+          <div class="answer">Ответ: 3</div>
+        </div>
+        <div class="diagram" data-fig="t10"></div>
+      </div>
+    </div>
+  </section>
+
+  <h3 id="s-ratio">Разборы задач: отношения и круги</h3>
+  <section class="card">
+    <div class="task">
+      <p class="task-title">Задача 11. Во сколько раз AM длиннее CM</p>
+      <p>На клетчатой бумаге изображён треугольник ABC. Во сколько раз отрезок AM длиннее отрезка CM?</p>
+      <div class="solution-box">
+        <div class="solution-text">
+          <p>Вертикальные линии сетки параллельны. M лежит на третьей линии от A и на второй от C.</p>
+          <p>Значит, AM : MC = 3 : 2 = 1,5 (теорема Фалеса).</p>
+          <p>Точка M не в узле, поэтому формулу Пика здесь не применить, но считать клетки между параллельными линиями можно.</p>
+          <div class="answer">Ответ: 1,5</div>
+        </div>
+        <div class="diagram" data-fig="t12"></div>
+      </div>
+    </div>
+
+    <div class="task">
+      <p class="task-title">Задача 12. Во сколько раз AM короче BM</p>
+      <p>На клетчатой бумаге изображён треугольник ABC. Во сколько раз отрезок AM короче отрезка BM?</p>
+      <div class="solution-box">
+        <div class="solution-text">
+          <p>Проведём горизонтальные линии сетки через A, M и B. От A до M поднимаемся на <span class="p">1</span> клетку, от M до B – ещё на <span class="r">3</span>.</p>
+          <p>Горизонтали параллельны, поэтому BM : AM = 3 : 1 = 3.</p>
+          <div class="answer">Ответ: 3</div>
+        </div>
+        <div class="diagram" data-fig="t13"></div>
+      </div>
+    </div>
+
+    <div class="task">
+      <p class="task-title">Задача 13. Площади двух кругов</p>
+      <p>На клетчатой бумаге изображены два круга. Во сколько раз площадь большего круга больше площади меньшего?</p>
+      <div class="solution-box">
+        <div class="solution-text">
+          <p>Диаметр большого круга по клеткам: 6, значит <span class="p">R₁ = 3</span>. Диаметр маленького: 2, значит <span class="r">R₂ = 1</span>.</p>
+          <p>\(S_1 : S_2 = (R_1 : R_2)^2 = 3^2 = 9\).</p>
+          <div class="answer">Ответ: 9</div>
+        </div>
+        <div class="diagram" data-fig="t14"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="practice-banner">
+    <div>
+      <strong>Пора проверить себя?</strong>
+      <p>Перейди к самостоятельной работе по геометрии на клетках.</p>
+    </div>
+    <a class="practice-button" href="task-18-practice.html">К практике →</a>
+  </section>
+
+  <div class="footer">Мат+ · Подготовка к ОГЭ по математике</div>
+</main>
+
+<script>
+(function(){
+  var C=24,M=20,CB='#2563eb',CR='#e11d48',CG='#059669',CP='#7c3aed',CO='#ea580c',CD='#1C393F';
+  
+  function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){var t=a%b;a=b;b=t}return a}
+  function onSeg(p,a,b){var cr=(b[0]-a[0])*(p[1]-a[1])-(b[1]-a[1])*(p[0]-a[0]);return cr===0&&p[0]>=Math.min(a[0],b[0])&&p[0]<=Math.max(a[0],b[0])&&p[1]>=Math.min(a[1],b[1])&&p[1]<=Math.max(a[1],b[1])}
+  function inside(p,poly){var c=false;for(var i=0,j=poly.length-1;i<poly.length;j=i++){var a=poly[i],b=poly[j];if((a[1]>p[1])!==(b[1]>p[1])&&p[0]<(b[0]-a[0])*(p[1]-a[1])/(b[1]-a[1])+a[0])c=!c}return c}
+  
+  function draw(w,h,items){
+    var X=function(x){return M+x*C},Y=function(y){return M+(h-y)*C},o=[];
+    for(var i=0;i<=w;i++)o.push('<line class="gl" x1="'+X(i)+'" y1="'+Y(0)+'" x2="'+X(i)+'" y2="'+Y(h)+'"/>');
+    for(var j=0;j<=h;j++)o.push('<line class="gl" x1="'+X(0)+'" y1="'+Y(j)+'" x2="'+X(w)+'" y2="'+Y(j)+'"/>');
+    
+    items.forEach(function(it){
+      var t=it[0];
+      if(t==='P')o.push('<polygon points="'+it[1].map(function(p){return X(p[0])+','+Y(p[1])}).join(' ')+'" fill="'+it[2]+'" fill-opacity=".12" stroke="'+it[2]+'" stroke-width="2.5" stroke-linejoin="round"/>');
+      if(t==='L')o.push('<line x1="'+X(it[1][0])+'" y1="'+Y(it[1][1])+'" x2="'+X(it[2][0])+'" y2="'+Y(it[2][1])+'" stroke="'+it[3]+'" stroke-width="2.5"'+(it[4]?' stroke-dasharray="5 4"':'')+'/>');
+      if(t==='C')o.push('<circle cx="'+X(it[1][0])+'" cy="'+Y(it[1][1])+'" r="'+it[2]*C+'" fill="'+it[3]+'" fill-opacity=".1" stroke="'+it[3]+'" stroke-width="2.5"/>');
+      if(t==='D')o.push('<circle cx="'+X(it[1][0])+'" cy="'+Y(it[1][1])+'" r="4.5" fill="'+(it[2]||CD)+'"/>');
+      if(t==='T')o.push('<text x="'+(X(it[1][0])+(it[3]||0))+'" y="'+(Y(it[1][1])+(it[4]||0))+'" font-size="15" font-weight="700" fill="'+(it[2]||CD)+'" text-anchor="middle">'+it[5]+'</text>');
+      if(t==='K'){
+        var poly=it[1];
+        for(var x=0;x<=w;x++)for(var y=0;y<=h;y++){
+          var p=[x,y],edge=false;
+          for(var k=0;k<poly.length;k++)if(onSeg(p,poly[k],poly[(k+1)%poly.length]))edge=true;
+          if(edge)o.push('<circle cx="'+X(x)+'" cy="'+Y(y)+'" r="4.5" fill="'+CR+'"/>');
+          else if(inside(p,poly))o.push('<circle cx="'+X(x)+'" cy="'+Y(y)+'" r="4.5" fill="'+CG+'"/>')
+        }
+      }
+    });
+    return '<svg viewBox="0 0 '+(w*C+2*M)+' '+(h*C+2*M)+'" role="img" aria-label="Рисунок на клетчатой бумаге">'+o.join('')+'</svg>';
+  }
+
+  var FIG={
+    read:[6,6,[['L',[0,0],[5,4],CB],['L',[0,0],[5,0],CP,1],['L',[5,0],[5,4],CP,1],['D',[0,0]],['D',[5,4]],['T',[2.5,0],CP,0,18,'a = 5'],['T',[5,2],CP,18,4,'b = 4'],['T',[2,2.5],CB,-14,0,'c']]],
+    pk:[7,6,[['P',[[1,1],[5,1],[6,3],[3,5],[1,4]],CB],['K',[[1,1],[5,1],[6,3],[3,5],[1,4]]]]],
+    t1:[7,5,[['P',[[1,0],[6,0],[2,4]],CB],['L',[2,4],[2,0],CR,1],['T',[3.5,0],CP,0,18,'5'],['T',[2,2],CR,10,4,'4']]],
+    t2:[9,7,[['P',[[0,0],[8,0],[0,6]],CB],['T',[4,0],CP,0,18,'8'],['T',[0,3],CR,-12,4,'6'],['T',[4,3],CG,12,-4,'10']]],
+    t3:[5,4,[['P',[[0,0],[4,0],[1,3]],CB],['L',[0.5,1.5],[2.5,1.5],CR],['D',[0.5,1.5],CR],['D',[2.5,1.5],CR],['T',[0,0],CD,-8,16,'A'],['T',[4,0],CD,8,16,'C'],['T',[1,3],CD,0,-8,'B'],['T',[1.5,1.5],CR,0,-8,'m']]],
+    t4:[11,3,[['P',[[0,0],[7,0],[10,2],[3,2]],CB],['L',[3,2],[3,0],CR,1],['T',[3.5,0],CP,0,18,'7'],['T',[3,1],CR,-10,4,'2']]],
+    t5:[10,6,[['P',[[0,3],[5,6],[10,3],[5,0]],CB],['L',[0,3],[10,3],CP,1],['L',[5,0],[5,6],CR,1],['T',[2.5,3],CP,0,-8,'10'],['T',[5,1.5],CR,12,4,'6']]],
+    t6:[10,6,[['P',[[1,3],[5,5],[9,3],[5,1]],CB],['L',[1,3],[9,3],CP,1],['L',[5,1],[5,5],CR,1],['T',[3,3],CP,0,-8,'8'],['T',[5,4],CR,12,4,'4']]],
+    t7:[10,4,[['P',[[0,0],[9,0],[8,3],[3,3]],CB],['L',[1.5,1.5],[8.5,1.5],CR],['D',[1.5,1.5],CR],['D',[8.5,1.5],CR],['T',[4.5,0],CP,0,18,'9'],['T',[5.5,3],CP,0,-8,'5'],['T',[5,1.5],CR,0,-8,'m']]],
+    t8:[7,4,[['P',[[0,0],[6,0],[3,3],[1,3]],CB],['L',[1,3],[1,0],CR,1],['T',[3,0],CP,0,18,'6'],['T',[2,3],CB,0,-8,'2'],['T',[1,1.5],CR,-10,4,'3']]],
+    t9:[8,9,[['L',[1,8],[1,0],CP,1],['L',[1,0],[7,0],CP,1],['L',[1,8],[7,0],CB],['D',[1,8]],['D',[7,0]],['T',[1,4],CR,-12,4,'8'],['T',[4,0],CP,0,18,'6'],['T',[4,4],CB,14,0,'?']]],
+    t10:[7,7,[['L',[0,0],[5,6],CB],['L',[6,0],[5,6],CB],['L',[0,0],[6,0],CP,1],['L',[2.5,3],[5.5,3],CR],['D',[2.5,3],CR],['D',[5.5,3],CR],['T',[2.5,3],CD,-12,-6,'A'],['T',[5.5,3],CD,12,-6,'B'],['T',[3,0],CP,0,18,'6']]],
+    t12:[6,6,[['P',[[0,1],[2,5],[5,0]],CB],['L',[0,0],[0,6],CO,1],['L',[3,0],[3,6],CO,1],['L',[5,0],[5,6],CO,1],['D',[0,1]],['D',[2,5]],['D',[5,0]],['D',[3,0.4],CR],['T',[0,1],CD,-10,-6,'A'],['T',[2,5],CD,0,-8,'B'],['T',[5,0],CD,10,-6,'C'],['T',[3,0.4],CR,10,-8,'M'],['T',[1.5,0],CP,0,18,'3'],['T',[4,0],CP,0,18,'2']]],
+    t13:[6,6,[['P',[[0,1],[2,5],[5,0]],CB],['L',[0,1],[4,1],CO,1],['L',[0.5,2],[4,2],CO,1],['L',[2,5],[4,5],CO,1],['D',[0,1]],['D',[2,5]],['D',[5,0]],['D',[0.5,2],CR],['T',[0,1],CD,-10,-6,'A'],['T',[2,5],CD,-10,-4,'B'],['T',[5,0],CD,10,-6,'C'],['T',[0.5,2],CR,-12,-4,'M'],['T',[4,1.5],CP,12,4,'1'],['T',[4,3.5],CR,12,4,'3']]],
+    t14:[11,7,[['C',[4,3],3,CB],['C',[9,5],1,CR],['L',[4,3],[7,3],CP],['L',[9,5],[10,5],CP],['D',[4,3]],['D',[9,5]],['T',[5.5,3],CP,0,-8,'3'],['T',[9.5,5],CP,0,-8,'1']]]
+  };
+
+  document.querySelectorAll('[data-fig]').forEach(function(el){
+    var f=FIG[el.getAttribute('data-fig')];
+    if(f)el.innerHTML=draw(f[0],f[1],f[2])
+  });
+})();
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script src="auth.js" defer></script>
+</body>
+</html>
