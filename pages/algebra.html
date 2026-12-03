@@ -124,6 +124,9 @@
       color: var(--sage);
       font-size: 14px;
     }
+
+    .topic-locked { opacity: .62; filter: grayscale(.25); cursor: not-allowed; }
+    .topic-lock-label { display:inline-block; margin-top:10px; padding:5px 10px; border-radius:999px; background:var(--dark); color:var(--cream); font-size:13px; font-weight:600; }
   </style>
 </head>
 
@@ -180,7 +183,7 @@
         <p>Выражение переменных, подстановка значений.</p>
       </a>
 
-      <a class="topic" href="algebra-task-13.html">
+      <a class="topic" href="algebra-task-13.html" data-topic-key="algebra-task-13">
         <span class="number">Задание 13</span>
         <h2>Неравенства</h2>
         <p>Линейные и квадратные неравенства, метод интервалов.</p>
@@ -204,8 +207,8 @@
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-  <script src="auth.js" defer></script>
+  <script src="auth.js?v=20261203-13access" defer></script>
 
-  <script src="listing-access.js" defer></script>
+  <script src="listing-access.js?v=20261203-13access" defer></script>
 </body>
 </html>
