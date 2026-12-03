@@ -50,15 +50,29 @@ document.addEventListener('DOMContentLoaded', () => {
       localStorage.removeItem('mat_username');
 
       let dest = 'dashboard.html';
-      const { data: profile } = await sb
+      const { data: profile, error: profileError } = await sb
         .from('profiles')
         .select('role')
         .eq('id', data.session.user.id)
         .maybeSingle();
-      if (profile && profile.role === 'admin') dest = 'admin.html';
+      if (profileError) throw profileError;
+      if (!profile) throw new Error('Профиль пользователя не найден.');
 
-      const next = new URLSearchParams(location.search).get('next');
-      if (next && next.startsWith('/') && !next.startsWith('//')) dest = next;
+      // Роль всегда важнее параметра next: учитель попадает в admin.html.
+      if (profile.role === 'admin') {
+        dest = 'admin.html';
+      } else {
+        const next = new URLSearchParams(location.search).get('next');
+        if (next && next.startsWith('/') && !next.startsWith('//')) {
+          const requested = next.replace(/^\//, '');
+          // Ученический аккаунт не должен открывать административную панель.
+          if (requested === 'admin.html' || requested.endsWith('/admin.html')) {
+            dest = 'dashboard.html';
+          } else {
+            dest = next;
+          }
+        }
+      }
 
       location.replace(dest);
     } catch (error) {
